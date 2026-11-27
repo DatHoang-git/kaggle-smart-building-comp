@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large model checkpoints, rollouts, datasets & competition artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.parquet
+*.npz
+*.npy
+*.h5
+data/
+runs/
+logs/
+outputs/
+checkpoints/
+wandb/
+submission.csv
+submission.parquet
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

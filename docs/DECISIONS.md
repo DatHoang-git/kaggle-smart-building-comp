@@ -1,0 +1,67 @@
+# Architectural Decision Records (ADRs)
+
+Tài liệu này ghi nhận các quyết định kỹ thuật, kiến trúc và quy trình đã được chốt cho dự án **NeurIPS 2026 Smart Buildings Challenge (Round 2)** nhằm giúp các thành viên nắm rõ *chọn gì, vì sao chọn, đã loại gì và khi nào cần dừng/đổi hướng*.
+
+---
+
+## ADR-001: Chỉ xây dựng trên nền tảng vật lý sạch của Round 2 (Loại bỏ toàn bộ exploit Round 1)
+- **Trạng thái:** Đã chốt (2026-11-27)
+- **Bối cảnh:** Ngày 18/11/2026, ban tổ chức vá simulator bằng **PR #2** (cân bằng năng lượng bồn nước nóng thật) và **PR #3** (trộn khí hồi theo lưu lượng) rồi reset toàn bộ Leaderboard. Kiểm toán 11 notebook trong `survey/` cho thấy 5 notebook điểm cao nhất ở Round 1 (`0.00618 - 0.00884`) phụ thuộc vào lỗi kế toán gas = 0 khi hạ setpoint bồn nước thấp hơn nhiệt độ thực của bồn (*sawtooth / saturated hot loop*). Cụ thể, cùng lớp `SaturatedHotLoopPolicy` bị tụt điểm trên `building_train_1/atlanta_2` từ `-0.0018` (trước PR #2) xuống `-0.0027` (sau PR #2).
+- **Quyết định:** Chỉ sử dụng các thành phần điều khiển hợp lệ về mặt vật lý trên simulator đã vá PR #2, PR #3 và PR #5.
+- **Phương án bị từ chối:** Fork trực tiếp `hot-loop-full-nov14`, `hot-storage348-nov14`, `apex-sovereign-v8`, `beginner-friendly`, hoặc `sb-v3bugsaw` với cơ chế sawtooth.
+
+---
+
+## ADR-002: Chọn `smart-buildings-causal-adaptive-hvac.ipynb` làm codebase gốc tầng dưới + tái sử dụng linh kiện chọn lọc
+- **Trạng thái:** Đã chốt (2026-11-27)
+- **Bối cảnh:** Trong các notebook sạch, hai ứng viên mạnh nhất là `smart-buildings-causal-adaptive-hvac.ipynb` (~430 dòng phẳng, MIT, tích hợp Online RLS + ARX + CtrlX + empty-day consistent model) và nhánh `SmoothRefinedRecoveryPolicy` bên trong `smart-buildings-hot-loop-full-nov14.ipynb` (đạt `0.00982` sạch ở Round 1 nhưng nằm dưới chuỗi >30 lớp kế thừa chồng chéo dài ~2,200 dòng).
+- **Quyết định:**
+  1. Lấy [`survey/smart-buildings-causal-adaptive-hvac.ipynb`](../survey/smart-buildings-causal-adaptive-hvac.ipynb) làm **codebase gốc** để refactor thành module Python sạch cho tầng dưới.
+  2. Giữ lớp `SmoothRefinedRecoveryPolicy` (đã cắt bỏ 4 lớp sawtooth/hot-loop ở đỉnh) làm **mốc đối chứng sạch thứ 2**, đồng thời chuyển chọn lọc các linh kiện vật lý sạch (`FullRecircGrid`, `DemandTrackingWater` + `ObservedWaterCoast`, `Smoothstep`, mã hóa hướng lên `float32`) sang codebase gốc.
+  3. Tái sử dụng phương pháp sinh tập validation 60 tòa nhà và thiết kế mạng chia sẻ thực thể từ [`survey/yes-rl-can-run-a-building-residual-ppo.ipynb`](../survey/yes-rl-can-run-a-building-residual-ppo.ipynb).
+- **Phương án bị từ chối:** Phát triển trực tiếp trên cây kế thừa 30+ lớp của `hot-loop-full-nov14` (quá khó bảo trì và tích hợp RL) hoặc dùng `probe-zt-best` làm tầng dưới (nền quá yếu, `0.0142`).
+
+---
+
+## ADR-003: Chốt kiến trúc nghiên cứu mục tiêu - Hướng A (Physics-Informed Supervisory Residual RL trên nền Online RLS Physics-MPC)
+- **Trạng thái:** Đã chốt (2026-11-27)
+- **Bối cảnh:**
+  - `FACT`: Nhánh 2 (Online RLS + 1-Step Physics-Inversion MPC) có khả năng nhận dạng zero-shot và phân bổ cục bộ xuất sắc nhưng bị **cận thị 1 bước** (lịch sưởi sáng, giữ nhiệt bồn nước và đánh đổi chi phí theo giờ vẫn là luật cứng tay, trong khi 61-73% tổng loss tập trung vào khung 01:00-08:00).
+  - `FACT`: Nhánh 1 (Residual PPO của Alex Chilton) học được chiến lược dài hạn nhưng xây trên nền Per-Zone PI yếu và chỉ thấy raw sensor, nên phải chạy 30-40M bước rollout.
+  - `HYPOTHESIS`: Ghép tầng Supervisory Residual RL lên trên nền Online RLS Physics-MPC sẽ mở khóa khả năng lập kế hoạch dài hạn trên một điểm xuất phát mạnh hơn hẳn (~`0.0098` thay vì `0.0142`), đồng thời khai thác đặc trưng đã chuẩn hóa vật lý từ Online RLS để tăng hiệu quả mẫu học.
+- **Quyết định:** Triển khai kiến trúc 2 tầng theo **Hướng A**: Tầng dưới = Online RLS Physics-Inversion MPC; Tầng trên = Entity-Shared Supervisory Residual RL (PPO).
+- **Phương án bị từ chối (tạm thời / làm đối chứng):**
+  - Pure / Scaled Deep RL từ đầu (Nhánh 3a): Nghẽn simulator CPU 97%, ROI thấp, nhiều biến thể kiến trúc (GAT, history 24h, privileged critic) đã chứng minh thất bại.
+  - Value-Guided / Bellman MPC (Hướng B): Giữ làm phương án dự phòng kỹ thuật nếu cổng kiểm chứng Headroom hoặc chi phí chạy PPO gặp nút thắt.
+
+---
+
+## ADR-004: Quy chuẩn giao diện 2 tầng (Interface Seam) và Khóa an toàn OOD
+- **Trạng thái:** Đã chốt (2026-11-27)
+- **Bối cảnh:** `FACT` từ thực nghiệm Residual PPO cho thấy: (a) để RL cộng trực tiếp vào damper/valve sẽ bị tầng dưới triệt tiêu (*control fighting*); (b) để RL điều khiển trực tiếp công tắc bật/tắt (Bernoulli switch) khiến agent học tắt sưởi ở Fairbanks và làm nổ loss (`0.026 -> 0.560`).
+- **Quyết định:**
+  1. **Đầu vào tầng RL (Physics-Informed State):** Bao gồm các đại lượng do Online RLS của tầng dưới chiết xuất ($\hat{\theta}_t$, free drift $\hat{d}_t$, pre-fit forecast error $e_t$, `slow_temp`) kết hợp thông tin thời gian, OAT, occupancy và thống kê gộp của nhóm AHU.
+  2. **Đầu ra tầng RL (Supervisory Levers Only):** Chỉ hiệu chỉnh có chặn các biến mục tiêu/trọng số chiến lược đầu vào của `_search()` (biên mục tiêu $(\Delta T_{\text{lo}}, \Delta T_{\text{hi}})$, trọng số đánh đổi chi phí $\Delta w_{\text{gas}}$, mục tiêu nhiệt độ bồn nước $\Delta T_{\text{water}}$ / tín hiệu pre-conditioning). Không đè trực tiếp lên damper, valve hay công tắc bật/tắt AHU/bơm.
+  3. **Khóa an toàn:** Khởi tạo trọng số lớp cuối mạng RL bằng `0` (bước 0 bằng đúng baseline sạch); kẹp chặt miền tác động để không đẩy $T_{\text{lo}}$ xuống dưới biên tiện nghi trong giờ có người (tránh vực thẳm phạt bậc hai $> 5\text{ K}$).
+- **Phương án bị từ chối:** Cộng phần dư trực tiếp vào hành động cơ cấu chấp hành sau `_search()` hoặc cho RL kiểm soát bit rời rạc bật/tắt AHU.
+
+---
+
+## ADR-005: Cổng kiểm chứng Headroom bắt buộc trước khi huấn luyện PPO quy mô lớn
+- **Trạng thái:** Đã chốt (2026-11-27)
+- **Bối cảnh:** 97% thời gian train PPO nằm ở simulator CPU (GPU không tăng tốc rollout). Việc chạy PPO dài ngày trước khi chứng minh các biến supervisory thực sự có dư địa giảm loss là rủi ro lãng phí tài nguyên rất cao.
+- **Quyết định:** Bắt buộc hoàn thành **Headroom Probe (Falsification Test)** ở Pha 1: trên 2-3 kịch bản đại diện Round 2 (Fairbanks, Atlanta, Phoenix), đo trần giảm loss khả thi khi tối ưu hóa các đòn bẩy supervisory trên nền tầng dưới sạch.
+- **Kill Criteria (Điều kiện dừng / chỉnh sửa):**
+  - Nếu tổng trần cải thiện (headroom) của bộ đòn bẩy supervisory $< 2\text{-}3\%$ trên simulator Round 2 -> Phải thiết kế lại tập đòn bẩy giao diện (hoặc chuyển sang tối ưu tầng dưới / Hướng B) trước khi chạy PPO.
+  - Nếu sau 2-3M bước PPO trên 300+ tòa nhà sinh ngẫu nhiên, mô hình Hướng A không thắng baseline tầng dưới sạch với $|z| > 2$ trên tập 30-60 tòa nhà hold-out (hoặc làm xấu Fairbanks) -> Dừng mở rộng quy mô, chẩn đoán lại state/reward/action bounds.
+
+---
+
+## ADR-006: Giao thức Validation chống Overfitting & Đảm bảo tái lập
+- **Trạng thái:** Đã chốt (2026-11-27)
+- **Bối cảnh:** `FACT` từ cuộc thi cho thấy chỉ giữ 1 tòa nhà train làm hold-out (`building_train_8`) dẫn đến chọn nhầm checkpoint overfit (thắng trên `building_train_8` nhưng thua trên LB ẩn). Đồng thời, bản chất chuyển mạch rời rạc tạo nhiễu nền $1\text{-}6\%$ giữa hai lần chạy gần như giống hệt nhau.
+- **Quyết định:**
+  1. Xây tập validation độc lập cố định gồm **30-60 tòa nhà sinh ngẫu nhiên** (đã vá seed lỗi theo PR #5), in checksum/hash danh sách tập train và val ở đầu mọi script chạy.
+  2. Mọi thay đổi ở tầng dưới hoặc tầng RL phải qua kiểm định **z-score nhóm null** ($|z| > 2$) và cổng kiểm tra riêng kịch bản cực lạnh (**Fairbanks worst-case**).
+  3. Khóa đơn luồng tính toán số học (`OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`) khi benchmark chuẩn; log đầy đủ 4 thành phần (`comfort`, `electricity`, `gas`, `carbon`) và lưu action SHA256 khi refactor.
+- **Phương án bị từ chối:** Chọn mô hình/siêu tham số chỉ bằng điểm trung bình trên `building_train_8` hoặc trên 1 kịch bản đơn lẻ `atlanta_2`.
