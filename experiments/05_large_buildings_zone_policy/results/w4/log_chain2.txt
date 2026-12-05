@@ -1,0 +1,1 @@
+t_zs_short zs:zs_mass=10,zs_max=6 n 400 loss 0.00888 comf 0.0 en 0.00284 carb 0.00603 secs 100

@@ -1,0 +1,20 @@
+W4 - 0504 Fairbanks, v6, zone lon/thieu cong suat (1 seed, cua so Chu nhat 06:00 + 1440/1728 buoc; 864 buoc khong chua gio loi)
+
+Dinh chinh w2: (1) w2 ghep ten zone (thu tu tracker VAV_1,VAV_10..) voi dien tich (thu tu tu nhien) nen "VAV_6 743 m2 / VAV_40 290 m2" sai; dung la 371 / 543 m2. corr(log dien tich, in-band) = +0.03; zone 1026 m2 (VAV_45) in-band 99%. Tien de "zone lon" khong dung. (2) Thu Hai 2023-01-02 la ngay le: 0 nguoi, comfort = 0 (v6 khong biet), nen "Mon 07:00 in-band 0.22" khong co y nghia.
+864 buoc: comfort 0.0033 (loss 0.0356), khong co gio loi; loi nam o Tue-Thu (-22..-37 C). Dung 1440/1728 buoc.
+
+Cong suat toi da (mo hinh sim): q = G(sa-Tz)+min(561.6(tw-sa), G(308.15-sa)); AHU khong tu suoi duoc (sa<=0.7Tin+0.3oat ~278K luc -35C). Toi uu G*=1.24 kW/K (0.99 m3/s), q_max = 17.6 kW o Tz=294.1 (tw 345); tw 350 -> 19.0 kW (+7%). KHONG phai 34 kW (2 m3/s*1207*14K). v6 da chay dung diem toi uu: q thuc/q_cap = 0.98-1.00 o gio thieu, van ~85% so buoc co van >=99% o 8 zone xau.
+Zone | m2 | nguoi | UA_RLS | can (RLS tho, oat 238K) | tran 17.2 | ket luan
+VAV_40 | 543 | 1 | 554 | 23.3 kW (1.35x) | thieu cong suat (i); in-band 0% ca khi preheat 6h
+VAV_6 | 371 | 1 | 452 | 15.9 (0.92x; hieu chinh 1.38x+3kW ~25) | (i) thuc te; in-band 0%
+VAV_15/7/46/22/38/32 | 310-798 | 1 | 317-428 | 10.0-12.6 (0.58-0.73x) | (ii) dieu khien: dat band Tue chieu, tut Wed/Thu do hoi phuc tu nhiet do dem 3-9 C
+(RLS tho thap hon q do thuc ~1.38x+3 kW, corr 0.98 tren 43 zone in-band.)
+Dem v6 tat suoi (lo=274 K), khoi luong nhiet ~234 kJ/m2K -> sang phai hoi phuc 8-12 K.
+
+Cac bien the (1440 buoc, chenh lech cap doi vs v6 loss 0.08259 / comfort 0.02098 / energy 0.01837 / carbon 0.04324):
+early3 loss +0.09%, comfort -8%, energy +3%; early4 +0.78%, -12%, +5%; arrival_lead1.0 +0.50%, -1.4%, +1.3%; setback0.5 +1.44%, -1.4%; setback1.0 +1.04%, -46%, +17%; water350 -2.46%, -17.5%, +3.6%; zone-lead (w4_policy.ZonePolicy zs_mass=10,zs_max=6) +0.21%, -50%, +18%.
+Cua so 1440 cat o Fri 06:00 nen tinh nang preheat Fri 00-06 nhung loi ich nam ngoai cua so. 1728 buoc (v6 loss 0.09269, comfort 0.02448): zone-lead -5.87% (comfort -50%, energy +10.8%, carbon +9.8%); water350 -2.71%; zone-lead+water350 -7.31% (comfort -62%, energy +13.7%). In-band 8 zone xau (tb): 0.113 -> 0.297 (zone-lead) -> 0.400 (ket hop); VAV_6/40 van 0%.
+PID: in-band 0% o ca 8 zone (44/51 zone <25%), loss 0.295 (+257%); chay 2.0 m3/s khong khi 274K nen KHONG dung de chung minh gioi han cong suat.
+Nhieu: 1 seed, khong lap lai. Zone-lead am ca 3 ngay lanh (Tue/Wed/Thu -0.0043/-0.0115/-0.0127) nhung 3 ngay tuong quan; early3/4/lead1/setback0.5 (|d|<1.5%) khong tach duoc khoi nhieu. Preheat ngay le Thu Hai ton +0.0007.
+Ket luan: comfort = 26% loss; ~47% comfort-shortfall la VAV_6+40 (capacity-limited), 43% la 6 zone (ii), 11% con lai. Co the tranh gross >=62% comfort (16% loss) nhung tra 9% loss nang luong -> rong -7.3%. Phan nang luong: khong tim thay giam (moi bien the +3..+18%). Tot nhat: zone-lead (+water 350).
+Tep: w4_out/*.npz, w4_run.py, w4_an.py, w4_cmp.py, w4_policy.py

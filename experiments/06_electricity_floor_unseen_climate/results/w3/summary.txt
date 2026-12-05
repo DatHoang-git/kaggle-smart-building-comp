@@ -1,0 +1,18 @@
+W3 - dien nang v6 tren toa nha lon (Phoenix, bat dau CN 2023-07-16 06:00, 864 buoc = CN + T2 + T3, 1 seed)
+Chay: 0504 v6, 0502 v6, 0504 pid_water, (them tr1 v6 va tr1 pid_water de doi chieu). Moi lan 1 tien trinh. Script: w3_run.py (harness e_run), w3_an_lib.py (e_an), w3_an.py, w3_runall*.sh. Chi tiet: w3_out/*_an.txt
+
+1) Ket luan chinh: dien (quat + chiller) cua v6 tren toa nha lon CHAM SAN cau truc (ti le 1.000), khong co slack >=5%.
+   (fan+chiller)/JF: 0504 1.000 (ca ngay, T2-T3 8-18h, che do comfort, dem); 0502 1.000 (du 0.3 kWh tren 3356 kWh). fan/fanMin 1.000-1.002; chiller/chillMin 1.000. Hoi tiec SAT/rec 0.000%; hoi tiec trong mo hinh rieng cua v6 0.0000%.
+   v6 chon SAT=285 K (min), rec=0.70 (tran cung max_recirculation=0.7 trong air_handler.py) o moi buoc co tai; tai moi buoc grid nay cung la toi uu.
+2) Vi sao 'loss' lon cao hon (muc chuan hoa): mau so phan thuong nang luong = 80 kW x so AHU (config.gin). Cung harness, 864 buoc:
+   tr1 (5668 m2, 4 AHU): 19.2 kW, 3.38 W/m2, 4.80 kW/AHU, energy 0.00911
+   0502 (15664 m2, 5 AHU): 46.6 kW, 2.98 W/m2, 9.32 kW/AHU, energy 0.01766 (x1.94 so voi tr1; kW/AHU x1.94)
+   0504 (22861 m2, 6 AHU): 69.8 kW, 3.05 W/m2, 11.63 kW/AHU, energy 0.02208 (x2.42; kW/AHU x2.42)
+   => cuong do dien theo m2 THAP hon 10-12% tren toa lon; 'loss' tang vi dien/AHU tang theo dien tich/AHU (vat ly + chuan hoa theo AHU), khong phai slack.
+3) Cau phan dien 0504 v6 (kW TB): ca ngay 69.8 = fan 9.5 (13.6%) + chiller 60.3 (86.4%); T2-T3 8-18h 171.2 = fan 19.8 + chiller 151.4; dem/ngoai gio 9.2 (AHU chay 7% so buoc, ~8% dien). 0502: 46.6 = fan 5.2 + chiller 41.4; 8-18h 100.4 = 6.5 + 93.9; ngoai gio 10.9 (~15% dien). CN: AHU khong chay.
+   Tai chiller: OA = 27% tai cuon (0504 va 0502).
+4) Luu luong: trung binh 5.2-5.5x luu luong toi thieu moi zone (0504 8-18h); zone o damper min 1.0% (0504), 0.0% (0502); luu luong tren nhu cau tai 0.0%. Ngoai gio: 16-23% zone-buoc o damper min nhung chi mang 3-4% tai lanh.
+5) Overcool (T < dinh dai - 0.5 K), zone-buoc: 8-18h T2-T3: 0502 0.1%, 0504 0.1%; che do comfort 0.4-0.7%. Ngoai gio 20-25% (chu yeu CN/dem tu troi) nhung chi 2.2-3.6% tai lanh vao cac zone-buoc nay. T trung binh 8-18h = dinh dai - 0.06 K. Dem 22-6: T cao hon dinh 1.9-2.75 K, AHU chay 12% buoc.
+6) pid_water 0504 (cung 864 buoc): dien 96.4 kW (fan 29.2, chiller 67.3) so voi v6 69.8; 8-18h 210.9 vs 171.2; dem/ngoai gio 32.7 vs 9.2. So voi san: tong 1.124 (8-18h), 1.169 (ca ngay), ngoai gio 1.355; quat 1.35x (8-18h), 5.9x (ngoai gio). PID chi thap hon v6 o chiller 8-18h (143.2 vs 151.4 kW, -5%; Dnet 363 vs 388 kW) vi 73% zone-buoc nam TREN dai (comfort loss 0.0325 = 47% loss), khong phai nho hieu qua.
+7) Hien tuong 'PID loss thap hon tren toa lon' (0.0699 vs 0.0989 o tr1, 864 buoc): tr1 PID overcool (43% zone-buoc 8-18h < dinh-0.5 K, 15% < can duoi; 74% tai lanh vao zone overcool), co reheat 18.3 kW + gas 17.9 kW, luu luong 30.6% tren nhu cau; 0504 PID khong reheat, khong overcool nhieu (12.7%), SAT 289 K (v6: 285) -> thieu lanh. Comfort 0.0325 vs 0.0573, carbon 0.0070 vs 0.0105. Co che PID chua kiem chung rieng, chi 2 lan chay.
+Han che: 1 seed, 3 ngay (CN + 2 ngay lam viec), 1 thoi tiet; san = sàn cau truc cho nhiet giao nhan D da biet (khong bao gom thay doi tai/dich thoi gian); 8-18h chi 2 ngay.

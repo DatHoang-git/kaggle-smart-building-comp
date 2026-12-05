@@ -1,0 +1,121 @@
+Y1 count-constrained occupancy localisation : offline analysis of recorded v6 traces (NO new simulation episode, no smoke run needed)
+Traces used: o_out/fb_pass1.npz (fairbanks_1, 30d, 8640 steps), o_out/at_pass1.npz (atlanta_1, 30d), e_out/occ_atlanta_5.npz, e_out/occ_phoenix_5.npz, e_out/occ_singapore_8.npz (7d, 2016 steps).
+ All recorded with RecPolicy = unchanged v6 closed loop (o_oracle.py mode=rec / e_run). Stored per step: true per-zone occupancy occ (used for EVALUATION and for training the evidence model on OTHER buildings only),
+ obs num_occupants (nocc_obs), per-zone RLS one-step prediction error e = T_obs - T_pred.
+ Does e include the controllers own actuation? T_pred contains the policy model term g*(G*sa+Q) built from its own recorded flows/supply temps plus the EMA bias, i.e. own actuation is modelled out
+  (residual model error of the actuation term remains, unquantified). Then I remove the common mode: e_cm = e - median over zones at the same step.
+ Note: the per-step e noise here is MAD 0.003-0.006 K (weekday 6-19h) and the per-person jump in e_cm is ~0.02-0.03 K at lag 3 (not 0.05 K); the 0.0014 K figure from res_0502 is not what these traces show.
+TIMING (exact on all 5 traces): nocc_obs[j] == totocc[j-2]; response of e to an occupancy change at index i is at e[i+3] (lags 0-2 ~0 = control, lag 3 peak, lag 4 ~0.55x, lag>=5 ~0.3x).
+ => at decision step j the policy knows N up to index j-2 and the residual evidence for events up to index j-3; the filter state for index j-3 is rolled forward 1 count-only step + 2 hazard-only steps to j. Fully causal.
+COUNT FACT: dN is NOT mostly +-1. Arrival steps with dN=+1/+2/+3/+4+ : fb 499/228/73/38, at1 495/168/57/21 etc. (about 40-50% of event steps move >=2 people), so the filter picks k=|dN| zones (conditional-Bernoulli/ESP posterior), not one.
+EVAL POPULATION: weekday steps of occupied days only (weekday holidays have N=0 all day: fb Jan 2 + Jan 16, at1 2 days; they are excluded because N=0 trivially gives p_empty=1); first occupied day dropped (burn-in for the causal noise scale).
+ Event steps: arrivals 6:00-12:55, departures 13:00-19:00 (verified: no step has both signs). Zones hold 0-2 people (at5 max 1). occupancy of phoenix_5 and singapore_8 is IDENTICAL (same seed) so they are not independent samples; weather/e differ.
+EVIDENCE MODEL (primary, label: MF-emp): z = e_cm/sigma_z with sigma_z = causal robust (MAD) weekday-daytime noise of zone z from earlier days; likelihood ratio LR(z) = isotonic-calibrated p(event|z)/prior odds, fitted on the OTHER buildings only
+ (leave-one-building-out; ph5 and sg8 are excluded together). Filter = mean-field per-zone count (0/1/2), per-person hazard (arrival: 2-c, departure: c), exact conditional-Bernoulli inclusion posterior for k=|dN| zones,
+ then exponential tilt so that sum_z E[c_z] = N (count conservation), reset when N=0. Sensitivity: Gaussian LR with fixed effect size d0 in {1.0,1.5,2.0,2.5} (no labels at all) and a 2000-particle joint filter.
+  fairbanks_1(30d)  steps 8640 zones 39 occupied weekdays 20, eval days 19
+  atlanta_1(30d)    steps 8640 zones 30 occupied weekdays 21, eval days 20
+  atlanta_5(7d)     steps 2016 zones 54 occupied weekdays 5, eval days 4
+  phoenix_5(7d)     steps 2016 zones 39 occupied weekdays 5, eval days 4
+  singapore_8(7d)   steps 2016 zones 39 occupied weekdays 5, eval days 4
+
+=== 1. LOCALISATION per event step (truth = zones whose occupancy changed in that step; sample sizes = events / zone-events) ===
+raw = argmax over zones of z-scored e_cm at lag 3 (unconstrained one-shot, no state); lag4 / max34 / max345 = lag 4 only / max over lags {3,4} / {3,4,5} (1-step / 2-step delay allowance); lag2 = control (should be chance).
+MF-emp = count-constrained filter (top-1 of posterior inclusion probability; topk = precision when choosing k=|dN| zones); MF-d1.5 = Gaussian-LR variant without any labels.
+fairbanks_1(30d)  ARR events  795 zone-events 1253 | chance 0.040 | raw lag3 top1 0.620 top3 0.782 topk 0.555 | lag4 0.352 max34 0.501 max345 0.428 lag2(ctrl) 0.029 | MF-emp top1 0.731 top3 0.831 topk 0.659 | MF-d1.5 top1 0.703
+fairbanks_1(30d)  DEP events  686 zone-events 1103 | chance 0.041 | raw lag3 top1 0.821 top3 0.966 topk 0.778 | lag4 0.458 max34 0.640 max345 0.538 lag2(ctrl) 0.026 | MF-emp top1 0.908 top3 0.983 topk 0.866 | MF-d1.5 top1 0.870 | raw lag3 among TRULY-occupied zones top1 0.897; among filter-believed-occupied (P_occ>0.3) top1 0.835
+atlanta_1(30d)    ARR events  701 zone-events 1017 | chance 0.048 | raw lag3 top1 0.735 top3 0.850 topk 0.670 | lag4 0.395 max34 0.601 max345 0.504 lag2(ctrl) 0.026 | MF-emp top1 0.775 top3 0.886 topk 0.717 | MF-d1.5 top1 0.736
+atlanta_1(30d)    DEP events  611 zone-events  881 | chance 0.048 | raw lag3 top1 0.849 top3 0.984 topk 0.826 | lag4 0.476 max34 0.668 max345 0.535 lag2(ctrl) 0.033 | MF-emp top1 0.918 top3 0.993 topk 0.899 | MF-d1.5 top1 0.905 | raw lag3 among TRULY-occupied zones top1 0.923; among filter-believed-occupied (P_occ>0.3) top1 0.861
+atlanta_5(7d)     ARR events  146 zone-events  195 | chance 0.025 | raw lag3 top1 0.425 top3 0.610 topk 0.421 | lag4 0.089 max34 0.295 max345 0.205 lag2(ctrl) 0.021 | MF-emp top1 0.555 top3 0.685 topk 0.497 | MF-d1.5 top1 0.479
+atlanta_5(7d)     DEP events  125 zone-events  170 | chance 0.025 | raw lag3 top1 0.688 top3 0.832 topk 0.606 | lag4 0.096 max34 0.488 max345 0.400 lag2(ctrl) 0.000 | MF-emp top1 0.696 top3 0.816 topk 0.635 | MF-d1.5 top1 0.624 | raw lag3 among TRULY-occupied zones top1 0.768; among filter-believed-occupied (P_occ>0.3) top1 0.648
+phoenix_5(7d)     ARR events  179 zone-events  290 | chance 0.042 | raw lag3 top1 0.849 top3 0.944 topk 0.769 | lag4 0.341 max34 0.615 max345 0.480 lag2(ctrl) 0.017 | MF-emp top1 0.916 top3 0.944 topk 0.852 | MF-d1.5 top1 0.872
+phoenix_5(7d)     DEP events  163 zone-events  265 | chance 0.042 | raw lag3 top1 0.883 top3 0.982 topk 0.826 | lag4 0.362 max34 0.669 max345 0.534 lag2(ctrl) 0.037 | MF-emp top1 0.951 top3 0.988 topk 0.917 | MF-d1.5 top1 0.945 | raw lag3 among TRULY-occupied zones top1 0.939; among filter-believed-occupied (P_occ>0.3) top1 0.877
+singapore_8(7d)   ARR events  179 zone-events  290 | chance 0.042 | raw lag3 top1 0.676 top3 0.816 topk 0.638 | lag4 0.162 max34 0.453 max345 0.330 lag2(ctrl) 0.022 | MF-emp top1 0.754 top3 0.860 topk 0.731 | MF-d1.5 top1 0.693
+singapore_8(7d)   DEP events  163 zone-events  265 | chance 0.042 | raw lag3 top1 0.767 top3 0.896 topk 0.755 | lag4 0.202 max34 0.540 max345 0.454 lag2(ctrl) 0.037 | MF-emp top1 0.883 top3 0.951 topk 0.853 | MF-d1.5 top1 0.859 | raw lag3 among TRULY-occupied zones top1 0.847; among filter-believed-occupied (P_occ>0.3) top1 0.810
+--- pooled over the 5 traces (event-weighted; ph5/sg8 share occupancy) ---
+  ARR events 2000 : raw top1 0.671 ; MF-emp top1 0.752 (macro mean over traces 0.746)
+  DEP events 1748 : raw top1 0.822 ; MF-emp top1 0.898 (macro mean over traces 0.871)
+
+=== 2. COUNT-CONSTRAINED vs UNCONSTRAINED threshold detector (same z-scored e_cm lag-3 score; ALL zone-steps of the phase window incl. neighbours of events) ===
+fairbanks_1(30d)  ARR zone-steps  58968 positives 1253 (base rate 0.0212) | UNCONSTRAINED AUC 0.887; precision at FPR5% (recall 0.63) = 0.214; at FPR1% (recall 0.19) = 0.289; at recall 0.66 = 0.200 | COUNT-CONSTRAINED k=dN: precision=recall=0.659 (MF-emp)
+fairbanks_1(30d)  DEP zone-steps  50544 positives 1103 (base rate 0.0218) | UNCONSTRAINED AUC 0.985; precision at FPR5% (recall 0.94) = 0.296; at FPR1% (recall 0.64) = 0.589; at recall 0.87 = 0.399 | COUNT-CONSTRAINED k=dN: precision=recall=0.866 (MF-emp)
+atlanta_1(30d)    ARR zone-steps  47880 positives 1017 (base rate 0.0212) | UNCONSTRAINED AUC 0.914; precision at FPR5% (recall 0.74) = 0.243; at FPR1% (recall 0.38) = 0.450; at recall 0.72 = 0.256 | COUNT-CONSTRAINED k=dN: precision=recall=0.717 (MF-emp)
+atlanta_1(30d)    DEP zone-steps  41040 positives  881 (base rate 0.0215) | UNCONSTRAINED AUC 0.987; precision at FPR5% (recall 0.95) = 0.295; at FPR1% (recall 0.74) = 0.618; at recall 0.90 = 0.401 | COUNT-CONSTRAINED k=dN: precision=recall=0.899 (MF-emp)
+atlanta_5(7d)     ARR zone-steps  18144 positives  195 (base rate 0.0107) | UNCONSTRAINED AUC 0.899; precision at FPR5% (recall 0.55) = 0.107; at FPR1% (recall 0.25) = 0.214; at recall 0.50 = 0.130 | COUNT-CONSTRAINED k=dN: precision=recall=0.497 (MF-emp)
+atlanta_5(7d)     DEP zone-steps  15552 positives  170 (base rate 0.0109) | UNCONSTRAINED AUC 0.957; precision at FPR5% (recall 0.82) = 0.153; at FPR1% (recall 0.49) = 0.350; at recall 0.64 = 0.300 | COUNT-CONSTRAINED k=dN: precision=recall=0.635 (MF-emp)
+phoenix_5(7d)     ARR zone-steps  13104 positives  290 (base rate 0.0221) | UNCONSTRAINED AUC 0.967; precision at FPR5% (recall 0.90) = 0.289; at FPR1% (recall 0.61) = 0.580; at recall 0.85 = 0.361 | COUNT-CONSTRAINED k=dN: precision=recall=0.852 (MF-emp)
+phoenix_5(7d)     DEP zone-steps  11232 positives  265 (base rate 0.0236) | UNCONSTRAINED AUC 0.991; precision at FPR5% (recall 0.96) = 0.317; at FPR1% (recall 0.80) = 0.660; at recall 0.92 = 0.465 | COUNT-CONSTRAINED k=dN: precision=recall=0.917 (MF-emp)
+singapore_8(7d)   ARR zone-steps  13104 positives  290 (base rate 0.0221) | UNCONSTRAINED AUC 0.927; precision at FPR5% (recall 0.64) = 0.225; at FPR1% (recall 0.12) = 0.215; at recall 0.73 = 0.184 | COUNT-CONSTRAINED k=dN: precision=recall=0.731 (MF-emp)
+singapore_8(7d)   DEP zone-steps  11232 positives  265 (base rate 0.0236) | UNCONSTRAINED AUC 0.976; precision at FPR5% (recall 0.90) = 0.303; at FPR1% (recall 0.55) = 0.569; at recall 0.85 = 0.338 | COUNT-CONSTRAINED k=dN: precision=recall=0.853 (MF-emp)
+
+=== 3. STATE ESTIMATION at decision time j (counts <=j-2, residuals <=j; target = TRUE occ[j]); weekdays 8-18h of occupied days, burn-in dropped ===
+catch = truly-empty zone-steps classified empty (p_empty>t) / truly-empty zone-steps ; FDR = occupied among classified-empty (the false-empty rate that costs comfort); miss = occupied&classified-empty / all occupied zone-steps ; all = same / all zone-steps.
+-- fairbanks_1(30d) : zone-steps 84240, truly empty 0.230 (8-13h 0.082, 13-18h 0.379)
+   MF-emp (PRIMARY)                                                       AUC 0.879 APemp 0.743 APocc 0.953 | p>0.9 catch 0.232 FDR 0.0333 miss 0.0024 all 0.0018 (classified 4661, false 155) | 8-13h catch 0.000 | 13-18h catch 0.282
+   PF-emp (2000 particles)                                                AUC 0.863 APemp 0.689 APocc 0.947 | p>0.9 catch 0.332 FDR 0.1703 miss 0.0204 all 0.0157 (classified 7759, false 1321) | 8-13h catch 0.000 | 13-18h catch 0.403
+   MF-Gauss d0=1.0                                                        AUC 0.868 APemp 0.703 APocc 0.949 | p>0.9 catch 0.047 FDR 0.0054 miss 0.0001 all 0.0001 (classified 918, false 5) | 8-13h catch 0.000 | 13-18h catch 0.057
+   MF-Gauss d0=1.5                                                        AUC 0.868 APemp 0.701 APocc 0.951 | p>0.9 catch 0.278 FDR 0.1104 miss 0.0103 all 0.0079 (classified 6058, false 669) | 8-13h catch 0.000 | 13-18h catch 0.338
+   MF-Gauss d0=2.0                                                        AUC 0.869 APemp 0.695 APocc 0.953 | p>0.9 catch 0.378 FDR 0.1884 miss 0.0263 all 0.0202 (classified 9046, false 1704) | 8-13h catch 0.000 | 13-18h catch 0.460
+   MF-Gauss d0=2.5                                                        AUC 0.869 APemp 0.692 APocc 0.953 | p>0.9 catch 0.426 FDR 0.2207 miss 0.0362 all 0.0278 (classified 10620, false 2344) | 8-13h catch 0.000 | 13-18h catch 0.518
+   count-only (no temperature)                                            AUC 0.834 APemp 0.583 APocc 0.940 | p>0.9 catch 0.000 FDR 0.0000 miss 0.0000 all 0.0000 (classified 0, false 0) | 8-13h catch 0.000 | 13-18h catch 0.000
+   CEILING: every event perfectly localised (state j-3 exact)+counts+hazards AUC 0.991 APemp 0.978 APocc 0.997 | p>0.9 catch 0.748 FDR 0.0000 miss 0.0000 all 0.0000 (classified 14519, false 0) | 8-13h catch 0.000 | 13-18h catch 0.909
+-- atlanta_1(30d) : zone-steps 68400, truly empty 0.215 (8-13h 0.060, 13-18h 0.370)
+   MF-emp (PRIMARY)                                                       AUC 0.920 APemp 0.804 APocc 0.974 | p>0.9 catch 0.320 FDR 0.0288 miss 0.0026 all 0.0020 (classified 4860, false 140) | 8-13h catch 0.000 | 13-18h catch 0.373
+   PF-emp (2000 particles)                                                AUC 0.909 APemp 0.766 APocc 0.970 | p>0.9 catch 0.395 FDR 0.1226 miss 0.0152 all 0.0119 (classified 6640, false 814) | 8-13h catch 0.000 | 13-18h catch 0.460
+   MF-Gauss d0=1.0                                                        AUC 0.912 APemp 0.757 APocc 0.972 | p>0.9 catch 0.066 FDR 0.0385 miss 0.0007 all 0.0006 (classified 1014, false 39) | 8-13h catch 0.000 | 13-18h catch 0.077
+   MF-Gauss d0=1.5                                                        AUC 0.913 APemp 0.763 APocc 0.973 | p>0.9 catch 0.308 FDR 0.0783 miss 0.0072 all 0.0056 (classified 4928, false 386) | 8-13h catch 0.000 | 13-18h catch 0.359
+   MF-Gauss d0=2.0                                                        AUC 0.912 APemp 0.760 APocc 0.973 | p>0.9 catch 0.387 FDR 0.1215 miss 0.0147 all 0.0115 (classified 6483, false 788) | 8-13h catch 0.000 | 13-18h catch 0.450
+   MF-Gauss d0=2.5                                                        AUC 0.910 APemp 0.757 APocc 0.973 | p>0.9 catch 0.431 FDR 0.1382 miss 0.0190 all 0.0149 (classified 7375, false 1019) | 8-13h catch 0.000 | 13-18h catch 0.502
+   count-only (no temperature)                                            AUC 0.859 APemp 0.589 APocc 0.957 | p>0.9 catch 0.000 FDR 0.0000 miss 0.0000 all 0.0000 (classified 0, false 0) | 8-13h catch 0.000 | 13-18h catch 0.000
+   CEILING: every event perfectly localised (state j-3 exact)+counts+hazards AUC 0.991 APemp 0.975 APocc 0.997 | p>0.9 catch 0.781 FDR 0.0000 miss 0.0000 all 0.0000 (classified 11508, false 0) | 8-13h catch 0.000 | 13-18h catch 0.908
+-- atlanta_5(7d) : zone-steps 25920, truly empty 0.412 (8-13h 0.239, 13-18h 0.585)
+   MF-emp (PRIMARY)                                                       AUC 0.797 APemp 0.731 APocc 0.850 | p>0.9 catch 0.193 FDR 0.1459 miss 0.0231 all 0.0136 (classified 2412, false 352) | 8-13h catch 0.000 | 13-18h catch 0.272
+   PF-emp (2000 particles)                                                AUC 0.788 APemp 0.734 APocc 0.838 | p>0.9 catch 0.383 FDR 0.1442 miss 0.0451 all 0.0265 (classified 4772, false 688) | 8-13h catch 0.000 | 13-18h catch 0.539
+   MF-Gauss d0=1.0                                                        AUC 0.783 APemp 0.703 APocc 0.841 | p>0.9 catch 0.150 FDR 0.1483 miss 0.0183 all 0.0108 (classified 1881, false 279) | 8-13h catch 0.000 | 13-18h catch 0.211
+   MF-Gauss d0=1.5                                                        AUC 0.767 APemp 0.662 APocc 0.839 | p>0.9 catch 0.250 FDR 0.2522 miss 0.0589 all 0.0346 (classified 3561, false 898) | 8-13h catch 0.000 | 13-18h catch 0.351
+   MF-Gauss d0=2.0                                                        AUC 0.759 APemp 0.648 APocc 0.836 | p>0.9 catch 0.289 FDR 0.2614 miss 0.0715 all 0.0421 (classified 4174, false 1091) | 8-13h catch 0.000 | 13-18h catch 0.407
+   MF-Gauss d0=2.5                                                        AUC 0.754 APemp 0.641 APocc 0.833 | p>0.9 catch 0.307 FDR 0.2689 miss 0.0792 all 0.0466 (classified 4488, false 1207) | 8-13h catch 0.000 | 13-18h catch 0.433
+   count-only (no temperature)                                            AUC 0.793 APemp 0.732 APocc 0.824 | p>0.9 catch 0.046 FDR 0.0926 miss 0.0033 all 0.0019 (classified 540, false 50) | 8-13h catch 0.000 | 13-18h catch 0.065
+   CEILING: every event perfectly localised (state j-3 exact)+counts+hazards AUC 0.991 APemp 0.987 APocc 0.992 | p>0.9 catch 0.663 FDR 0.0004 miss 0.0002 all 0.0001 (classified 7083, false 3) | 8-13h catch 0.000 | 13-18h catch 0.934
+-- phoenix_5(7d) : zone-steps 18720, truly empty 0.214 (8-13h 0.072, 13-18h 0.357)
+   MF-emp (PRIMARY)                                                       AUC 0.939 APemp 0.828 APocc 0.983 | p>0.9 catch 0.338 FDR 0.0051 miss 0.0005 all 0.0004 (classified 1362, false 7) | 8-13h catch 0.000 | 13-18h catch 0.406
+   PF-emp (2000 particles)                                                AUC 0.928 APemp 0.779 APocc 0.980 | p>0.9 catch 0.398 FDR 0.0917 miss 0.0109 all 0.0086 (classified 1756, false 161) | 8-13h catch 0.000 | 13-18h catch 0.477
+   MF-Gauss d0=1.0                                                        AUC 0.940 APemp 0.831 APocc 0.983 | p>0.9 catch 0.031 FDR 0.0000 miss 0.0000 all 0.0000 (classified 124, false 0) | 8-13h catch 0.000 | 13-18h catch 0.037
+   MF-Gauss d0=1.5                                                        AUC 0.946 APemp 0.841 APocc 0.985 | p>0.9 catch 0.303 FDR 0.0241 miss 0.0020 all 0.0016 (classified 1247, false 30) | 8-13h catch 0.000 | 13-18h catch 0.364
+   MF-Gauss d0=2.0                                                        AUC 0.945 APemp 0.836 APocc 0.985 | p>0.9 catch 0.414 FDR 0.0664 miss 0.0080 all 0.0063 (classified 1778, false 118) | 8-13h catch 0.000 | 13-18h catch 0.497
+   MF-Gauss d0=2.5                                                        AUC 0.944 APemp 0.832 APocc 0.985 | p>0.9 catch 0.477 FDR 0.0794 miss 0.0112 all 0.0088 (classified 2078, false 165) | 8-13h catch 0.000 | 13-18h catch 0.573
+   count-only (no temperature)                                            AUC 0.849 APemp 0.584 APocc 0.952 | p>0.9 catch 0.000 FDR 0.0000 miss 0.0000 all 0.0000 (classified 0, false 0) | 8-13h catch 0.000 | 13-18h catch 0.000
+   CEILING: every event perfectly localised (state j-3 exact)+counts+hazards AUC 0.990 APemp 0.973 APocc 0.997 | p>0.9 catch 0.747 FDR 0.0000 miss 0.0000 all 0.0000 (classified 2997, false 0) | 8-13h catch 0.000 | 13-18h catch 0.897
+-- singapore_8(7d) : zone-steps 18720, truly empty 0.214 (8-13h 0.072, 13-18h 0.357)
+   MF-emp (PRIMARY)                                                       AUC 0.905 APemp 0.766 APocc 0.971 | p>0.9 catch 0.279 FDR 0.0244 miss 0.0019 all 0.0015 (classified 1146, false 28) | 8-13h catch 0.000 | 13-18h catch 0.335
+   PF-emp (2000 particles)                                                AUC 0.888 APemp 0.713 APocc 0.964 | p>0.9 catch 0.363 FDR 0.1441 miss 0.0167 all 0.0131 (classified 1700, false 245) | 8-13h catch 0.000 | 13-18h catch 0.435
+   MF-Gauss d0=1.0                                                        AUC 0.902 APemp 0.754 APocc 0.970 | p>0.9 catch 0.046 FDR 0.0054 miss 0.0001 all 0.0001 (classified 184, false 1) | 8-13h catch 0.000 | 13-18h catch 0.055
+   MF-Gauss d0=1.5                                                        AUC 0.904 APemp 0.761 APocc 0.971 | p>0.9 catch 0.298 FDR 0.0285 miss 0.0024 all 0.0019 (classified 1229, false 35) | 8-13h catch 0.000 | 13-18h catch 0.357
+   MF-Gauss d0=2.0                                                        AUC 0.904 APemp 0.762 APocc 0.971 | p>0.9 catch 0.363 FDR 0.0927 miss 0.0101 all 0.0080 (classified 1607, false 149) | 8-13h catch 0.000 | 13-18h catch 0.436
+   MF-Gauss d0=2.5                                                        AUC 0.904 APemp 0.761 APocc 0.971 | p>0.9 catch 0.415 FDR 0.1383 miss 0.0182 all 0.0143 (classified 1930, false 267) | 8-13h catch 0.000 | 13-18h catch 0.498
+   count-only (no temperature)                                            AUC 0.849 APemp 0.584 APocc 0.952 | p>0.9 catch 0.000 FDR 0.0000 miss 0.0000 all 0.0000 (classified 0, false 0) | 8-13h catch 0.000 | 13-18h catch 0.000
+   CEILING: every event perfectly localised (state j-3 exact)+counts+hazards AUC 0.990 APemp 0.973 APocc 0.997 | p>0.9 catch 0.747 FDR 0.0000 miss 0.0000 all 0.0000 (classified 2997, false 0) | 8-13h catch 0.000 | 13-18h catch 0.897
+
+--- MF-emp threshold sweep (8-18h): t -> catch / FDR ---
+fairbanks_1(30d)  t=0.50 0.619/0.3300 ; t=0.70 0.441/0.1962 ; t=0.80 0.349/0.1178 ; t=0.85 0.297/0.0743 ; t=0.90 0.232/0.0333 ; t=0.95 0.134/0.0027 ; t=0.98 0.049/0.0000
+atlanta_1(30d)    t=0.50 0.671/0.2714 ; t=0.70 0.505/0.1430 ; t=0.80 0.428/0.0796 ; t=0.85 0.380/0.0550 ; t=0.90 0.320/0.0288 ; t=0.95 0.209/0.0219 ; t=0.98 0.078/0.0000
+atlanta_5(7d)     t=0.50 0.781/0.3949 ; t=0.70 0.611/0.3119 ; t=0.80 0.440/0.2248 ; t=0.85 0.311/0.1730 ; t=0.90 0.193/0.1459 ; t=0.95 0.063/0.0728 ; t=0.98 0.008/0.0000
+phoenix_5(7d)     t=0.50 0.657/0.2677 ; t=0.70 0.483/0.1252 ; t=0.80 0.426/0.0646 ; t=0.85 0.390/0.0213 ; t=0.90 0.338/0.0051 ; t=0.95 0.232/0.0000 ; t=0.98 0.065/0.0000
+singapore_8(7d)   t=0.50 0.574/0.2784 ; t=0.70 0.436/0.1726 ; t=0.80 0.371/0.1062 ; t=0.85 0.334/0.0668 ; t=0.90 0.279/0.0244 ; t=0.95 0.182/0.0000 ; t=0.98 0.083/0.0000
+--- best catch s.t. FDR<=3% over thresholds {0.5..0.9999} for MF-emp / PF-emp / Gaussian MF (tuned on the evaluated trace, optimistic) ---
+fairbanks_1(30d)  MF-emp: 0.134@t=0.950(FDR 0.003) | PF-emp: none | MF-Gauss d0=1.0: 0.047@t=0.900(FDR 0.005) | MF-Gauss d0=1.5: 0.090@t=0.970(FDR 0.026) | MF-Gauss d0=2.0: 0.084@t=0.995(FDR 0.028) | MF-Gauss d0=2.5: 0.004@t=1.000(FDR 0.000)
+atlanta_1(30d)    MF-emp: 0.320@t=0.900(FDR 0.029) | PF-emp: none | MF-Gauss d0=1.0: none | MF-Gauss d0=1.5: none | MF-Gauss d0=2.0: none | MF-Gauss d0=2.5: 0.007@t=1.000(FDR 0.000)
+atlanta_5(7d)     MF-emp: 0.008@t=0.980(FDR 0.000) | PF-emp: none | MF-Gauss d0=1.0: 0.000@t=0.990(FDR 0.000) | MF-Gauss d0=1.5: none | MF-Gauss d0=2.0: none | MF-Gauss d0=2.5: none
+phoenix_5(7d)     MF-emp: 0.390@t=0.850(FDR 0.021) | PF-emp: none | MF-Gauss d0=1.0: 0.237@t=0.800(FDR 0.018) | MF-Gauss d0=1.5: 0.303@t=0.900(FDR 0.024) | MF-Gauss d0=2.0: 0.250@t=0.970(FDR 0.028) | MF-Gauss d0=2.5: 0.150@t=0.995(FDR 0.000)
+singapore_8(7d)   MF-emp: 0.279@t=0.900(FDR 0.024) | PF-emp: none | MF-Gauss d0=1.0: 0.224@t=0.800(FDR 0.027) | MF-Gauss d0=1.5: 0.298@t=0.900(FDR 0.028) | MF-Gauss d0=2.0: 0.290@t=0.970(FDR 0.021) | MF-Gauss d0=2.5: 0.291@t=0.990(FDR 0.020)
+--- pooled over the 5 traces, MF-emp p>0.9 (zone-step weighted): ---
+  catch 0.260 FDR 0.0472 (false-empty zone-steps 682 of 14441 classified; truly empty 52839 of 216000 zone-steps)
+--- calibration of p_empty, MF-emp, pooled 13-18h: bin -> n, mean p, observed empty fraction ---
+   p in [0.00,0.10): n  29642 mean p 0.035 observed empty 0.036
+   p in [0.10,0.30): n  19579 mean p 0.194 observed empty 0.200
+   p in [0.30,0.50): n  15521 mean p 0.397 observed empty 0.387
+   p in [0.50,0.70): n  13091 mean p 0.599 observed empty 0.533
+   p in [0.70,0.80): n   6975 mean p 0.752 observed empty 0.637
+   p in [0.80,0.90): n   8751 mean p 0.852 observed empty 0.768
+   p in [0.90,0.95): n   6303 mean p 0.926 observed empty 0.912
+   p in [0.95,1.01): n   8138 mean p 0.973 observed empty 0.984

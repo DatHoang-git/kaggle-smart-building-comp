@@ -1,0 +1,21 @@
+
+=== 5. DECISION RULE (PROMISING iff arrival top-1 >=70% AND false-empty <=3% AND catch >=30% of truly-empty zone-steps in 8-18h; primary = MF-emp, p_empty>0.9) ===
+trace            arr top-1 (n events)   catch     false-empty(FDR)   verdict
+fairbanks_1      0.731 (795)  OK        0.232 X   0.0333 X (marginal)  FAIL (catch, FDR by 0.3 pt)
+atlanta_1        0.775 (701)  OK        0.320 OK  0.0288 OK           PASS
+atlanta_5 (7d)   0.555 (146)  X         0.193 X   0.1459 X            FAIL (all three; 1 person/zone, noisiest, 4 eval days)
+phoenix_5 (7d)   0.916 (179)  OK        0.338 OK  0.0051 OK           PASS
+singapore_8 (7d) 0.754 (179)  OK        0.279 X   0.0244 OK           FAIL (catch)  [same occupancy realisation as phoenix_5, not independent]
+pooled           0.752 (2000)             0.260     0.0472 (682/14441)
+VERDICT: REFUTE (marginal). Localisation passes (pooled top-1 0.75 vs 0.70; 4/5 traces), but the state-estimation part fails: pooled catch 26% (<30%) and pooled false-empty 4.7% (>3%);
+ only 2 of 5 traces (atlanta_1, phoenix_5) satisfy all three, and tuning thresholds on the evaluated trace does not rescue fairbanks_1 (best 13.4% catch at FDR<=3%) or atlanta_5 (0.8%).
+Why: (i) STRUCTURAL: in 8-13h (arrival phase) a not-yet-arrived zone still has 1-2 people to come, so p_empty>0.9 is unreachable (catch 0.000 in 8-13h for every method) and 8-13h holds 14-29% of the truly-empty zone-steps; the ceiling with PERFECT
+ localisation of every event is only 66-78% of empties in 8-18h (90-93% of those in 13-18h); (ii) the 3-step observation delay (count lags 2, thermal response at lag 3) and imperfect localisation (top-1 0.73-0.92) leave the real filter at ~1/3 of that ceiling;
+ (iii) per-zone SNR is modest (jump ~0.02-0.03 K vs MAD noise 0.003-0.006 K, heavy-tailed), so identifying that BOTH persons of a zone left is rarely certain.
+What the count constraint does buy: top-1 arrival localisation 0.67 -> 0.75 pooled (departure 0.82 -> 0.90) vs argmax alone, and precision at the same recall 2-3x higher than the free threshold detector (e.g. fairbanks arrivals 0.66 vs 0.20).
+ Counts alone (no temperature) give catch 0 at p>0.9; temperature residuals are what lifts it. A joint particle filter is not better (FDR 9-17%, overconfident); Gaussian-LR variants without labels are less well calibrated (FDR 2-26% at p>0.9 depending on d0).
+VALUE (estimate, gross, before any comfort penalty; see section 4): fairbanks_1 ~1.8-2.0% of loss (45-51% of the -3.95% oracle gain) ; atlanta_1 only ~0.5-0.7% of loss (5-7% of the -10.4% oracle gain, because 105% of that oracle gain comes from nights/weekends and 8-13h is negative).
+ Caveat: the 8-13h oracle loss (-109% share in fairbanks) is assumed not to be incurred by the inferred policy, which is generous; false releases: ~11-16 occupied zone-steps per day (of 2160-2808) are released.
+LIMITS: evidence model trained on other buildings of these same 5 traces (leave-building-out, ph5/sg8 removed together), only 5 traces = 4 independent occupancy realisations (ph5 and sg8 identical), three of them just 4 eval days; the first occupied day dropped (burn-in); weekday holidays excluded (N=0 gives trivial p_empty=1);
+ target = zone empty NOW (as specified); in 13-19h nobody returns after leaving, so 'empty now' and 'empty for the next 2h' coincide there.
+FILES: y1_lib.py y1_filt.py y1_filt2.py y1_pf.py y1_lr.py y1_ev.py y1_main2.py y1_value.py (+ exploratory y1_a0/a1/a2/t1-t7.py), outputs y1_out/summary.txt, summary_part1.txt, summary_part2.txt, y1_pe.pkl (decision-time p_empty per trace/method).

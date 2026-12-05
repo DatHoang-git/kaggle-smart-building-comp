@@ -1,0 +1,16 @@
+
+=== 4. VALUE ESTIMATE (proportional ESTIMATE from existing oracle runs, NOT a simulation) ===
+Oracle = o_out/*_pass2C (OraclePolicy H=2h, L=1h, eco_floor=1; same occupancy realisation as pass1; sees future occupancy): releases zone z when it stays empty >2h, ramps back 1h before arrival.
+Where can an inferred policy act? p_empty>0.9 is never reached in 8-13h (arrival phase: a not-yet-arrived zone still has 1-2 people to come, P(empty after 3 steps) <= ~0.83) => only 13-19h.
+Estimate = oracle total gain x (share of that gain earned on occupied weekdays 13-19h, post-burn-in days) x (fraction of oracle-released zone-steps in 13-19h that the inferred policy also releases at p_empty>0.9).
+Penalty side NOT estimated (no comfort-cost model for a falsely released occupied zone); only counts of false releases are given.
+fairbanks_1(30d): oracle loss 0.043357 -> 0.041645 = -3.95%. Share of the total oracle gain by period: weekday occupied 6-8h 0.06; weekday occupied 8-13h -1.09; weekday occupied 13-19h 1.51; all other times (nights, weekends, holidays, burn-in day) 0.52
+   13-19h window (18 days): oracle-released zone-steps 22306, inferred-released 7775, overlap 7489 ; capture fraction by zone-steps 0.336, reheat-Q-weighted 0.301
+   ESTIMATE (zone-step weights): ~2.00% of loss (= 51% of the oracle total 3.95%), gross
+   ESTIMATE (reheat-weighted weights): ~1.80% of loss (= 45% of the oracle total 3.95%), gross
+   false releases in window: 286 occupied zone-steps (15.9 per day of 2808 zone-steps) ; released but oracle would not (empty<2h ahead or occupied): 286
+atlanta_1(30d): oracle loss 0.004203 -> 0.003767 = -10.37%. Share of the total oracle gain by period: weekday occupied 6-8h 0.27; weekday occupied 8-13h -0.48; weekday occupied 13-19h 0.16; all other times (nights, weekends, holidays, burn-in day) 1.05
+   13-19h window (19 days): oracle-released zone-steps 17703, inferred-released 7535, overlap 7332 ; capture fraction by zone-steps 0.414, reheat-Q-weighted 0.294
+   ESTIMATE (zone-step weights): ~0.69% of loss (= 7% of the oracle total 10.37%), gross
+   ESTIMATE (reheat-weighted weights): ~0.49% of loss (= 5% of the oracle total 10.37%), gross
+   false releases in window: 203 occupied zone-steps (10.7 per day of 2160 zone-steps) ; released but oracle would not (empty<2h ahead or occupied): 203

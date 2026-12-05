@@ -1,0 +1,17 @@
+b0502fb_V0 v6 n 1728 loss 0.05292 comf 0.00529 en 0.01399 carb 0.03364 secs 276
+b0502fb_VC zs:zs_mass=10,zs_max=6,water_target=350 n 1728 loss 0.05208 comf 0.00014 en 0.01515 carb 0.03679 secs 286
+b0507fb_V0 v6 n 1728 loss 0.06474 comf 0.00964 en 0.01644 carb 0.03866 secs 541
+b0507fb_VC zs:zs_mass=10,zs_max=6,water_target=350 n 1728 loss 0.064 comf 0.00083 en 0.01891 carb 0.04426 secs 533
+b0521fb_V0 v6 n 1728 loss 0.06182 comf 0.00982 en 0.01526 carb 0.03674 secs 214
+b0521fb_VC zs:zs_mass=10,zs_max=6,water_target=350 n 1728 loss 0.06009 comf 0.00385 en 0.01663 carb 0.03961 secs 219
+b0502ph_V0 v6 n 864 loss 0.02185 comf 9e-05 en 0.01766 carb 0.00409 secs 139
+b0502ph_VC zs:zs_mass=10,zs_max=6,water_target=350 n 864 loss 0.02188 comf 9e-05 en 0.01767 carb 0.00412 secs 141
+b0500fb_V0 v6 n 1008 loss 0.02831 comf 0.0004 en 0.00826 carb 0.01964 secs 337
+b0500fb_VC zs:zs_mass=10,zs_max=6,water_target=350 n 1008 loss 0.02962 comf 0.00024 en 0.00862 carb 0.02076 secs 336
+b0502fb_VA zs:zs_mass=10,zs_max=6 n 1728 loss 0.05206 comf 0.0002 en 0.01513 carb 0.03673 secs 255
+b0502fb_VB kw:water_target=350 n 1728 loss 0.05205 comf 0.00392 en 0.01417 carb 0.03395 secs 253
+c0500fb1728_V0 v6 n 1728 loss 0.04089 comf 0.00196 en 0.01145 carb 0.02749 secs 562
+c0500fb1728_VC zs:zs_mass=10,zs_max=6,water_target=350 n 1728 loss 0.04144 comf 0.00023 en 0.01204 carb 0.02917 secs 566
+b0521fb_VA zs:zs_mass=10,zs_max=6 n 1728 loss 0.06122 comf 0.00558 en 0.01639 carb 0.03926 secs 206
+b0521fb_VB kw:water_target=350 n 1728 loss 0.06085 comf 0.00801 en 0.0156 carb 0.03724 secs 202
+CHAIN2_DONE

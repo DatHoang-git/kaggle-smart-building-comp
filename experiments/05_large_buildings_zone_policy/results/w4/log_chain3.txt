@@ -1,0 +1,5 @@
+c_zs10 zs:zs_mass=10,zs_max=6 n 1440 loss 0.08277 comf 0.01049 en 0.02167 carb 0.0506 secs 306
+c_sb1 kw:setback_frac=1.0 n 1440 loss 0.08345 comf 0.01139 en 0.02145 carb 0.05061 secs 302
+c_sb05 kw:setback_frac=0.5 n 1440 loss 0.08378 comf 0.0207 en 0.01881 carb 0.04427 secs 300
+c_w350 kw:water_target=350 n 1440 loss 0.08056 comf 0.0173 en 0.01904 carb 0.04422 secs 325
+CHAIN3_DONE

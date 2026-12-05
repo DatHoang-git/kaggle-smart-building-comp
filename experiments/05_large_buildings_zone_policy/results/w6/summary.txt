@@ -1,0 +1,40 @@
+W6 - hold-out validation of VC (ZonePolicy zs_mass=10,zs_max=6 + water_target=350), params FIXED, 1 seed/cell, paired vs V0 (v6 default). Fairbanks strip start 2023-01-01 06:00 Sun, Mon = sim holiday.
+Buildings: 0502 (45z/5AHU), 0507 (68z/7AHU), 0521 NEW (run_floor_generator --start-seed 500 --count 22, seed 521, 3 floors, materials from that batch draw), 0500 (120z/12AHU), 0504 in-sample (w4).
+
+cell               var  steps |      loss     comf   energy   carbon | d_loss% d_comf%   d_en% d_carb% | day-loss<0
+0504fb(in-sample)  V0    1728 |   0.09269  0.02448  0.02024  0.04797 |
+0504fb(in-sample)  VA    1728 |   0.08725  0.01214  0.02242  0.05269 |   -5.87   -50.4   +10.8    +9.8 | 3/6 days
+                       abs delta: loss -0.00544 = comfort -0.01234 + energy +0.00218 + carbon +0.00472  (comfort share of base loss 26%)
+0504fb(in-sample)  VB    1728 |   0.09017  0.02015  0.02097  0.04905 |   -2.71   -17.7    +3.6    +2.3 | 4/6 days
+                       abs delta: loss -0.00251 = comfort -0.00433 + energy +0.00073 + carbon +0.00108  (comfort share of base loss 26%)
+0504fb(in-sample)  VC    1728 |   0.08592  0.00935  0.02301  0.05356 |   -7.31   -61.8   +13.7   +11.7 | 3/6 days
+                       abs delta: loss -0.00677 = comfort -0.01513 + energy +0.00277 + carbon +0.00559  (comfort share of base loss 26%)
+0502fb             V0    1728 |   0.05292  0.00529  0.01399  0.03364 |
+0502fb             VA    1728 |   0.05206  0.00020  0.01513  0.03673 |   -1.63   -96.2    +8.1    +9.2 | 1/6 days
+                       abs delta: loss -0.00086 = comfort -0.00510 + energy +0.00114 + carbon +0.00309  (comfort share of base loss 10%)
+0502fb             VB    1728 |   0.05205  0.00392  0.01417  0.03395 |   -1.65   -25.9    +1.3    +0.9 | 3/6 days
+                       abs delta: loss -0.00087 = comfort -0.00137 + energy +0.00018 + carbon +0.00031  (comfort share of base loss 10%)
+0502fb             VC    1728 |   0.05208  0.00014  0.01515  0.03679 |   -1.60   -97.3    +8.3    +9.4 | 1/6 days
+                       abs delta: loss -0.00085 = comfort -0.00515 + energy +0.00116 + carbon +0.00315  (comfort share of base loss 10%)
+0507fb             V0    1728 |   0.06474  0.00964  0.01644  0.03866 |
+0507fb             VC    1728 |   0.06400  0.00083  0.01891  0.04426 |   -1.14   -91.4   +15.1   +14.5 | 2/6 days
+                       abs delta: loss -0.00074 = comfort -0.00881 + energy +0.00248 + carbon +0.00560  (comfort share of base loss 15%)
+0521fb             V0    1728 |   0.06182  0.00982  0.01526  0.03674 |
+0521fb             VA    1728 |   0.06122  0.00558  0.01639  0.03926 |   -0.97   -43.2    +7.4    +6.8 | 3/6 days
+                       abs delta: loss -0.00060 = comfort -0.00424 + energy +0.00113 + carbon +0.00251  (comfort share of base loss 16%)
+0521fb             VB    1728 |   0.06085  0.00801  0.01560  0.03724 |   -1.56   -18.4    +2.2    +1.4 | 4/6 days
+                       abs delta: loss -0.00097 = comfort -0.00181 + energy +0.00034 + carbon +0.00050  (comfort share of base loss 16%)
+0521fb             VC    1728 |   0.06009  0.00385  0.01663  0.03961 |   -2.79   -60.8    +9.0    +7.8 | 3/6 days
+                       abs delta: loss -0.00173 = comfort -0.00597 + energy +0.00137 + carbon +0.00287  (comfort share of base loss 16%)
+0502ph             V0     864 |   0.02185  0.00009  0.01766  0.00409 |
+0502ph             VC     864 |   0.02188  0.00009  0.01767  0.00412 |   +0.14    +0.0    +0.0    +0.6 | 0/3 days
+                       abs delta: loss +0.00003 = comfort +0.00000 + energy +0.00001 + carbon +0.00002  (comfort share of base loss 0%)
+0500fb             V0    1008 |   0.02831  0.00040  0.00826  0.01964 |
+0500fb             VC    1008 |   0.02962  0.00024  0.00862  0.02076 |   +4.65   -39.4    +4.3    +5.7 | 0/3 days
+                       abs delta: loss +0.00132 = comfort -0.00016 + energy +0.00036 + carbon +0.00112  (comfort share of base loss 1%)
+0500fb1728         V0    1728 |   0.04089  0.00196  0.01145  0.02749 |
+0500fb1728         VC    1728 |   0.04144  0.00023  0.01204  0.02917 |   +1.34   -88.3    +5.2    +6.1 | 1/6 days
+                       abs delta: loss +0.00055 = comfort -0.00173 + energy +0.00059 + carbon +0.00168  (comfort share of base loss 5%)
+
+Pre-registered verdict: REJECT (0500 Fairbanks 1008 steps: +4.65% > +1.5%). Supplementary 0500@1728: +1.34% (would be INCONCLUSIVE: >+1% but <+1.5%). Fresh-building mean (0502,0507,0521): -1.84%; with 0500@1008: -0.22%; with 0500@1728: -1.05%.
+Files: w6_out/b*_V*.npz c0500fb1728_V*.npz log.txt an_table2.txt ; scripts w6_gen.py w6_chain.sh w6_chain2.sh w6_an2.py

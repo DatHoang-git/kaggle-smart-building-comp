@@ -1,0 +1,74 @@
+=== tr1_v6: steps 864 2023-07-16 06:00:00 .. 2023-07-19 05:55:00  loss 0.01126 comfort 0.00006 energy 0.00911 carbon 0.00210 elec$ 259.15 gas$ 0.00
+price check (elec_usd/(W*300s)) min/max over steps with elec>0: 4.444e-08 5.556e-08  (expected 4.4e-8..5.6e-8 $/Ws)
+--- electricity split (mean kW, share of total elec)
+set                      n   total  fan_in  fan_ex  chiller   pump | share% fan_in fan_ex chiller pump
+all                    864    19.2     0.8     0.2     18.2   0.00 |   3.9   1.2   94.9  0.00
+wkday8-18              240    47.3     1.8     0.5     45.0   0.00 |   3.8   1.1   95.1  0.00
+comfort_now            312    48.3     1.9     0.6     45.9   0.00 |   3.8   1.1   95.0  0.00
+night/off(not now)     552     2.7     0.1     0.0      2.5   0.00 |   5.0   1.5   93.5  0.00
+--- chiller thermal-load decomposition over AHU-steps with AHU running (mean kW summed over 4 AHUs per step, steps = all steps in set)
+all          coil_billed    63.7 coil_phys    63.9 | sum(Dair)    48.2 = Dnet    48.2 + reheat(iii)    0.0 | OA(ii)    15.5 RET    0.2  chk   0.00
+wkday8-18    coil_billed   157.6 coil_phys   157.5 | sum(Dair)   115.5 = Dnet   115.5 + reheat(iii)    0.0 | OA(ii)    42.0 RET   -0.0  chk   0.00
+comfort_now  coil_billed   160.8 coil_phys   160.6 | sum(Dair)   119.9 = Dnet   119.9 + reheat(iii)    0.0 | OA(ii)    40.8 RET    0.0  chk   0.00
+--- floors  (sums over AHU-steps with AHU running; energies are mean kW over all steps in the set)
+set          elec_meas fan_meas chill_meas | m6cfg_fan m6cfg_ch |  JF_fan   JF_ch JF_gas* |  fan285  ch@285 | chillMin  fanMin
+all               19.2      1.0       18.2 |       1.0     18.2 |     1.0    18.2     0.0 |     1.0    18.2 |     18.2     1.0
+    ratios: fan_meas/fan_floor@285=1.002  fan_meas/fanMin(any SAT)=1.002  chill_meas/chill_min(any SAT/rec)=1.000  chill_meas/chill@285=0.999
+    (fan+chill)_meas/(fan+chill)_JF=1.000  /elec-only-opt=1.000  meas/model-at-v6-cfg=1.000  model-at-v6-cfg/JF=1.000  [SAT/rec regret = 0.0% of meas fan+chill ; flow/pressure allocation gap = 0.0%]
+    joint incl. gas(0.3W/W): (fan+chill+0.3*reheat)_meas/JF = 1.000 ; reheat meas 0.00 kW vs JF reheat 0.00 kW
+wkday8-18         47.3      2.3       45.0 |       2.3     45.0 |     2.3    45.0     0.0 |     2.3    45.0 |     45.0     2.3
+    ratios: fan_meas/fan_floor@285=1.000  fan_meas/fanMin(any SAT)=1.000  chill_meas/chill_min(any SAT/rec)=1.000  chill_meas/chill@285=1.000
+    (fan+chill)_meas/(fan+chill)_JF=1.000  /elec-only-opt=1.000  meas/model-at-v6-cfg=1.000  model-at-v6-cfg/JF=1.000  [SAT/rec regret = 0.0% of meas fan+chill ; flow/pressure allocation gap = -0.0%]
+    joint incl. gas(0.3W/W): (fan+chill+0.3*reheat)_meas/JF = 1.000 ; reheat meas 0.00 kW vs JF reheat 0.00 kW
+comfort_now       48.3      2.4       45.9 |       2.4     45.9 |     2.4    45.9     0.0 |     2.4    45.9 |     45.9     2.4
+    ratios: fan_meas/fan_floor@285=1.000  fan_meas/fanMin(any SAT)=1.000  chill_meas/chill_min(any SAT/rec)=1.000  chill_meas/chill@285=1.000
+    (fan+chill)_meas/(fan+chill)_JF=1.000  /elec-only-opt=1.000  meas/model-at-v6-cfg=1.000  model-at-v6-cfg/JF=1.000  [SAT/rec regret = 0.0% of meas fan+chill ; flow/pressure allocation gap = 0.0%]
+    joint incl. gas(0.3W/W): (fan+chill+0.3*reheat)_meas/JF = 1.000 ; reheat meas 0.00 kW vs JF reheat 0.00 kW
+wkday8-18&now      47.3      2.3       45.0 |       2.3     45.0 |     2.3    45.0     0.0 |     2.3    45.0 |     45.0     2.3
+    ratios: fan_meas/fan_floor@285=1.000  fan_meas/fanMin(any SAT)=1.000  chill_meas/chill_min(any SAT/rec)=1.000  chill_meas/chill@285=1.000
+    (fan+chill)_meas/(fan+chill)_JF=1.000  /elec-only-opt=1.000  meas/model-at-v6-cfg=1.000  model-at-v6-cfg/JF=1.000  [SAT/rec regret = 0.0% of meas fan+chill ; flow/pressure allocation gap = -0.0%]
+    joint incl. gas(0.3W/W): (fan+chill+0.3*reheat)_meas/JF = 1.000 ; reheat meas 0.00 kW vs JF reheat 0.00 kW
+--- fan at floor (wkday8-18, AHU running): mean P_set 200 Pa ; frac AHU-steps P<=210 Pa 1.00 ; mean frac zones at min damper 0.01 ; mean frac zones flow<=1.05*Fmin 0.01
+    mean flow v6 2.00 m3/s per AHU ; JF flow 2.00 ; flow@285 2.00 ; JF P 200 Pa ; f285 P 200
+    v6 SAT mean 285.00 (sd 0.00) rec 0.70 | JF SAT 285.00 rec 0.70 | chiller-only opt SAT 285.00 rec 0.70
+    zone T slack to hi bound (hi - T) mean 0.01 K ; to lo 2.88 K ; mean Tz 296.93 hi 296.94
+    mean outdoor-air load share: OA/coil_phys = 0.27 ; Dnet/coil_phys 0.73 ; reheat/coil_phys 0.000
+
+##### tr1_v6: zones 39, AHUs 4, area(policy) 5668 m2, area/AHU 1417, band [294.00,297.00] K, steps 864
+mean elec kW 19.2  = 3.384 W/m2 = 4.80 kW/AHU ; reward energy 0.00911 carbon 0.00210 comfort 0.00006 loss 0.01126
+--- run-fraction of AHU-steps, mean kW by component
+set                    n runfrac   elec fan_in fan_ex  chill  pump | share% fan chill pump
+all                  864    0.40   19.2    0.8    0.2   18.2  0.00 |   5.1  94.9   0.0
+wkday8-18            240    1.00   47.3    1.8    0.5   45.0  0.00 |   4.9  95.1   0.0
+now(comfort mode)    312    1.00   48.3    1.9    0.6   45.9  0.00 |   5.0  95.0   0.0
+not now              552    0.06    2.7    0.1    0.0    2.5  0.00 |   6.5  93.5   0.0
+weekend              216    0.00    0.0    0.0    0.0    0.0  0.00 |   nan   nan   nan
+night 22-6           288    0.12    5.2    0.3    0.1    4.8  0.00 |   6.5  93.5   0.0
+--- ratio measured / structural floor  (AHU-steps with AHU running)  [fan/fanMin(any SAT) , chill/chillMin(any SAT,rec) , (fan+chill)/JF , (fan+chill)/elec-only-opt , model@v6cfg/JF]
+all                AHUsteps  1389 fan 1.002  chill 1.000  tot/JF 1.000  tot/ef 1.000  m6cfg/JF 1.000  slack kWh(fan+chill meas-JF) 0.0 of 1381.3
+wkday8-18          AHUsteps   960 fan 1.000  chill 1.000  tot/JF 1.000  tot/ef 1.000  m6cfg/JF 1.000  slack kWh(fan+chill meas-JF) 0.0 of 947.0
+now(comfort mode)  AHUsteps  1248 fan 1.000  chill 1.000  tot/JF 1.000  tot/ef 1.000  m6cfg/JF 1.000  slack kWh(fan+chill meas-JF) 0.0 of 1257.0
+not now            AHUsteps   141 fan 1.019  chill 1.000  tot/JF 1.000  tot/ef 1.000  m6cfg/JF 1.000  slack kWh(fan+chill meas-JF) 0.0 of 124.2
+night 22-6         AHUsteps   141 fan 1.019  chill 1.000  tot/JF 1.000  tot/ef 1.000  m6cfg/JF 1.000  slack kWh(fan+chill meas-JF) 0.0 of 124.2
+--- airflow per zone vs minimum damper (AHU running)
+wkday8-18          zone-steps   9360: mean flow/min-flow  3.25 ; zone-steps at min damper   1.3% ; flow above load-need   0.0% of flow ; delivered cooling carried by at-min zones   0.4% ; fan energy attributable to P above 200Pa   0.0%
+now(comfort mode)  zone-steps  12168: mean flow/min-flow  3.37 ; zone-steps at min damper   1.4% ; flow above load-need   0.0% of flow ; delivered cooling carried by at-min zones   0.4% ; fan energy attributable to P above 200Pa   0.2%
+not now            zone-steps   1375: mean flow/min-flow  3.16 ; zone-steps at min damper  20.7% ; flow above load-need   0.0% of flow ; delivered cooling carried by at-min zones   5.2% ; fan energy attributable to P above 200Pa  15.0%
+--- zone temperature vs comfort window [294.00,297.00] (mid-step zone temp, all zone-steps)
+wkday8-18          zone-steps    9360: mean T-hi  -0.07 K | frac T<hi-0.5 0.000  T<hi-1 0.000  T<lo 0.000  T>hi 0.001 | share of delivered cooling D going to zone-steps with T<hi-0.5:   0.0%  (T<hi-1:   0.0%)
+now(comfort mode)  zone-steps   12168: mean T-hi  -0.07 K | frac T<hi-0.5 0.002  T<hi-1 0.000  T<lo 0.000  T>hi 0.015 | share of delivered cooling D going to zone-steps with T<hi-0.5:   0.2%  (T<hi-1:   0.0%)
+not now            zone-steps   21528: mean T-hi   0.98 K | frac T<hi-0.5 0.234  T<hi-1 0.191  T<lo 0.000  T>hi 0.724 | share of delivered cooling D going to zone-steps with T<hi-0.5:   4.4%  (T<hi-1:   1.1%)
+weekend            zone-steps    8424: mean T-hi  -0.60 K | frac T<hi-0.5 0.578  T<hi-1 0.488  T<lo 0.000  T>hi 0.332 | share of delivered cooling D going to zone-steps with T<hi-0.5:   0.0%  (T<hi-1:   0.0%)
+night 22-6         zone-steps   11232: mean T-hi   2.07 K | frac T<hi-0.5 0.022  T<hi-1 0.006  T<lo 0.000  T>hi 0.959 | share of delivered cooling D going to zone-steps with T<hi-0.5:   4.4%  (T<hi-1:   1.1%)
+--- v6 own band (dg lo/hi, zones of running AHUs)
+now(comfort mode)  own hi mean 296.94 lo mean 294.06; hi-T mean 0.01 K  frac hi-T>0.5 0.001  >1 0.001; T-lo mean 2.87
+not now            own hi mean 297.46 lo mean 291.57; hi-T mean -0.26 K  frac hi-T>0.5 0.054  >1 0.041; T-lo mean 6.15
+wkday8-18          v6-own-model one-step regret: AHU-steps 960, off 0, run 960, unmatched 0, mean regret/(fan+chill) 0.0000% max 0.000%
+now(comfort mode)  v6-own-model one-step regret: AHU-steps 1248, off 0, run 1248, unmatched 0, mean regret/(fan+chill) 0.0000% max 0.000%
+not now            v6-own-model one-step regret: AHU-steps 2208, off 2067, run 141, unmatched 0, mean regret/(fan+chill) 0.0000% max 0.000%
+wkday8-18          true-model SAT/rec regret (v6 cfg vs grid optimum) 0.000% of fan+chill ; AHU-steps JF-SAT differs by >=0.5K: 0.000 ; v6 SAT mean 285.00 rec 0.70 ; JF SAT 285.00 rec 0.70; frac running P<=210: 1.00
+now(comfort mode)  true-model SAT/rec regret (v6 cfg vs grid optimum) 0.000% of fan+chill ; AHU-steps JF-SAT differs by >=0.5K: 0.000 ; v6 SAT mean 285.00 rec 0.70 ; JF SAT 285.00 rec 0.70; frac running P<=210: 1.00
+not now            true-model SAT/rec regret (v6 cfg vs grid optimum) 0.000% of fan+chill ; AHU-steps JF-SAT differs by >=0.5K: 0.000 ; v6 SAT mean 286.07 rec 0.70 ; JF SAT 286.07 rec 0.70; frac running P<=210: 0.87
+--- mean zone T by period (K): all 297.60 ; wkday8-18 296.93 ; now(comfort mode) 296.93 ; not now 297.98 ; weekend 296.40 ; night 22-6 299.07
+mean outdoor T wkday8-18 311.51, night 306.96
+reheat mean 0.00 kW ; burner mean 0.00 kW

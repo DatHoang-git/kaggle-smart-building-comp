@@ -1,0 +1,26 @@
+building_train_1/fairbanks_1 v0 n 2016 loss 0.03986 comf 0.00011 en 0.01123 carb 0.02853 inband 0.964 secs 116
+building_train_8/fairbanks_8 v0 n 2016 loss 0.01503 comf 0.00059 en 0.00373 carb 0.0107 inband 0.964 secs 64
+building_train_2/fairbanks_2 v0 n 2016 loss 0.01519 comf 0.00119 en 0.00399 carb 0.01001 inband 0.952 secs 234
+building_train_8/denver_6 v0 n 1008 loss 0.00434 comf 0.0001 en 0.00345 carb 0.0008 inband 0.955 secs 36
+building_train_8/atlanta_1 v0 n 1008 loss 0.00433 comf 0.00059 en 0.00124 carb 0.0025 inband 0.968 secs 37
+building_train_1/phoenix_5 v0 n 1008 loss 0.01406 comf 9e-05 en 0.01135 carb 0.00262 inband 0.971 secs 68
+building_train_1/fairbanks_1 zs350 n 2016 loss 0.04025 comf 0.00012 en 0.01129 carb 0.02884 inband 0.967 secs 124
+building_train_8/fairbanks_8 zs350 n 2016 loss 0.01501 comf 0.00054 en 0.00373 carb 0.01074 inband 0.963 secs 67
+building_train_2/fairbanks_2 zs350 n 2016 loss 0.01542 comf 0.00082 en 0.00414 carb 0.01046 inband 0.951 secs 229
+building_train_8/denver_6 zs350 n 1008 loss 0.00434 comf 0.0001 en 0.00345 carb 0.0008 inband 0.955 secs 36
+building_train_8/atlanta_1 zs350 n 1008 loss 0.00439 comf 0.0006 en 0.00126 carb 0.00253 inband 0.968 secs 38
+building_train_1/phoenix_5 zs350 n 1008 loss 0.01406 comf 9e-05 en 0.01135 carb 0.00262 inband 0.971 secs 64
+PHASE1_DONE
+building_train_1/fairbanks_1 zs n 2016 loss 0.04039 comf 0.00014 en 0.01134 carb 0.02891 inband 0.967 secs 126
+building_train_8/fairbanks_8 zs n 2016 loss 0.01498 comf 0.00053 en 0.00372 carb 0.01072 inband 0.964 secs 66
+building_train_2/fairbanks_2 zs n 2016 loss 0.01525 comf 0.0007 en 0.00412 carb 0.01043 inband 0.951 secs 224
+building_train_8/denver_6 zs n 1008 loss 0.00434 comf 0.0001 en 0.00345 carb 0.0008 inband 0.955 secs 33
+building_train_8/atlanta_1 zs n 1008 loss 0.00435 comf 0.0006 en 0.00124 carb 0.0025 inband 0.969 secs 31
+building_train_1/phoenix_5 zs n 1008 loss 0.01406 comf 9e-05 en 0.01135 carb 0.00262 inband 0.971 secs 60
+building_train_1/fairbanks_1 kw350 n 2016 loss 0.03988 comf 0.00011 en 0.01122 carb 0.02856 inband 0.965 secs 110
+building_train_8/fairbanks_8 kw350 n 2016 loss 0.01505 comf 0.00058 en 0.00374 carb 0.01074 inband 0.964 secs 62
+building_train_2/fairbanks_2 kw350 n 2016 loss 0.01529 comf 0.00118 en 0.00403 carb 0.01008 inband 0.95 secs 221
+building_train_8/denver_6 kw350 n 1008 loss 0.00434 comf 0.0001 en 0.00345 carb 0.0008 inband 0.955 secs 31
+building_train_8/atlanta_1 kw350 n 1008 loss 0.00437 comf 0.00059 en 0.00125 carb 0.00253 inband 0.968 secs 32
+building_train_1/phoenix_5 kw350 n 1008 loss 0.01406 comf 9e-05 en 0.01135 carb 0.00262 inband 0.971 secs 57
+PHASE2_DONE

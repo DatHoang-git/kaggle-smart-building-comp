@@ -1,0 +1,5 @@
+f_v6 v6 n 1728 loss 0.09269 comf 0.02448 en 0.02024 carb 0.04797 secs 374
+f_zs10 zs:zs_mass=10,zs_max=6 n 1728 loss 0.08725 comf 0.01214 en 0.02242 carb 0.05269 secs 364
+f_w350 kw:water_target=350 n 1728 loss 0.09017 comf 0.02015 en 0.02097 carb 0.04905 secs 358
+f_zs10w350 zs:zs_mass=10,zs_max=6,water_target=350 n 1728 loss 0.08592 comf 0.00935 en 0.02301 carb 0.05356 secs 351
+CHAIN4_DONE

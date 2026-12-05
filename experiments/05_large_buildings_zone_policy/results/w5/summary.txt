@@ -1,0 +1,56 @@
+W5 hold-out validation (1 seed/cell, deterministic sim; params fixed: zs_mass=10, zs_max=6, water_target=350). V0=v6, VA=zs, VB=kw350, VC=zs350
+
+ABSOLUTE (loss | comfort | energy | carbon | in-band occupied zone-steps); mean|reward| = loss
+fairbanks_1  v0     n=2016 loss=0.03986 comf=0.00011 en=0.01123 carb=0.02853 inband=0.9644
+fairbanks_1  zs     n=2016 loss=0.04039 comf=0.00014 en=0.01134 carb=0.02891 inband=0.9666
+fairbanks_1  kw350  n=2016 loss=0.03988 comf=0.00011 en=0.01122 carb=0.02856 inband=0.9654
+fairbanks_1  zs350  n=2016 loss=0.04025 comf=0.00012 en=0.01129 carb=0.02884 inband=0.9673
+fairbanks_8  v0     n=2016 loss=0.01503 comf=0.00059 en=0.00373 carb=0.01070 inband=0.9635
+fairbanks_8  zs     n=2016 loss=0.01498 comf=0.00053 en=0.00372 carb=0.01072 inband=0.9636
+fairbanks_8  kw350  n=2016 loss=0.01505 comf=0.00058 en=0.00374 carb=0.01074 inband=0.9635
+fairbanks_8  zs350  n=2016 loss=0.01501 comf=0.00054 en=0.00373 carb=0.01074 inband=0.9634
+fairbanks_2  v0     n=2016 loss=0.01519 comf=0.00119 en=0.00399 carb=0.01001 inband=0.9516
+fairbanks_2  zs     n=2016 loss=0.01525 comf=0.00070 en=0.00412 carb=0.01043 inband=0.9513
+fairbanks_2  kw350  n=2016 loss=0.01529 comf=0.00118 en=0.00403 carb=0.01008 inband=0.9500
+fairbanks_2  zs350  n=2016 loss=0.01542 comf=0.00082 en=0.00414 carb=0.01046 inband=0.9507
+denver_6     v0     n=1008 loss=0.00434 comf=0.00010 en=0.00345 carb=0.00080 inband=0.9552
+denver_6     zs     n=1008 loss=0.00434 comf=0.00010 en=0.00345 carb=0.00080 inband=0.9552
+denver_6     kw350  n=1008 loss=0.00434 comf=0.00010 en=0.00345 carb=0.00080 inband=0.9552
+denver_6     zs350  n=1008 loss=0.00434 comf=0.00010 en=0.00345 carb=0.00080 inband=0.9552
+atlanta_1    v0     n=1008 loss=0.00433 comf=0.00059 en=0.00124 carb=0.00250 inband=0.9684
+atlanta_1    zs     n=1008 loss=0.00435 comf=0.00060 en=0.00124 carb=0.00250 inband=0.9686
+atlanta_1    kw350  n=1008 loss=0.00437 comf=0.00059 en=0.00125 carb=0.00253 inband=0.9685
+atlanta_1    zs350  n=1008 loss=0.00439 comf=0.00060 en=0.00126 carb=0.00253 inband=0.9684
+phoenix_5    v0     n=1008 loss=0.01406 comf=0.00009 en=0.01135 carb=0.00262 inband=0.9712
+phoenix_5    zs     n=1008 loss=0.01406 comf=0.00009 en=0.01135 carb=0.00262 inband=0.9712
+phoenix_5    kw350  n=1008 loss=0.01406 comf=0.00009 en=0.01135 carb=0.00262 inband=0.9712
+phoenix_5    zs350  n=1008 loss=0.01406 comf=0.00009 en=0.01135 carb=0.00262 inband=0.9712
+
+PAIRED % CHANGE vs V0 (negative = better for loss/comfort-loss/energy/carbon); inband in pp
+--- zs
+fairbanks_1  loss  +1.31%  comf   +23.8%  en  +0.99%  carb  +1.35%  inband +0.22pp
+fairbanks_8  loss  -0.31%  comf    -9.7%  en  -0.26%  carb  +0.19%  inband +0.01pp
+fairbanks_2  loss  +0.41%  comf   -41.3%  en  +3.35%  carb  +4.19%  inband -0.04pp
+denver_6     loss  +0.00%  comf    +0.0%  en  +0.00%  carb  +0.00%  inband +0.00pp
+atlanta_1    loss  +0.51%  comf    +2.5%  en  +0.17%  carb  +0.22%  inband +0.01pp
+phoenix_5    loss  +0.00%  comf    +0.0%  en  +0.00%  carb  +0.00%  inband +0.00pp
+mean fairbanks loss +0.47%   mean regression loss +0.17%   (abs-loss mean-of-ratios)
+improved fairbanks 1/3; worst scenario +1.31%; worst fairbanks +1.31% => REJECT
+--- kw350
+fairbanks_1  loss  +0.05%  comf    -4.8%  en  -0.09%  carb  +0.12%  inband +0.11pp
+fairbanks_8  loss  +0.20%  comf    -2.7%  en  +0.35%  carb  +0.30%  inband +0.00pp
+fairbanks_2  loss  +0.70%  comf    -0.9%  en  +1.10%  carb  +0.73%  inband -0.16pp
+denver_6     loss  +0.00%  comf    +0.0%  en  +0.00%  carb  +0.00%  inband +0.00pp
+atlanta_1    loss  +1.07%  comf    -0.0%  en  +0.97%  carb  +1.37%  inband +0.01pp
+phoenix_5    loss  +0.00%  comf    +0.0%  en  +0.00%  carb  +0.00%  inband +0.00pp
+mean fairbanks loss +0.32%   mean regression loss +0.36%   (abs-loss mean-of-ratios)
+improved fairbanks 0/3; worst scenario +1.07%; worst fairbanks +0.70% => REJECT
+--- zs350
+fairbanks_1  loss  +0.97%  comf    +4.0%  en  +0.57%  carb  +1.11%  inband +0.29pp
+fairbanks_8  loss  -0.11%  comf    -9.1%  en  -0.08%  carb  +0.37%  inband -0.01pp
+fairbanks_2  loss  +1.53%  comf   -31.1%  en  +3.88%  carb  +4.46%  inband -0.10pp
+denver_6     loss  +0.00%  comf    +0.0%  en  +0.00%  carb  +0.00%  inband +0.00pp
+atlanta_1    loss  +1.40%  comf    +1.5%  en  +1.08%  carb  +1.55%  inband +0.00pp
+phoenix_5    loss  +0.00%  comf    +0.0%  en  +0.00%  carb  +0.00%  inband +0.00pp
+mean fairbanks loss +0.79%   mean regression loss +0.47%   (abs-loss mean-of-ratios)
+improved fairbanks 1/3; worst scenario +1.53%; worst fairbanks +1.53% => REJECT

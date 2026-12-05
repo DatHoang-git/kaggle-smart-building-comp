@@ -1,0 +1,6 @@
+c_v6 v6 n 1440 loss 0.08259 comf 0.02098 en 0.01837 carb 0.04324 secs 325
+c_pid pid n 1440 loss 0.29522 comf 0.13886 en 0.06072 carb 0.09564 secs 310
+c_e3 kw:early_hours=3 n 1440 loss 0.08266 comf 0.01931 en 0.01892 carb 0.04443 secs 314
+c_e4 kw:early_hours=4 n 1440 loss 0.08324 comf 0.01854 en 0.01933 carb 0.04536 secs 320
+c_lead1 kw:arrival_lead=1.0 n 1440 loss 0.08301 comf 0.02068 en 0.01861 carb 0.04371 secs 312
+CHAIN1_DONE
