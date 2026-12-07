@@ -1,0 +1,5 @@
+scenario,zones,single_departure_events,matched_filter_top1_W4,chance_top1,assignment_accuracy_W4,within_step_auc_empty,dprime_damper,dprime_temp,occupied_zone_steps_outside_band,closed_loop_valid
+building_train_1/phoenix_5,39,116,0.034,0.056,0.101,0.587,-0.26,0.21,0.089,yes
+building_train_8/singapore_7,30,120,0.033,0.069,0.087,0.529,-0.05,-0.09,0.046,yes
+building_train_1/atlanta_2,39,116,0.034,0.056,0.058,0.545,-2.22 (heavy tail; median response 0),-0.07,0.079,yes
+building_train_1/fairbanks_1,39,98,0.031,0.055,0.069,0.479,-0.98,-0.32,0.617,no (probe could not hold the band)
