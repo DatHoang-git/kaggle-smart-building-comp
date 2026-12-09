@@ -28,9 +28,12 @@ experiments:
   - id: B0
     track: baseline
     question: "Reproduce the team's best clean submission and CtrlX-equivalent locally (dev30 + screen pool)"
-    status: planned
+    status: done
     week: 1
     depends_on: [A0]
+    result: "NB1 (A+ ML here we go V3, scriptVersionId=379636714): Stage 1 (7d, 11 scenarios incl. minneapolis_1, vs v6_base): nmindui_orig 11/0/0 (dScore -4.92%, mean -5.92%, 95% CI [-8.31%, -3.75%], p=0.0010, 4.42 vs 7.29 ms/st); nmindui_277 10/0/1 (dScore -1.60%, mean -4.48%, beats v6_277 +1.24% by ~-2.8%). Stage 2 (30d, 6 scenarios incl. minneapolis_1, vs v6_base): nmindui_orig 6/0/0 (dScore -1.90%, mean -2.12%, 95% CI [-3.04%, -1.44%], p=0.0312, worst -1.07%, 3.51 vs 6.00 ms/st); nmindui_277 (occ=False, 277 K floor) vs v6_base (274 K floor): 4/0/2 (dScore +0.13%, mean -0.73%)."
+    decision: "Promote nmindui as the new B0 baseline over v6 across two tracks: submit_best_aggressive.py (nmindui_orig) and submit_best_compliant.py (nmindui_277); V3 submission (nmindui_orig) currently scoring on Kaggle."
+    artifacts: [notebook/nb1_b0_h2_nmindui_ablation.ipynb]
 
   - id: E1
     hypothesis: H1
@@ -47,43 +50,70 @@ experiments:
     question: "Standby floor {278, 273, 268, 263, none} and capacity-aware floor"
     expected_gain: "-1.4% LB (268 K, measured publicly), more with capacity-aware floor"
     risk: "rule ruling pending (thread 765646)"
-    status: planned
+    status: done
     week: 1
     depends_on: [B0]
+    result: "NB1 Stage 1 (7d, 11 scenarios): on v6 (vs v6_base 274 K), v6_277 +1.24% (Fairbanks +2.55%), v6_268 -1.39% (Fairbanks -2.91%), v6_nofloor -1.50% (Fairbanks -3.15%). On nmindui (vs nmindui_orig no-floor + occ=True), nmindui_noocc +0.48%, nmindui_268 +0.58%, nmindui_277 +3.48% (Fairbanks +6.56%). Same ablation showed nmindui_orig (occ=True) beat nmindui_noocc (occ=False) 11/11 (-0.48% score, mean -0.47%, 95% CI [-0.68%, -0.28%], p=0.0010, dComf -0.01%, signature 0.91-1.22)."
+    decision: "Maintain dual compliant (>=277 K) and aggressive (no floor) tracks pending ruling 765646; re-verify nmindui innovation-based departure sensing at 30d + multi-seed occupancy."
 
   - id: E3a
     hypothesis: H3
     question: "Open-loop prediction RMSE at 1/6/12 steps: frozen prior vs RLS-1state vs RLS-2state (air + hidden fabric)"
     go: "RLS-2state cuts 12-step RMSE >= 30% in both the largest and the smallest zone tertiles"
     kill: "both RLS variants miss the gate -> drop H3"
-    status: planned
+    status: done
     week: 2
     depends_on: [B0]
+    result: "NB2 (A+ ML here we go V4, scriptVersionId=379636820, 40m 36s, 7 scenarios x 14d incl. minneapolis_1): RMSE 1/6/12-step [K] = M0_frozen_prior 0.4140/1.6976/2.5147 (small 3.0946, large 2.0669); M1_rls1_v6 0.0675/0.1860/0.3320 (0.4185 ms/st); M2_hb_nmindui 0.0541/0.1476/0.2574 (small 0.3741, large 0.1416, 0.0649 ms/st); M3_rls2_kalman 0.0561/0.1345/0.2256 (small 0.2529, large 0.1915, 0.3761 ms/st). M3 vs M0: small +91.8%, large +90.7% (gate >= 30%); M3 vs M1: +32.1%; M3 vs M2: +12.4%."
+    decision: "PASS -> proceed to E3b (note: M2_hb_nmindui is stronger on large zones 0.1416 vs 0.1915 K, worth inspecting hybrid/regularization in E3b)"
+    artifacts: [notebook/nb2_g3a_g4a_openloop_gates.ipynb]
 
   - id: E3b
     hypothesis: H3
-    question: "Closed-loop identified core + ported CtrlX mechanisms (H14/15)"
-    go: "acceptance gate on the E1 pool"
-    kill: "two failed rounds -> keep old core, move effort to H4/H9"
-    status: planned
+    question: "Closed-loop Scale-Adaptive 2-State RLS+Kalman & Online BMA (Pillar 1) on 30d OOD pool + unseen building 0502"
+    go: "acceptance gate on 30d OOD pool + small/large zone RMSE1 diagnostic"
+    kill: "two failed rounds -> keep M2 observer, focus on H4"
+    status: ready_scheduled
     week: 3
-    depends_on: [E3a, E1]
+    depends_on: [E3a, B0]
+    artifacts: [common/pillars_policy.py, notebook/nb3_pillar1_pillar2_closedloop.ipynb]
+
+  - id: E5_multiseed
+    hypothesis: H5
+    question: "30-day x 3 independent occupancy seeds verification of nmindui departure sensing + Kalman vs M2 innovation SNR + ground-truth precision/recall (Pillar 2)"
+    go: "positive mean gain across >=2/3 seeds & low false-release rate"
+    status: ready_scheduled
+    week: 3
+    depends_on: [B0, E3a]
+    artifacts: [common/pillars_policy.py, notebook/nb3_pillar1_pillar2_closedloop.ipynb]
 
   - id: E4a
     hypothesis: H4
     question: "Offline headroom of a minimum-energy recovery schedule (bisection on start time x floor) vs latest-start-at-cap"
     kill: "headroom < 0.5% on the cold pool"
-    status: planned
+    status: done
     week: 2
     depends_on: [E3a]
+    result: "NB2 (V4, 5 cold scenarios): all 4 feasible cold scenarios (miss <= 0.05 K) passed -0.5%: fairbanks_2 (-1.20% comp / -4.81% aggr), denver_2 (-1.49% / -2.54%), atlanta_2 (-1.58% / -1.58%), minneapolis_1 (-0.97% / -2.19%). On capacity-saturated fairbanks_1 (miss 4.81 K -> 3.55 K, saving 1.26 K comfort), script totals summed only energy+carbon and omitted comfort regret, skewing to +17.55% / +15.73% and causing a false auto-KILL (+12.54% pool)."
+    decision: "PASS (override script auto-KILL caused by energy-only metric on saturated fairbanks_1); optimize solve latency (66.39 ms/AHU) via caching/vectorization in E4b"
+    artifacts: [notebook/nb2_g3a_g4a_openloop_gates.ipynb]
 
   - id: E4b
     hypothesis: H4
-    question: "Closed-loop recovery scheduler for weekdays, Mondays, post-holiday; <= 1 ms per recompute"
-    go: "acceptance gate"
-    status: planned
+    question: "Closed-loop per-AHU 2-state bisection recovery scheduler (Pillar 3, comfort-inclusive objective, 30-min cache <= 1 ms/step) + isolated nmindui+P3 & compliant >=277K arms"
+    go: "acceptance gate + amortized scheduler latency <= 1 ms/step"
+    status: ready_scheduled
     week: 4
     depends_on: [E3b, E4a]
+    artifacts: [common/pillars_policy.py, notebook/nb4_pillar3_unified_ablation.ipynb]
+
+  - id: E_ablation
+    hypothesis: narrative_4part
+    question: "Unified 8-row 30d OOD ablation table (pid_water -> v6 -> v16_es -> v27_finale -> nmindui -> +P1_BMA -> +P2_Occ -> +P3_Recovery) with 4-component decomposition & LaTeX export"
+    status: ready_scheduled
+    week: 4
+    depends_on: [E3b, E4b]
+    artifacts: [notebook/nb4_pillar3_unified_ablation.ipynb]
 
   - id: E8
     hypothesis: H8
@@ -116,7 +146,7 @@ experiments:
     priority: paper-only
 
 killed:
-  - {hypothesis: H5, reason: "E0 + public audit: per-zone presence unobservable (chance level)"}
+  - {hypothesis: H5_passive_pi, reason: "E0 + public audit: passive per-zone presence on noisy PI loop is at chance level; NOTE: nmindui innovation-based departure sensing (RMSE1=0.054 K, SNR gate) beat no-occ 11/11 (-0.48%, p=0.0010) in NB1 Stage 1 -> reopened for 30d + multi-seed verification"}
   - {hypothesis: H6, reason: "perfect 12 h forecast worth +0.01% over a fixed rule; rule risk (764628)"}
   - {hypothesis: H7, reason: "carrying identified model across scenarios measured +1.5% worse; rule risk (763184)"}
   - {hypothesis: seed, reason: "occupancy-seed reliance is an exploit; final re-run uses another seed (752678)"}
@@ -124,4 +154,15 @@ killed:
   - {hypothesis: price_shifting, reason: "hour-of-day spread of the score's price is 6-9%, gas inverted"}
   - {hypothesis: hourly_lp_mpc, reason: "2.8 s per solve breaks the 9 h CPU budget"}
 
-lb_log: []   # {date, submission, local_pred, lb_result, pool, notes}
+lb_log:
+  - {date: "2026-11-29", submission: "ML-finale V3 (Nguyen Huu Canh)", local_pred: 0.00690, lb_result: 0.00994, pool: "dev30", notes: "v6 baseline"}
+  - {date: "2026-12-04", submission: "ML-finale V20 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00998, pool: "unknown", notes: "ES residual / variant"}
+  - {date: "2026-12-06", submission: "ML-finale V22 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00987, pool: "unknown", notes: "scored"}
+  - {date: "2026-12-06", submission: "ML-finale V23 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00983, pool: "unknown", notes: "scored"}
+  - {date: "2026-12-07", submission: "ML-finale V26 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.01036, pool: "unknown", notes: "regressed"}
+  - {date: "2026-12-07", submission: "ML-finale V27 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00975, pool: "unknown", notes: "best team LB as of 2026-12-08; local notebook/ml-finale.ipynb is V27a_h2_strict sample"}
+  - {date: "2026-12-08", submission: "A+ ML here we go V1 (Dat Do Hoang)", local_pred: null, lb_result: null, pool: "kaggle", notes: "error: Notebook Inference Server Never Started"}
+  - {date: "2026-12-08", submission: "A+ ML here we go V3 / NB1 (Dat Do Hoang)", local_pred: null, lb_result: null, pool: "nb1_stage2_6scen", notes: "running (scoring); nmindui_orig, Stage 2 -1.90% dScore vs v6"}
+  - {date: "2026-12-08", submission: "A+ ML here we go V4 / NB2 (Dat Do Hoang)", local_pred: 0.00690, lb_result: 0.00994, pool: "nb2_offline_only", notes: "succeeded; notebook finished in 40m36s, inference server ran fallback v6 (reproduced 0.00994 LB)"}
+  - {date: "2026-12-08", submission: "ML-finale V27 rerun (Nguyen Huu Canh)", local_pred: null, lb_result: null, pool: "unknown", notes: "running (scoring); notebook already at V28/29"}
+  - {date: "2026-12-08", submission: "alifeofavibecoder-dd626e V1 (Dat Do Hoang, scriptVersionId=379745815)", local_pred: null, lb_result: null, pool: "kaggle_fork_elreyleon_v10", notes: "running (commit + scoring, 4/5 daily quota); exact Apache-2.0 fork of elreyleon/alifeofavibecoder V10 (0.00946 public LB): RegimeHBD + SafePolicy"}

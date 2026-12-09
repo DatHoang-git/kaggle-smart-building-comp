@@ -24,7 +24,7 @@ Tài liệu này ghi nhận các quyết định kỹ thuật, kiến trúc và 
 ---
 
 ## ADR-003: Chốt kiến trúc nghiên cứu mục tiêu - Hướng A (Physics-Informed Supervisory Residual RL trên nền Online RLS Physics-MPC)
-- **Trạng thái:** Đã chốt (2026-11-27)
+- **Trạng thái:** Đã thay thế bởi ADR-007 (2026-12-08) - giữ lại làm bối cảnh lịch sử thiết kế ban đầu.
 - **Bối cảnh:**
   - `FACT`: Nhánh 2 (Online RLS + 1-Step Physics-Inversion MPC) có khả năng nhận dạng zero-shot và phân bổ cục bộ xuất sắc nhưng bị **cận thị 1 bước** (lịch sưởi sáng, giữ nhiệt bồn nước và đánh đổi chi phí theo giờ vẫn là luật cứng tay, trong khi 61-73% tổng loss tập trung vào khung 01:00-08:00).
   - `FACT`: Nhánh 1 (Residual PPO của Alex Chilton) học được chiến lược dài hạn nhưng xây trên nền Per-Zone PI yếu và chỉ thấy raw sensor, nên phải chạy 30-40M bước rollout.
@@ -37,7 +37,7 @@ Tài liệu này ghi nhận các quyết định kỹ thuật, kiến trúc và 
 ---
 
 ## ADR-004: Quy chuẩn giao diện 2 tầng (Interface Seam) và Khóa an toàn OOD
-- **Trạng thái:** Đã chốt (2026-11-27)
+- **Trạng thái:** Đã thay thế bởi ADR-007 (2026-12-08) - giữ lại nguyên tắc khóa an toàn OOD.
 - **Bối cảnh:** `FACT` từ thực nghiệm Residual PPO cho thấy: (a) để RL cộng trực tiếp vào damper/valve sẽ bị tầng dưới triệt tiêu (*control fighting*); (b) để RL điều khiển trực tiếp công tắc bật/tắt (Bernoulli switch) khiến agent học tắt sưởi ở Fairbanks và làm nổ loss (`0.026 -> 0.560`).
 - **Quyết định:**
   1. **Đầu vào tầng RL (Physics-Informed State):** Bao gồm các đại lượng do Online RLS của tầng dưới chiết xuất ($\hat{\theta}_t$, free drift $\hat{d}_t$, pre-fit forecast error $e_t$, `slow_temp`) kết hợp thông tin thời gian, OAT, occupancy và thống kê gộp của nhóm AHU.
@@ -48,7 +48,7 @@ Tài liệu này ghi nhận các quyết định kỹ thuật, kiến trúc và 
 ---
 
 ## ADR-005: Cổng kiểm chứng Headroom bắt buộc trước khi huấn luyện PPO quy mô lớn
-- **Trạng thái:** Đã chốt (2026-11-27)
+- **Trạng thái:** Đã thay thế bởi ADR-007 (2026-12-08) - nguyên tắc kiểm chứng headroom được kế thừa sang cổng G4a (E4a) cho bộ lập lịch vật lý.
 - **Bối cảnh:** 97% thời gian train PPO nằm ở simulator CPU (GPU không tăng tốc rollout). Việc chạy PPO dài ngày trước khi chứng minh các biến supervisory thực sự có dư địa giảm loss là rủi ro lãng phí tài nguyên rất cao.
 - **Quyết định:** Bắt buộc hoàn thành **Headroom Probe (Falsification Test)** ở Pha 1: trên 2-3 kịch bản đại diện Round 2 (Fairbanks, Atlanta, Phoenix), đo trần giảm loss khả thi khi tối ưu hóa các đòn bẩy supervisory trên nền tầng dưới sạch.
 - **Kill Criteria (Điều kiện dừng / chỉnh sửa):**
@@ -65,3 +65,22 @@ Tài liệu này ghi nhận các quyết định kỹ thuật, kiến trúc và 
   2. Mọi thay đổi ở tầng dưới hoặc tầng RL phải qua kiểm định **z-score nhóm null** ($|z| > 2$) và cổng kiểm tra riêng kịch bản cực lạnh (**Fairbanks worst-case**).
   3. Khóa đơn luồng tính toán số học (`OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`) khi benchmark chuẩn; log đầy đủ 4 thành phần (`comfort`, `electricity`, `gas`, `carbon`) và lưu action SHA256 khi refactor.
 - **Phương án bị từ chối:** Chọn mô hình/siêu tham số chỉ bằng điểm trung bình trên `building_train_8` hoặc trên 1 kịch bản đơn lẻ `atlanta_2`.
+
+---
+
+## ADR-007: Dừng hẳn Hướng A (Supervisory Residual PPO) và chốt Câu chuyện Nghiên cứu 4 phần trên nền `nmindui` + 3 Trụ cột (H3/H4/H5)
+- **Trạng thái:** Đã chốt (2026-12-08)
+- **Bối cảnh:**
+  - `FACT` (Rubric môn `INT3405E1`): Điểm Leaderboard chỉ chiếm **`5/30`**, trong khi ~**`25/30`** điểm nằm ở hiểu bản chất bài toán, tính thuyết phục của chuỗi giả thuyết và trình bày khoa học.
+  - `FACT` (Thí nghiệm `00..06`, `V16`, `NB1`, `NB2`):
+    - Toàn bộ nhánh tinh chỉnh nông và học trực tiếp/chuyên biệt tòa nhà đều thất bại OOD (`01_knob_sweeps`, `03_tou_and_band_shaping`, `02_es_residual_v16` thắng local `-1.7%` nhưng trượt LB `0.00994 -> 0.00998`, `05_large_buildings_zone_policy` `-7.31%` in-sample trên `0504` nhưng rớt `+4.65%` hold-out trên `0500`).
+    - `NB1` chứng minh `HeatBalanceDispatchPolicy` (`nmindui`, `0.00953` LB) thắng `v6` **6/6 kịch bản 30 ngày** (`-1.90%` dScore, `3.51` vs `6.00 ms/step`) và dò rời phòng `OCC_ENABLED` thắng `11/11` (`-0.48%`, `p=0.0010`), kéo LB thật của nhóm lên `0.00975` (`ML-finale V27`).
+    - `NB2 G3a` chứng minh `M3_rls2_kalman` cắt RMSE 12 bước `91.8%` (phòng nhỏ) và `90.7%` (phòng lớn) so với frozen prior, đồng thời phơi bày đánh đổi Bias-Variance theo quy mô phòng giữa `M3` (thắng phòng nhỏ `0.2529 K`) và `M2_hb_nmindui` (thắng phòng lớn `0.1416 K`).
+    - `NB2 G4a` xác nhận headroom `-0.97%` đến `-4.81%` trên 4/4 kịch bản lạnh khả thi và phát hiện *Saturation Metric Trap* trên `fairbanks_1`.
+- **Quyết định:**
+  1. **Dừng hẳn Hướng A (Supervisory Residual PPO) và dừng micro-tuning public LB:** Chuyển tải toàn bộ tài nguyên sang đóng khung khoa học 4 phần (*Online Statistical Learning & Latent-State Inference under Cross-Building Distribution Shift*).
+  2. **Nâng nền B0 lên `nmindui`** và triển khai 3 trụ cột qua 2 notebook tự chứa `NB3` và `NB4`:
+     - **Trụ 1 (`E3b`):** `ScaleAdaptive2StatePolicy` (MAP-RLS 2 trạng thái điều chuẩn theo diện tích + Kalman 2x2 + Online BMA trọng số theo prequential MSE để dung hòa phòng nhỏ/lớn).
+     - **Trụ 2 (`H5`):** Kiểm chứng đa seed (30 ngày x 3 seed occupancy độc lập) + đối chiếu phần dư Kalman vs `nmindui` + precision/recall dựa trên cache sự kiện sau bước.
+     - **Trụ 3 (`E4b`):** `RecoveryScheduledPolicy` (bisection 2 trạng thái theo từng nhóm AHU với hàm mục tiêu gồm đủ comfort, cache 30 phút đạt `< 1 ms/bước`).
+- **Phương án bị từ chối:** Huấn luyện PPO trên máy CPU hạn chế (`15 GiB RAM`) hoặc chạy micro-tuning leaderboard tốn kém thời gian.

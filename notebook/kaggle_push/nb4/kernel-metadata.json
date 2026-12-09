@@ -1,0 +1,17 @@
+{
+  "id": "dathoang2006/sb-nb4-pillar3-unified-ablation",
+  "title": "sb-nb4-pillar3-unified-ablation",
+  "code_file": "nb4_pillar3_unified_ablation.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [
+    "neurips-2026-smart-buildings"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

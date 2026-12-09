@@ -1,6 +1,6 @@
 # Project Context - NeurIPS 2026 Smart Buildings Challenge (Round 2)
 
-Tài liệu này cung cấp đầy đủ bối cảnh kỹ thuật, định nghĩa bài toán, kiến trúc mục tiêu (**Hướng A**) và quy chuẩn thực nghiệm để mọi thành viên trong nhóm làm việc đồng bộ trên cùng một nền tảng.
+Tài liệu này cung cấp đầy đủ bối cảnh kỹ thuật, định nghĩa bài toán, kiến trúc mục tiêu (**Online Statistical Learning & Latent-State Inference trên nền Physics Dispatch**, đã thay thế Hướng A Residual PPO theo `ADR-007`) và quy chuẩn thực nghiệm để mọi thành viên trong nhóm làm việc đồng bộ trên cùng một nền tảng.
 
 ---
 
@@ -46,48 +46,47 @@ Ta có một họ các hệ động lực bị quan sát một phần (**POMDP**
 
 ---
 
-## 3. Tại sao chọn Hướng A? (Giao điểm giữa Nhánh 1 và Nhánh 2)
+## 3. Định vị Kiến trúc Hiện tại (Cập nhật 08/12/2026 theo ADR-007)
 
-Khảo sát 11 notebook và 15 bài báo thắng Round 1 cho thấy cộng đồng chia thành 3 hướng chính:
-1. **Nhánh 1 (Residual RL trên Rule đơn giản):** Ví dụ [`survey/yes-rl-can-run-a-building-residual-ppo.ipynb`](../survey/yes-rl-can-run-a-building-residual-ppo.ipynb) dùng PPO trên nền Per-Zone PI (`0.01420` -> `0.01053` trên hóa đơn trung thực). *Ưu điểm:* học được hành vi nhìn xa nhiều bước (kể cả tích nhiệt qua đêm). *Nhược điểm:* nền rule yếu, không có mô hình nhiệt từng phòng nên phải đốt 30-40M bước rollout CPU mới rút ngắn được khoảng cách.
-2. **Nhánh 2 (Online SysID + Physics-Inversion 1-Step MPC):** Ví dụ [`survey/smart-buildings-causal-adaptive-hvac.ipynb`](../survey/smart-buildings-causal-adaptive-hvac.ipynb) và lớp `SmoothRefinedRecoveryPolicy` (`0.00982 - 0.00995` sạch). *Ưu điểm:* nhận dạng nhanh động lực từng phòng bằng Online RLS, giải chính xác phân bổ vật lý cục bộ, tổng quát hóa zero-shot rất mạnh. *Nhược điểm:* **cận thị 1 bước (myopic)**, lịch pre-conditioning, biên an toàn, nhiệt độ nước và trọng số gas vẫn dựa trên luật cố định.
-3. **Nhánh 3 (Pure Deep RL / Meta-Learning):** Pure Deep RL bị nghẽn CPU simulator nặng và các mở rộng kiến trúc phổ biến (GAT, history 24h, privileged critic) đều đã cho kết quả null/âm.
+Khảo sát và chuỗi thí nghiệm của nhóm (`00..06`, `E0`, `NB1`, `NB2`) cho thấy cộng đồng chia thành 3 hướng chính:
+1. **Nhánh 1 (Residual RL trên Rule đơn giản):** Ví dụ [`survey/yes-rl-can-run-a-building-residual-ppo.ipynb`](../survey/yes-rl-can-run-a-building-residual-ppo.ipynb) đạt `0.01053` R1 / `0.01109` R2, nhưng nghẽn simulator CPU 97% (cần 30-40M bước rollout) và các mở rộng phổ biến (GAT, history 24h, privileged critic) đều cho kết quả null/âm. Thử nghiệm `ES Residual V16` của chính nhóm thắng local `-1.7%` nhưng trượt LB (`0.00998` vs `0.00994`).
+2. **Nhánh 2 (Online SysID + Heat-Balance Dispatch):** Nổi bật là `v6` (`AdaptiveHVACPolicy`, `0.00994`) và đặc biệt là `HeatBalanceDispatchPolicy` (`nmindui`, `0.00953` R2 LB). Nhóm đã xác nhận `nmindui` thắng `v6` 6/6 kịch bản 30 ngày (`-1.90%` dScore, nhanh hơn ~1.7x) và nâng `nmindui` làm nền B0 sạch.
+3. **Hướng đã dừng (Hướng A cũ - Supervisory Residual PPO):** Do rubric đồ án `INT3405E1` chỉ tính `5/30` điểm LB (~`25/30` điểm ở hiểu bài toán, giả thuyết và trình bày) và chi phí rollout CPU quá lớn, theo **ADR-007**, nhóm dừng hẳn Hướng A RL để tập trung vào **3 Trụ cột Học thống kê Trực tuyến & Tối ưu Vật lý**.
 
-**Giao điểm nghiên cứu đã chốt (Hướng A - Physics-Informed Supervisory Residual RL):**
-Đặt **Nhánh 2 làm tầng dưới (Base Physics-MPC)** và **Nhánh 1 làm tầng trên (Supervisory Residual RL)**, nối với nhau qua hai cơ chế cốt lõi:
-1. **Physics-Informed State Representation:** Tầng RL không chỉ đọc raw sensor mà đọc trực tiếp **đặc trưng vật lý đã nhận dạng online** từ RLS ($\hat{\theta}_t$, free drift $\hat{d}_t$, sai số dự báo $e_t$, trạng thái chậm $s_{\text{slow}}$) để giảm mạnh nhu cầu mẫu huấn luyện khi gặp tòa nhà lạ.
-2. **Supervisory Residual Interface (không đè cơ cấu chấp hành):** Tầng RL chỉ học hiệu chỉnh các **biến mục tiêu chiến lược đa bước** đưa vào tầng dưới (biên mục tiêu từng phòng, thời điểm/độ dốc pre-conditioning, trọng số chi phí động, nhiệt độ bồn nước), còn tầng dưới lo toàn bộ tối ưu vật lý cục bộ và ràng buộc cứng.
+**Kiến trúc 3 Trụ cột trên nền `HeatBalanceDispatchPolicy`:**
+1. **Trụ 1 - Học không gian trạng thái 2 trạng thái thích nghi quy mô (`ScaleAdaptive2StatePolicy` / `E3b`):** Giải quyết đánh đổi Bias-Variance giữa mô hình gọn `M2` (thắng phòng lớn `0.1416 K`) và mô hình 2 trạng thái `M3` (Kalman 2x2 + Bounded RLS, thắng phòng nhỏ `0.2529 K`) bằng điều chuẩn MAP theo diện tích phòng và trộn mô hình trực tuyến **Online BMA** dựa trên prequential MSE.
+2. **Trụ 2 - Giải mã Nghịch lý Quan sát biến ẩn Occupancy (`H5` đa seed + Kalman SNR):** Kiểm chứng bộ dò rời phòng theo phần dư nhiệt + khử common-mode AHU trên 30 ngày x 3 seed occupancy độc lập, đồng thời đo xem innovation từ Kalman 2 trạng thái có làm tăng SNR/precision so với `M2` hay không.
+3. **Trụ 3 - Lập lịch phục hồi năng lượng tối thiểu theo nhóm AHU (`RecoveryScheduledPolicy` / `E4b`):** Khai thác luật cấp nhiệt khi lạnh bằng bisection trên mô hình 2 trạng thái (hàm mục tiêu tính đủ comfort để tránh *Saturation Metric Trap*, cache 30 phút để đạt độ trễ `< 1 ms/bước`).
 
 ---
 
-## 4. Kiến trúc hệ thống mục tiêu (Hướng A)
+## 4. Kiến trúc hệ thống mục tiêu (3 Trụ cột trên nền `HeatBalanceDispatchPolicy`)
 
 ```mermaid
 flowchart TD
-    OBS["Quan sát o_t (cảm biến zone, AHU, plant, OAT, clock, occupancy)"] --> SAN["Vệ sinh dữ liệu & Bù trễ 1 bước (Observer)"]
-    META["Metadata tĩnh c_e (zone_map, AHU-zone mapping, bounds)"] --> RLS["Tầng nhận dạng trực tuyến (Online Bounded RLS + Pre-fit Error)"]
-    SAN --> RLS
+    OBS["Quan sát o_t (cảm biến zone, AHU, plant, OAT, clock, num_occupants)"] --> SAN["Giải mã vật lý & Bù trễ 1 bước"]
+    META["Metadata tĩnh c_e (zone_map, AHU-zone mapping, comfort window)"] --> OBSV["Trụ 1: Online Observer (M2 Heat-Balance + M3 2-State MAP-RLS & Kalman 2x2)"]
+    SAN --> OBSV
 
-    RLS --> FEAT["Biểu diễn vật lý chuẩn hóa (theta_hat, free_drift, error, slow_temp, clock, OAT)"]
-    FEAT --> RL["Tầng trên: Supervisory Residual RL (Entity-Shared ZoneNet / AHUNet / PlantNet, zero-init)"]
+    OBSV --> BMA["Online BMA theo prequential MSE (g_eff, tie_eff, pull_eff)"]
+    OBSV --> SENSE["Trụ 2: AHU Common-Mode SNR Departure Sensing (M2 vs Kalman innovation)"]
+    BMA --> REC["Trụ 3: Per-AHU 2-State Recovery Bisection (Cache 30p, comfort-inclusive)"]
+    SENSE --> REC
 
-    RL --> SUP["Hiệu chỉnh chiến lược có chặn: delta T_lo, delta T_hi, delta w_gas, delta T_water"]
-    SUP --> MPC["Tầng dưới: Physics-Inversion 1-Step MPC (Grid Search SAT x Recirc + OFF + Near-Min Pump)"]
-    RLS --> MPC
-
-    MPC --> ACT["Hành động vật lý hợp lệ (AHU/Pump on-off, SAT, P_static, Recirc, Damper, Reheat Valve, dP_water)"]
-    ACT --> ENV["Simulator Round 2 (PR #2 & PR #3)"]
+    REC --> DISP["Closed-Form Fuel-Weighted Dispatch (SAT x P_static x Recirc + OFF + HWS)"]
+    BMA --> DISP
+    DISP --> ACT["SafePolicyWrapper -> Hành động vật lý hợp lệ"]
+    ACT --> ENV["Simulator Round 2 (PR #2, #3, #5)"]
     ENV --> OBS
 ```
 
-### Quy ước phân tách trách nhiệm hai tầng
+### Quy ước phân tách trách nhiệm giữa 3 Trụ cột
 | Thành phần | Ai quyết định? | Lý do thiết kế |
 | :--- | :--- | :--- |
-| Nhận dạng tham số nhiệt từng phòng, bù trễ 1 bước | **Tầng dưới (Online RLS)** | Hội tụ nhanh trong vài giờ trên tòa nhà chưa từng thấy, không cần trọng số học trước. |
-| Chọn SAT, áp suất tĩnh quạt, hồi lưu, damper, van reheat, áp suất bơm, bật/tắt AHU | **Tầng dưới (Physics-Inversion Grid Search)** | Giải chính xác bài toán khớp nối phi tuyến 1 bước; tránh hiện tượng RL tự tắt sưởi ở Fairbanks hoặc đánh nhau với vòng điều khiển dưới. |
-| Dịch chuyển biên nhiệt mục tiêu $(\Delta T_{\text{lo}, z}, \Delta T_{\text{hi}, z})$ trong giờ làm & trước giờ làm | **Tầng trên (Supervisory RL)** | Khắc phục tính cận thị 1 bước: học đường cong sưởi sáng tối ưu theo quán tính từng phòng và khai thác dải tiện nghi. |
-| Điều chỉnh động trọng số gas / dự trữ nhiệt bồn nước $(\Delta w_{\text{gas}}, \Delta T_{\text{water}})$ | **Tầng trên (Supervisory RL)** | Học chiến lược tích trữ nhiệt qua đêm và cân bằng điện/gas theo biến thiên khí hậu. |
-| Khởi tạo tại bước train 0 | **Lớp cuối mạng RL = 0** | Đảm bảo ở bước 0 hiệu năng bằng đúng baseline tầng dưới sạch, không phá hỏng tòa nhà trong giai đoạn đầu. |
+| Nhận dạng tham số nhiệt & ước lượng khối nhiệt ẩn $T_m$ | **Trụ 1 (`M2 + M3 MAP-RLS/Kalman + BMA`)** | Kết hợp phương sai thấp của `M2` ở phòng lớn và độ chính xác 2 trạng thái của `M3` ở phòng nhỏ, hội tụ zero-shot không cần trọng số học trước. |
+| Phát hiện phòng trống buổi chiều khi rời phòng | **Trụ 2 (`OccupancySense`)** | Chỉ nhả phòng khi khử common-mode AHU vượt cổng SNR theo tổng `num_occupants`, kiểm chứng qua 3 seed độc lập. |
+| Chọn thời điểm bật & quỹ đạo sưởi sáng theo từng nhóm AHU | **Trụ 3 (`RecoveryScheduledPolicy`)** | Bisection 2 trạng thái khai thác luật cấp nhiệt khi lạnh, tránh sưởi sớm lãng phí nhưng vẫn cứu kịp phòng bão hòa công suất. |
+| Chọn SAT, áp suất tĩnh quạt, hồi lưu, damper, van reheat, áp suất bơm | **Tầng Dispatch dạng đóng (`nmindui`)** | Giải chính xác bài toán khớp nối phi tuyến 1 bước trong ~`3.5 ms/step`, tuân thủ mọi ràng buộc sàn thông gió và trần $308.15\text{ K}$. |
 
 ---
 
@@ -125,11 +124,10 @@ Mọi thí nghiệm trước khi merge/chốt phải tuân thủ 5 quy tắc sau
 
 ---
 
-## 8. Lộ trình triển khai theo 4 Pha
+## 8. Lộ trình triển khai thực tế (Đã cập nhật theo ADR-007)
 
-| Pha | Mục tiêu cụ thể | Đầu ra (Deliverable) & Điều kiện qua cổng (Gate) |
+| Pha | Mục tiêu cụ thể | Đầu ra (Deliverable) & Trạng thái |
 | :--- | :--- | :--- |
-| **Pha 0: Nền tảng & Baseline sạch R2** | Cài `starter-kit` Round 2 (PR #2, #3, #5); dựng harness chạy song song nhiều CPU cores + sinh tập val 30-60 tòa nhà; chạy baseline `causal_adaptive` và `smooth_refined_recovery` (cắt sawtooth). | Bảng điểm chuẩn Round 2 (tách 4 thành phần + theo giờ) làm mốc 0 cho toàn nhóm. |
-| **Pha 1: Cổng kiểm chứng Headroom & Nâng cấp tầng dưới** | 1. Ghép các mảnh vật lý sạch (`FullRecircGrid`, `DemandTrackingWater`, `Smoothstep`, `float32` upward quant) vào `causal_adaptive`.<br>2. Chạy **Headroom Probe** (tối ưu thử các đòn bẩy supervisory trên 2-3 kịch bản đại diện Fairbanks/Atlanta/Phoenix) để đo trần cải thiện thực tế trước khi train PPO. | **Gate bắt buộc:** Xác nhận đòn bẩy supervisory có trần cải thiện thực tế đủ lớn ($\ge 3\text{-}5\%$) trên simulator Round 2 và chọn đúng tập đòn bẩy mang lại hiệu quả cao nhất. |
-| **Pha 2: Tích hợp Supervisory Residual PPO (Hướng A)** | Xây dựng wrapper môi trường xuất vector đặc trưng từ Online RLS; cài đặt mạng chia sẻ thực thể (`ZoneNet`/`AHUNet`/`PlantNet`, zero-init); huấn luyện PPO đa worker trên tập lớn tòa nhà sinh ngẫu nhiên (300-1,000+ tòa nhà). | Checkpoint ổn định vượt baseline Pha 1 trên tập 30-60 tòa nhà hold-out với $|z| > 2$ và không làm xấu Fairbanks. |
-| **Pha 3: Ablation, Tối ưu hóa & Báo cáo** | Chạy ablation đầy đủ (PI vs MPC gốc vs MPC nâng cấp vs Hướng A; có/không có đặc trưng RLS trong state của RL); đóng gói submission Kaggle ($\le 9$ giờ) và hoàn thiện báo cáo môn học / paper track. | Bảng ablation hoàn chỉnh, submission hợp lệ trên Round 2 LB. |
+| **Pha 0 & 1 (`NB1`, `NB2` - Đã xong)** | Benchmark `v6` vs `nmindui`, quét sàn H2 (`277/274/268/none`), kiểm chứng cổng mở vòng `G3a` (`M3_rls2_kalman`) & `G4a` (Headroom H4). | Chốt nền `nmindui`, qua cả `G3a` và `G4a`, phát hiện Bias-Variance theo quy mô phòng & *Saturation Metric Trap*. |
+| **Pha 2 (`NB3` - Đã lên lịch)** | Đóng vòng kín **Trụ 1 (`E3b`: Scale-Adaptive 2-State RLS + Kalman & Online BMA)** trên 30 ngày OOD + tòa sinh mới `0502`; kiểm chứng **Trụ 2 (`H5`)** trên 30 ngày x 3 seed occupancy độc lập + Kalman innovation SNR + precision/recall. | Khóa cấu hình observer tốt nhất và phán quyết dứt khoát cho H5 đa seed. |
+| **Pha 3 (`NB4` - Đã lên lịch)** | Đóng vòng kín **Trụ 3 (`E4b`: Per-AHU Recovery Bisection)** có cache `< 1 ms/bước` + hàm mục tiêu đủ comfort; kiểm chứng tách biệt `nmindui + P3` và nhánh tuân thủ `>= 277 K`; xuất **Bảng Ablation 8 hàng chuẩn hóa OOD** (`csv/json/LaTeX booktabs`). | Hoàn thiện toàn bộ số liệu cho báo cáo 4 phần đồ án `INT3405E1` & 2 submission (`aggressive`/`compliant`). |

@@ -1,0 +1,17 @@
+{
+  "id": "dathoang2006/sb-nb3-pillar1-pillar2-closedloop",
+  "title": "sb-nb3-pillar1-pillar2-closedloop",
+  "code_file": "nb3_pillar1_pillar2_closedloop.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [
+    "neurips-2026-smart-buildings"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}
