@@ -142,7 +142,7 @@ experiments:
     depends_on: [E3b, E4b]
     kaggle_url: "https://www.kaggle.com/code/dathoang2006/sb-nb4-pillar3-unified-ablation"
     result: "NB4 Stage 1 (scriptVersionId=380070889, 286.3m, 6 OOD scenarios x 30d incl. minneapolis_1; score / vs_v6 / vs_nmindui / 95% CI vs nmindui / comf / ms_per_step): 01_pid_water 0.11658 (+635.71% / +647.42% / [+615.38,+978.03]% / 0.05337 / 0.96); 02_v6_base 0.01585 (BASE / +1.59% / [+1.03,+2.17]% / 0.00020 / 6.04); 03_v16_es_res 0.01591 (+0.41% / +2.01% / [+1.48,+2.73]% / 0.00023 / 6.35); 04_v27_finale 0.01564 (-1.27% / +0.30% / [-1.28,+1.39]% / 0.00018 / 6.93); 05_nmindui_base 0.01560 (-1.57% / BASE / --- / 0.00014 / 3.67); 06_plus_p1_bma 0.01554 (-1.90% / -0.34% / [-0.39,-0.11]% / 0.00012 / 4.86); 07_plus_p2_occ 0.01550 (-2.20% / -0.64% / [-0.98,-0.56]% / 0.00012 / 4.86, 6W/0T/0L, mean -0.73%, p=0.0312, atlanta -0.75%, denver -1.34%, fairbanks -0.58%, minneapolis -0.63%, phoenix -0.63%, singapore -0.47%); 08_plus_p3_rec 0.01565 (-1.24% / +0.33% / [-0.71,+0.33]% / 0.00002 / 6.51). E1 rank-order validation across 5 known R2 LB controllers (pid_water 0.07414, v16_es 0.00998, v6 0.00994, v27 0.00975, nmindui 0.00953): Spearman rho = 1.0000 (p=0.0000)."
-    decision: "COMPLETE: 07_plus_p2_occ (nmindui + Pillar 1 BMA(M2,M3) + Pillar 2 M2-innovation OccSense) is the undisputed best internal candidate (PASS acceptance gate: -0.64% dScore, -0.73% mean, CI [-0.98%, -0.56%], 6W/0T/0L, 4.86 ms/st); WARNING: do NOT submit submit_nb4_best_aggressive.py because NB4 auto-export selected 08_plus_p3_rec"
+    decision: "COMPLETE: 07_plus_p2_occ (nmindui + Pillar 1 BMA(M2,M3) + Pillar 2 M2-innovation OccSense) is the undisputed best internal candidate (PASS acceptance gate: -0.64% dScore, -0.73% mean, CI [-0.98%, -0.56%], 6W/0T/0L, 4.86 ms/st); WARNING: do NOT submit submit_nb4_best_aggressive.py because NB4 Cell 7 filtered min_occ_margin_k >= -1.0, producing an empty cand_aggr list and silently falling back to default 08_plus_p3_rec"
     artifacts:
       - notebook/nb4_pillar3_unified_ablation.ipynb
       - research_plan/results/nb3_nb4/nb4_run_log.txt
@@ -181,6 +181,58 @@ experiments:
     status: planned
     priority: paper-only
 
+  - id: T_V22_V23_H2
+    track: teammate_v6_evolution
+    hypothesis: H2
+    question: "Bit-exact physical rules on top of v6: night_flush (w60) + evening_trim (1) + wk_floor (268 K) + wk_pre (12) + early_thresh (9)"
+    status: done
+    result: "V22 night_flush (-0.787%/-0.904% mean on 30 scen x 2880 steps; -0.3% to -0.5% wt), evening_trim=1 (-0.44% mean 6/0/0 on 6 scen), wk_floor=268K (-0.62% on 14 scen), wk_pre=12 (-1.485% vs wk268 on 3 cold scen). Combined H2 reached 0.00983 Public LB (ML-finale V23, cell_H2_nf60_trim1_wk268_pre12.py); V22 reached 0.00987."
+    decision: "KEEP H2 as v6-track clean baseline (note: wk_floor=268K carries thread 765646 rule risk)"
+    artifacts: [update_since_1205.zip]
+
+  - id: T_V24_ES
+    track: teammate_v6_evolution
+    question: "ES residual MLP on SAT/pressure (alpha=0.15, water disabled) on top of H2"
+    status: killed
+    result: "6h25m Kaggle run (2 generations): -0.28% on 8 train windows (864 steps) but +0.62% on 5 held-out 30d scenarios (worst +3.84%)"
+    decision: "REJECT due to OOD overfitting; supports Part 2 black-box failure narrative"
+    artifacts: [update_since_1205.zip]
+
+  - id: T_V25_occ_soft
+    track: teammate_v6_evolution
+    hypothesis: H5
+    question: "Probabilistic Bayesian per-zone OccTracker (soft release when P(empty) >= tau)"
+    status: killed
+    result: "7 scenarios x 2880 steps vs H2: S (tau=0.98, hold=3) +3.31% (1W/1T/5L; F2 +11.7%, phoenix_4 +11.6%; precision 0.94, recall 0.22, 1230 FP person-steps); M (tau=0.95) +6.23% (0/0/7); shallow depth 2/4K +0.69%/+1.63%. LB V26 (V25c) scored 0.01036."
+    decision: "KILL soft probabilistic occupancy release; 1 FP person-step costs ~15-20x 1 TP zone-step, requiring >99% precision"
+    artifacts: [update_since_1205.zip]
+
+  - id: T_V27a_occ_strict
+    track: teammate_v6_evolution
+    hypothesis: H5
+    question: "Port nmindui StrictSense deterministic 1-person signature departure sensing onto v6+H2 with [lo-3, hi+10] release"
+    status: done
+    result: "Train (7 windows x 2880 steps vs H2): -0.14% abs (6/1/0, worst 0.000%). Held-out (8 scen x 8640 steps, denver_5 8200): -0.547% mean (-0.299% wt), 6W/2T/0L, worst 0.000%. LB V27 scored 0.00975 (ML-finale best)."
+    decision: "KEEP on v6 track (ported from nmindui Apache-2.0); V27b (nowk) cellcheck PASS, pending LB/held-out"
+    artifacts: [update_since_1205.zip]
+
+  - id: T_V30_negatives
+    track: teammate_v6_evolution
+    question: "Test V21 H=2 lookahead, V22 et2/cold_guard, V23 ps_rec/coast, V30 ret_flow, Plackett-Burman 9-knob, rls_ff, bias_res_clip"
+    status: killed
+    result: "V21 H=2 +0.01%..+0.22%; V22 et2 +0.39%..+4.26%; V23 ps_rec +2.06%/+6.50% (sim clamps max_recirc=0.7); coast 0.00%; ret_flow -0.275% train (atlanta_1 +0.317%) and -0.147% held-out (denver_5 +0.635% on 12-04); PB 0/12 beat H2 (min J=1.0017, round 2 +0.93%..+5.66%); rls_ff 0.998/0.999 +0.62%/+0.12%; bias_res_clip 0.2/0.5 +3.75%/+1.43%."
+    decision: "REJECT all (bit-exact OFF discipline preserved)"
+    artifacts: [update_since_1205.zip]
+
+  - id: T_V31_optstart
+    track: teammate_v6_evolution
+    hypothesis: H4
+    question: "OptStartPolicy on V27a: per-AHU-group saturated heating rate EMA (0.8/0.2), os_cap=0.75, os_min_obs=20"
+    status: done
+    result: "os_min_obs=0 hurt due to 7-9 K/step initial reheat jump (denver_6 +1.77%, atlanta_1 +1.25%). With os_min_obs=20: train 8 windows x 1440 steps -0.858% mean (-1.481% wt, 2/6/0, worst +0.039%); held-out 8 scen x 8640 steps -0.831% mean (-0.926% wt, 5W/3T/0L, worst 0.000%; F5 -0.800%, F7 -0.675%, denver_5 -2.126%, atlanta_8 -2.072%, denver_2 -0.976%, warm 3=0.000%; comfort +0.59/+1.38 pp offset by carbon -0.93/-1.36%)."
+    decision: "KEEP locally as Pareto contrast to Pillar 3; NOT YET SUBMITTED to Kaggle LB. Caveats: post-hoc selection bias on os_min_obs=20, ~85% structural overlap with ApexCrownPolicy (y_safety=0.75), V30b NOWK not yet evaluated on held-out."
+    artifacts: [update_since_1205.zip]
+
 killed:
   - {hypothesis: H5_passive_pi, reason: "E0 + public audit: passive per-zone presence on noisy PI loop is at chance level; NOTE: nmindui innovation-based departure sensing (RMSE1=0.054 K, SNR gate) beat no-occ 11/11 (-0.48%, p=0.0010) in NB1 Stage 1 -> reopened for 30d + multi-seed verification"}
   - {hypothesis: H6, reason: "perfect 12 h forecast worth +0.01% over a fixed rule; rule risk (764628)"}
@@ -191,15 +243,15 @@ killed:
   - {hypothesis: hourly_lp_mpc, reason: "2.8 s per solve breaks the 9 h CPU budget"}
 
 lb_log:
-  - {date: "2026-11-29", submission: "ML-finale V3 (Nguyen Huu Canh)", local_pred: 0.00690, lb_result: 0.00994, pool: "dev30", notes: "v6 baseline"}
-  - {date: "2026-12-04", submission: "ML-finale V20 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00998, pool: "unknown", notes: "ES residual / variant"}
-  - {date: "2026-12-06", submission: "ML-finale V22 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00987, pool: "unknown", notes: "scored"}
-  - {date: "2026-12-06", submission: "ML-finale V23 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00983, pool: "unknown", notes: "scored"}
-  - {date: "2026-12-07", submission: "ML-finale V26 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.01036, pool: "unknown", notes: "regressed"}
-  - {date: "2026-12-07", submission: "ML-finale V27 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00975, pool: "unknown", notes: "best team LB as of 2026-12-08; local notebook/ml-finale.ipynb is V27a_h2_strict sample"}
+  - {date: "2026-11-29", submission: "ML-finale V3 (Nguyen Huu Canh)", local_pred: 0.00690, lb_result: 0.00994, pool: "dev30", notes: "v6 baseline (causal_base.py, MIT)"}
+  - {date: "2026-12-04", submission: "ML-finale V20 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00998, pool: "unknown", notes: "V16/V19/V20 ES residual MLP (rejected vs v6)"}
+  - {date: "2026-12-06", submission: "ML-finale V22 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00987, pool: "unknown", notes: "V22 physical rules (exact cell in v22_cells unverified)"}
+  - {date: "2026-12-06", submission: "ML-finale V23 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00983, pool: "unknown", notes: "H2 verified via header: cell_H2_nf60_trim1_wk268_pre12.py"}
+  - {date: "2026-12-07", submission: "ML-finale V26 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.01036, pool: "unknown", notes: "cell_V25c_nowk_safe_depth2.py (V25 soft occ, regressed & rejected)"}
+  - {date: "2026-12-07", submission: "ML-finale V27 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00975, pool: "unknown", notes: "cell_V27a_h2_strict.py (best v6-track LB; V28 V27b_nowk pending, V30/V30b unsubmitted; ref Residual PPO R2 = 0.01109)"}
   - {date: "2026-12-08", submission: "A+ ML here we go V1 (Dat Do Hoang)", local_pred: null, lb_result: null, pool: "kaggle", notes: "error: Notebook Inference Server Never Started"}
   - {date: "2026-12-08", submission: "A+ ML here we go V3 / NB1 (Dat Do Hoang)", local_pred: null, lb_result: 0.00953, pool: "nb1_stage2_6scen", notes: "succeeded; nmindui_orig, Stage 2 -1.90% dScore vs v6"}
   - {date: "2026-12-08", submission: "A+ ML here we go V4 / NB2 (Dat Do Hoang)", local_pred: 0.00690, lb_result: 0.00994, pool: "nb2_offline_only", notes: "succeeded; notebook finished in 40m36s, inference server ran fallback v6 (reproduced 0.00994 LB)"}
   - {date: "2026-12-08", submission: "ML-finale V27 rerun (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00975, pool: "unknown", notes: "succeeded; matched V27 score 0.00975"}
   - {date: "2026-12-08", submission: "notebookc323671165 V2 (Pham Thanh Hung)", local_pred: null, lb_result: 0.07414, pool: "unknown", notes: "succeeded; pid_water baseline reproduction"}
-  - {date: "2026-12-08", submission: "alifeofavibecoder-dd626e V1 (Dat Do Hoang, scriptVersionId=379745815)", local_pred: null, lb_result: 0.00946, pool: "kaggle_fork_elreyleon_v10", notes: "succeeded (team best #217/863 as of 2026-12-09); exact Apache-2.0 fork of elreyleon/alifeofavibecoder V10: RegimeHBD + SafePolicy"}
+  - {date: "2026-12-08", submission: "alifeofavibecoder-dd626e V1 (Dat Do Hoang, scriptVersionId=379745815)", local_pred: null, lb_result: 0.00946, pool: "kaggle_fork_elreyleon_v10", notes: "succeeded (team best #217/863 as of 2026-12-09); byte-identical nmindui + RegimeHBD/TunedPolicy CMA-ES tuning of 23 constants (19 shared, 4 LEAD_* split at -16 C) + SafePolicy, 0 algorithmic changes"}

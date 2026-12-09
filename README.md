@@ -1,59 +1,71 @@
-# NeurIPS 2026 Smart Buildings (HVAC) — các nhánh thử nghiệm
+# NeurIPS 2026 Smart Buildings Challenge (Round 2) - Kho mã & Nghiên cứu hợp nhất
 
-Repo này gom toàn bộ thử nghiệm của nhóm xung quanh bộ điều khiển **v6** (Causal Adaptive: lớp vật lý với mô hình nhiệt RLS có chặn theo từng zone + tìm kiếm một bước). Mục tiêu của mỗi thư mục: **nói rõ vì sao làm thí nghiệm đó, cấu hình đã dùng, kết quả, và kết luận**, để người mới vào đọc là nắm được mà không cần hỏi.
+Repo này gom toàn bộ mã nguồn, thực nghiệm, bảng ablation và tài liệu quyết định của nhóm 3 thành viên (Đạt, Cảnh, Hùng - môn `INT3405E1`) cho cuộc thi **NeurIPS 2026 Smart Buildings Challenge (Round 2)** trên simulator đã vá PR #2, #3, #5.
 
-Chỉ điều khiển trung thực: nhóm không khai thác kẽ hở cách tính hóa đơn hay seed của simulator.
+Mục tiêu và câu chuyện nghiên cứu xuyên suốt của nhóm là **Online Statistical Learning & Latent-State Inference under Cross-Building Distribution Shift** (điều khiển vật lý sạch, không exploit lỗi bồn nước, không dùng seed occupancy, không tra cứu thời tiết ngoài luật). Toàn bộ bối cảnh kiến trúc, hợp nhất 2 mạch phát triển và nhật ký quyết định nằm tại [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) và [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-## Luật chấm điểm (tóm tắt)
+---
 
-- Mỗi kịch bản (tòa nhà × thời tiết) chạy 30 ngày = 8640 bước (5 phút/bước).
-- Phần thưởng mỗi bước: $r_t = 0.6\,\text{comfort} + 0.2\,\text{energy cost} + 0.2\,\text{carbon}$ (cả ba là phạt nên đều dương khi tệ). Điểm kịch bản = trung bình $|r_t|$ trên 8640 bước. **Thấp hơn là tốt hơn.** Bảng xếp hạng lấy trung bình trên các kịch bản.
-- Public leaderboard chỉ chấm một tập con xoay vòng (~1/3), phần còn lại dùng cho chấm cuối. Tập ẩn: 6 tòa nhà mới × 5 trạm thời tiết mới, sinh bằng cùng bộ sinh với tập train.
-- Quan sát không có dự báo thời tiết, bức xạ, độ ẩm, hay số người từng zone; chỉ có tổng số người của cả tòa (trễ 2 bước).
+## 1. Luật chấm điểm & Quy ước trễ cảm biến
 
-Chi tiết cấu hình dùng chung: xem [`common/README.md`](common/README.md).
+- Mỗi kịch bản (tòa nhà x thời tiết) chạy 30 ngày = `8,640` bước (5 phút/bước).
+- Phần thưởng mỗi bước: $r_t = -(0.6\,\ell^{\text{comfort}}_t + 0.2\,\ell^{\text{energy}}_t + 0.2\,\ell^{\text{carbon}}_t) \le 0$. Điểm kịch bản = trung bình $|r_t|$ trên toàn bộ kịch bản (**thấp hơn là tốt hơn**).
+- Tập test ẩn: `6` tòa nhà mới x `5` trạm thời tiết mới (Public LB chấm ~1/3, Private chấm ~2/3). Mỗi kịch bản khởi tạo instance policy sạch mới hoàn toàn.
+- **Độ trễ quan sát (`FACT` đã kiểm chứng):**
+  - Cảm biến nhiệt độ phòng $T_{\text{meas}}(c)$ trễ **1 hành động** (phản ánh hành động $u_{c-2}$, nên bộ điều khiển roll-forward 1 bước với $u_{c-1}$ trước khi lập kế hoạch).
+  - `obs['num_occupants']` trả về số người thô từ simulator với **độ trễ vật lý 1 bước** (`E0`, tương quan `1.0000` ở lag 1). Các bộ dò rời phòng (`nmindui._sense`, `V25`, `V27`) chủ động đệm thêm **1 bước phần mềm** (`N(c-1) - N(c-2)`) để khớp pha với sai số dự báo nhiệt $e(c)$ -> tổng cộng **2 bước trễ** tính từ thời điểm sự kiện rời phòng thật đến bước quy gán.
 
-## Kết quả đã nộp (public leaderboard)
+---
 
-| Bản | Mô tả | Điểm public | Ghi chú |
+## 2. Kết quả Public Leaderboard & Hai mạch phát triển
+
+Đội hiện xếp **`#217 / 863`**, Best Public LB = **`0.00946`** (cập nhật 09/12/2026). Bảng dưới đây phân tách rạch ròi giữa nền/fork công khai và các phiên bản do nhóm phát triển qua 2 mạch song song:
+
+| Phiên bản / Mã | Mạch & Nguồn gốc | Điểm Public LB | Ghi chú & Bằng chứng |
 |---|---|---|---|
-| **v6** | Bộ điều khiển nền (knob mặc định) | **0.00994** | tốt nhất hiện tại |
-| V16 | v6 + lớp residual học bằng ES (91 tham số) | 0.00998 | ngang v6, không cải thiện |
+| `alifeofavibecoder-dd626e V1` | Fork Apache-2.0 (`elreyleon` V10) | **0.00946** | Nền `nmindui` giữ nguyên thuật toán + CMA-ES tuning 23 hằng số (`RegimeHBD` tách 4 tham số `LEAD_*` tại `-16 °C`, 19 hằng số dùng chung) + `SafePolicy`. |
+| `A+ ML here we go V3` (`NB1`) | Nền công khai (`nmindui_orig`, Apache-2.0) | **0.00953** | Tái lập `HeatBalanceDispatchPolicy`; thắng `v6` 6/6 trên Stage 2 30 ngày (`-1.90%` dScore). |
+| **`ML-finale V27` (`V27a_h2_strict`)** | **Mạch 1 (Cảnh): `v6 + H2 + StrictSense`** | **0.00975** | Đóng góp thật trên nền `v6`: `-0.547%` mean (`-0.299%` wt, 6/2/0) held-out; **tốt nhất đã chấm LB của nhánh `v6`**. |
+| `ML-finale V23` (`H2`) | Mạch 1 (Cảnh): `v6` + luật vật lý V22-V23 | 0.00983 | `night_flush` + `evening_trim=1` + `wk_floor=268 K` + `wk_pre=12`. |
+| `ML-finale V22` | Mạch 1 (Cảnh): `v6` + luật vật lý V22 | 0.00987 | Bản sớm của `H2`. |
+| `ML-finale V3` / `NB2` fallback | Nền công khai (`v6` `causal_base.py`, MIT) | 0.00994 | Nền gốc `arsen123`; điểm local `dev30` ~`0.00690`. |
+| `ML-finale V20` (`V16` ES) | Mạch 1 (Cảnh): `v6` + ES residual 91 params | 0.00998 | Thắng local nhưng trượt LB (`+0.00004` vs `v6`). |
+| `ML-finale V26` (`V25c`) | Mạch 1 (Cảnh): `OccTracker` xác suất | 0.01036 | Thả mềm (precision `0.94`) gây phạt comfort nặng (`+3.31%` / `+6.23%` local) -> loại. |
+| `Residual PPO` (tham khảo R2) | Cộng đồng (`Alex Chilton`) | 0.01109 | RL trên nền PI, dùng làm đối chứng thất bại RL. |
+| `notebookc323671165 V2` (Hùng) | Nền công khai (`pid_water`) | 0.07414 | Mốc baseline PI chuẩn Round 2. |
+| `07_plus_p2_occ` (`NB4` winner) | **Mạch 2 (Đạt): `nmindui + P1 BMA + P2`** | *Chưa nộp LB* | Thắng cổng NB4: `0.01550` (`-0.64%` vs `nmindui`, `-2.20%` vs `v6`, 6W/0T/0L, `4.86 ms/st`). |
+| `cell_V30_v27a_optstart.py` | Mạch 1 (Cảnh): `V27a + OptStart` | *Chưa nộp LB* | Cục bộ held-out `-0.831%` (`-0.926%` wt, 5/3/0 vs `V27a`; lưu ý `os_min_obs=20` có selection bias). |
 
-Cell nộp tương ứng nằm ở [`submissions/`](submissions/). Điểm local (train) của v6 khoảng 0.0069 trên 30 kịch bản; tỉ lệ public/local ≈ 1.4 xuất hiện ở mọi đội (thời tiết khó hơn và tòa nhà lớn hơn), nên đừng so thẳng điểm local với điểm public.
+### Hợp nhất 2 mạch phát triển vào một câu chuyện thống nhất
+- **Mạch 1 - Tiến hóa trên nền `v6` (`experiments/00..07` và `update_since_1205.zip` với `V21-V31` của Hữu Cảnh):** Chứng minh giới hạn của tuning cục bộ trên `v6` (`01_knob_sweeps`, `Plackett-Burman`, `V24 ES`, `ret_flow`, `rls_ff`, `bias_res_clip`), lượng hóa sự sụp đổ của suy luận hiện diện mềm (`V25` precision `0.94` -> `+3.31%`) so với đếm chặt (`V27a` -> `0.00975`), và triển khai khởi động tối ưu theo nhóm AHU (`V30 OptStart`) tuân thủ quy tắc bit-exact OFF (`np.array_equal` + SHA256).
+- **Mạch 2 - Học thống kê trực tuyến & Suy luận biến ẩn trên nền `nmindui` (`ADR-007` + `NB1-NB4` của Hoàng Đạt):** Nâng nền B0 lên `nmindui`, chứng minh 3 phát hiện cốt lõi: (1) đánh đổi Bias-Variance giữa phòng nhỏ (`M3` 2-state MAP-RLS + Kalman 2x2) và phòng lớn (`M2`), dung hòa bằng **Online BMA (`0` losses OOD)**; (2) phát hiện **State-Absorption Trade-off** trên kiểm định 30 ngày x 3 seed độc lập (`M2` innovation đạt `100.0%` precision / `0.0%` false-release qua `76,239` zone-step, còn Kalman hấp thụ bước nhảy làm giảm nửa SNR) -> **tách đôi bộ quan sát** (`07_plus_p2_occ`); (3) **Saturation Metric Trap & Pareto Comfort Rescue** của Pillar 3 v1 (cắt `87.5%` phạt comfort nhưng trượt cổng tổng điểm `+0.33%` và độ trễ `1.83-3.80 ms/st`), đối chiếu trực diện với `V30 OptStart`.
 
-Ảnh chụp bảng xếp hạng gần đây: hạng ~467 ở 0.00994; hạng ~153 ở khoảng 0.00949. Muốn vào top 150 cần giảm khoảng 5%.
+*(Cảnh báo kỹ thuật: tuyệt đối không nộp file auto-export [`research_plan/results/nb3_nb4/nb4/nb4_out/submit_nb4_best_aggressive.py`](research_plan/results/nb3_nb4/nb4/nb4_out/submit_nb4_best_aggressive.py) vì lỗi filter Cell 7 trong `nb4` khiến file này xuất `08_plus_p3_rec` thay vì `07_plus_p2_occ`.)*
 
-## Bản đồ thư mục
+---
 
-| Thư mục | Câu hỏi nó trả lời | Kết luận ngắn |
-|---|---|---|
-| [`experiments/00_diagnostics`](experiments/00_diagnostics) | Loss của v6 đến từ đâu? Mô hình nhiệt sai ở đâu? | Fairbanks ≈ 70% loss; comfort chỉ 5–26% loss |
-| [`experiments/01_knob_sweeps`](experiments/01_knob_sweeps) | Chỉnh hằng số của v6 có giúp không? | Không: tốt nhất từng kịch bản chỉ ≈ −0.5% |
-| [`experiments/02_es_residual_v16`](experiments/02_es_residual_v16) | Học lớp hiệu chỉnh nhỏ trên v6 bằng ES? | Ngang v6 (public 0.00998 vs 0.00994) |
-| [`experiments/03_tou_and_band_shaping`](experiments/03_tou_and_band_shaping) | Trọng số điện theo giờ, dịch dải nhiệt để làm lạnh/sưởi trước? | Không có tác dụng / tệ hơn +1–7% |
-| [`experiments/04_occupancy`](experiments/04_occupancy) | Biết số người từng zone thì được bao nhiêu? Ước lượng được không? | Cận oracle 3–10%; bộ ước lượng không đạt ngưỡng |
-| [`experiments/05_large_buildings_zone_policy`](experiments/05_large_buildings_zone_policy) | Tòa lớn có zone thiếu công suất; chính sách riêng cho zone lớn? | Khớp train, không chuyển sang tòa mới → loại |
-| [`experiments/06_electricity_floor_unseen_climate`](experiments/06_electricity_floor_unseen_climate) | Điện của v6 còn dư không? Khí hậu lạ có hỏng không? | Điện đã ở sàn cấu trúc; không hỏng ở khí hậu lạ |
-| [`experiments/07_v20_variant_screen`](experiments/07_v20_variant_screen) | Sàng 30 kịch bản cho các biến thể nhỏ | **Cell đã viết, chưa có kết quả chạy** |
-| [`research/`](research) | Ghi chú tìm hiểu tài liệu / code / bài toán tương tự | tham khảo |
-| [`submissions/`](submissions) | Cell dán vào Kaggle để nộp | |
-| [`notebook/`](notebook) | Notebook thí nghiệm gốc (không phải bản nộp) | |
+## 3. Bản đồ thư mục
 
-## Những điều đã chắc chắn qua đo đạc
+| Thư mục / Tệp | Vai trò & Nội dung chính |
+|---|---|
+| [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) | Bối cảnh Round 2, kiến trúc 3 Trụ cột + hợp nhất 2 mạch, độ trễ cảm biến, minh bạch nguồn gốc vs đóng góp |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Nhật ký quyết định kiến trúc (`ADR-001` đến `ADR-008`) |
+| [`docs/EXPERIMENT_DESIGN_2_3_DAYS.md`](docs/EXPERIMENT_DESIGN_2_3_DAYS.md) | Kế hoạch thực nghiệm 3 ngày (Pre-Gate sửa 4 lỗi `pillars_policy.py`, giải phẫu 5 nhóm `alifeofavibecoder`, thang đối chứng BMA, ma trận 6 nhánh đa seed, lịch `OOD-12` + `A0` chống timeout - chờ duyệt) |
+| [`docs/REPORT_BLUEPRINT.md`](docs/REPORT_BLUEPRINT.md) | Khung báo cáo IEEE/ACL 2 cột (~9 trang chính + Phụ lục), phân công viết 3 thành viên & Checklist Anti-Overclaim |
+| [`docs/TEAMMATE_CONCEPT_GUIDE.md`](docs/TEAMMATE_CONCEPT_GUIDE.md) | Cẩm nang 10 mô-đun khái niệm ML/Control (trực giác -> toán học -> vai trò trong báo cáo) cho đồng đội |
+| [`common/`](common) | Lõi dùng chung: `causal_base.py` (`v6`), `sb_knobs.py`, `pillars_policy.py` (3 Trụ cột trên `nmindui`), `build_submission.py` |
+| [`notebook/`](notebook) | `nb1..nb4` tự chứa cho Kaggle CPU (`B0/H2`, `G3a/G4a`, `NB3 P1+P2`, `NB4 P3+Ablation`), `ml-finale.ipynb`, `kaggle_push/` |
+| [`research_plan/`](research_plan) | `RESEARCH_PLAN.md`, `experiments.yaml` (sổ đăng ký thí nghiệm), `E0_occupancy_observability.md`, kết quả `results/nb3_nb4/` |
+| [`experiments/`](experiments) | Các nhánh thí nghiệm nền `00_diagnostics` đến `07_v20_variant_screen` (phân tích loss, knob sweep, ES V16, TOU, E0, tòa lớn, sàn điện) |
+| [`update_since_1205.zip`](update_since_1205.zip) | Gói cập nhật `V21-V31` từ 05-09/12 (`SCORES.md`, `code/`, `cells/`, `docs/`, `results/v23b..v30_out/progress.md`) |
+| [`survey/`](survey) & [`SURVEY_REPORT.md`](SURVEY_REPORT.md) | Khảo sát & lưu trữ notebook công khai (`nmindui`, `alifeofavibecoder`, `causal-adaptive`, `hot-loop`, `residual-ppo`, v.v.) |
+| [`research/`](research) | Ghi chú khảo sát R1/R2 (`R1..R6`) |
+| [`submissions/`](submissions) | Các cell nộp cũ trên nền `v6`/`v16` |
 
-- Gas ở Fairbanks và điện ở Phoenix/tòa lớn của v6 **đã chạm sàn cấu trúc** của simulator (tỉ lệ 1.000 so với sàn). Phần còn lại để cải thiện chủ yếu ở comfort và ở sai lệch mô hình, vốn nhỏ.
-- Hằng số trần tuần hoàn khí 0.7, nhiệt độ cấp tối đa 308.15 K, COP 3.5, damper tối thiểu 0.1 là giới hạn cứng của simulator, không phải tham số có thể chỉnh.
-- Đánh đổi comfort lấy năng lượng không có lợi: phạt comfort ngoài dải dốc đứng.
-- Các bộ điều khiển trung thực khác mà nhóm đọc được cũng tụm quanh 0.0096–0.0103; khoảng cách lớn tới đầu bảng được các đội khác gán cho kẽ hở tính hóa đơn, nhóm không theo hướng đó.
+---
 
-## Cách chạy lại
+## 4. Những kết luận kỹ thuật đã chốt
 
-Các script được viết để chạy trong **một thư mục phẳng** (import trực tiếp `from sb_knobs import ...`). Dùng:
-
-```bash
-./make_workdir.sh experiments/05_large_buildings_zone_policy /tmp/work05
-cd /tmp/work05 && python w5_run.py <scenario_dir> v0 2016 out.json
-```
-
-`make_workdir.sh` copy `common/*` và các file `.py/.sh` của nhánh vào một thư mục. Cần starter-kit của cuộc thi (xem `common/README.md`). Dữ liệu output thô của các lần chạy (~600 MB `.npz/.pkl`) **không** đưa lên repo; mỗi nhánh chỉ giữ bảng tóm tắt trong `results/`. Một số phân tích (nhánh 04) đọc output thô nên cần chạy lại bước ghi dữ liệu trước.
+- **Sàn vật lý thiết bị:** Gas ở Fairbanks và điện làm mát ở Phoenix/tòa lớn của `v6` chạm sàn cấu trúc (`ratio = 1.000`). Các hằng số trần hồi lưu `0.7`, trần xả VAV `308.15 K`, `COP 3.5`, sàn damper `0.1`, sàn áp suất tĩnh `200 Pa` là ràng buộc cứng của simulator.
+- **Hướng đã bác bỏ hoàn toàn:** `v6` knob sweeps / Plackett-Burman, `ES residual` (`V16` `0.00998`, `V24` holdout `+0.62%`), `Residual PPO` (`0.01109`), `TOU / band shaping`, chính sách riêng cho zone lớn (`0504 -> 0500` sụp `+4.65%`), suy luận occupancy thụ động trên PI (`E0`) hay thả mềm (`V25` `+3.31%`), `ret_flow` (`denver_5` `+0.635%`), `rls_ff=0.998/0.999`, `bias_res_clip`, `ps_rec > 0.7`, `H6` tra cứu thời tiết, `H7` giữ state chéo kịch bản.
+- **Quy chuẩn chạy lại:** Dùng `./make_workdir.sh <nhanh> <thu_muc_tam>` cho script nhánh `experiments/00..07`, khóa đơn luồng (`OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1`), và kiểm tra bit-exact (`np.array_equal` + SHA256) khi mọi cờ mới tắt.
