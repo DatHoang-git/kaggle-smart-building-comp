@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Unified 30-day OOD Ablation across 5 Training Climates and Unseen \texttt{minneapolis\_1}.}
+\label{tab:unified_ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Controller / Variant & Score $\downarrow$ & $\Delta$ vs \texttt{v6} & $\Delta$ vs \texttt{nmindui} & 95\% CI (vs \texttt{nm}) & Comfort & Energy & Carbon & ms/step \\
+\midrule
+\texttt{01\_pid\_water} & 0.11658 & +635.71\% & +647.42\% & [+615.38, +978.03]\% & 0.05337 & 0.02955 & 0.03366 & 0.96 \\
+\texttt{02\_v6\_base} & 0.01585 & --- & +1.59\% & [+1.03, +2.17]\% & 0.00020 & 0.00625 & 0.00939 & 6.04 \\
+\texttt{03\_v16\_es\_res} & 0.01591 & +0.41\% & +2.01\% & [+1.48, +2.73]\% & 0.00023 & 0.00629 & 0.00939 & 6.35 \\
+\texttt{04\_v27\_finale} & 0.01564 & -1.27\% & +0.30\% & [-1.28, +1.39]\% & 0.00018 & 0.00618 & 0.00929 & 6.93 \\
+\texttt{05\_nmindui\_base} & 0.01560 & -1.57\% & --- & --- & 0.00014 & 0.00621 & 0.00925 & 3.67 \\
+\texttt{06\_plus\_p1\_bma} & 0.01554 & -1.90\% & -0.34\% & [-0.39, -0.11]\% & 0.00012 & 0.00620 & 0.00923 & 4.86 \\
+\texttt{07\_plus\_p2\_occ} & 0.01550 & -2.20\% & -0.64\% & [-0.98, -0.56]\% & 0.00012 & 0.00618 & 0.00920 & 4.86 \\
+\texttt{08\_plus\_p3\_rec} & 0.01565 & -1.24\% & +0.33\% & [-0.71, +0.33]\% & 0.00002 & 0.00626 & 0.00937 & 6.51 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

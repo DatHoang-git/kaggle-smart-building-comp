@@ -32,7 +32,7 @@ experiments:
     week: 1
     depends_on: [A0]
     result: "NB1 (A+ ML here we go V3, scriptVersionId=379636714): Stage 1 (7d, 11 scenarios incl. minneapolis_1, vs v6_base): nmindui_orig 11/0/0 (dScore -4.92%, mean -5.92%, 95% CI [-8.31%, -3.75%], p=0.0010, 4.42 vs 7.29 ms/st); nmindui_277 10/0/1 (dScore -1.60%, mean -4.48%, beats v6_277 +1.24% by ~-2.8%). Stage 2 (30d, 6 scenarios incl. minneapolis_1, vs v6_base): nmindui_orig 6/0/0 (dScore -1.90%, mean -2.12%, 95% CI [-3.04%, -1.44%], p=0.0312, worst -1.07%, 3.51 vs 6.00 ms/st); nmindui_277 (occ=False, 277 K floor) vs v6_base (274 K floor): 4/0/2 (dScore +0.13%, mean -0.73%)."
-    decision: "Promote nmindui as the new B0 baseline over v6 across two tracks: submit_best_aggressive.py (nmindui_orig) and submit_best_compliant.py (nmindui_277); V3 submission (nmindui_orig) currently scoring on Kaggle."
+    decision: "Promote nmindui as the new B0 baseline over v6 across two tracks: submit_best_aggressive.py (nmindui_orig) and submit_best_compliant.py (nmindui_277); V3 submission (nmindui_orig) scored 0.00953 on Public LB."
     artifacts: [notebook/nb1_b0_h2_nmindui_ablation.ipynb]
 
   - id: E1
@@ -44,6 +44,7 @@ experiments:
     status: planned
     week: 1
     depends_on: [A0, B0]
+    notes: "Preliminary NB4 Stage 1 check across 5 known R2 LB controllers (pid_water 0.07414, v16_es 0.00998, v6 0.00994, v27 0.00975, nmindui 0.00953) gives Spearman rho=1.0000 (p=0.0000); add alifeofavibecoder (0.00946) as 6th point in NB5."
 
   - id: E2
     hypothesis: H2
@@ -73,19 +74,37 @@ experiments:
     question: "Closed-loop Scale-Adaptive 2-State RLS+Kalman & Online BMA (Pillar 1) on 30d OOD pool + unseen building 0502"
     go: "acceptance gate on 30d OOD pool + small/large zone RMSE1 diagnostic"
     kill: "two failed rounds -> keep M2 observer, focus on H4"
-    status: ready_scheduled
+    status: done
     week: 3
     depends_on: [E3a, B0]
-    artifacts: [common/pillars_policy.py, notebook/nb3_pillar1_pillar2_closedloop.ipynb]
+    kaggle_url: "https://www.kaggle.com/code/dathoang2006/sb-nb3-pillar1-pillar2-closedloop"
+    result: "NB3 Block A (scriptVersionId=380070500, 177.7m for 28 runs; total notebook 5h 15m 29s / 18929s, 0 errors, 7 scenarios x 30d incl. minneapolis_1 and building_0502/fairbanks_1 vs nmindui_noocc 0.02130): p1_rls2_raw 5W/0T/2L (dScore +0.06%, mean -0.04%, 95% CI [-0.31%, +0.27%], p=0.4531, worst +0.64% on building_0502, 4.37 ms/st); p1_rls2_adapt 4W/1T/2L (dScore -0.10%, mean -0.10%, 95% CI [-0.30%, +0.11%], p=0.6875, worst +0.29% on building_0502, 4.38 ms/st); p1_bma_2state 5W/2T/0L (0 losses, dScore -0.22%, mean -0.22%, 95% CI [-0.35%, -0.09%], p=0.0625, worst +0.01% singapore, atlanta -0.30%, denver -0.36%, minneapolis -0.36%, fairbanks -0.21% [train_1 -0.47%, 0502 -0.00%], 4.37 ms/st). Bias-variance diagnostic (mean 1-step RMSE [K]): p1_rls2_raw beats M2 on small zones (0.0330 vs 0.0492) but loses on large zones (0.0279 vs 0.0230) and spikes on 0502 (0.0806 vs 0.0339); p1_rls2_adapt fixes large zones (0.0203 vs 0.0217; 0502 M3 0.0353); p1_bma_2state achieves lowest rmse1_eff=0.0269 (vs M2 0.0348, M3 0.0276) with automatic weight split w3_small=0.5078 vs w3_large=0.4493."
+    decision: "PARTIAL PASS / KEEP p1_bma_2state: NB3 7-scen aggregate (-0.22%, CI [-0.35%, -0.09%]) is just shy of -0.30% due to 0.00% on 0502 and +0.01% on singapore, but on NB4 6-scen OOD pool 06_plus_p1_bma achieves -0.34% dScore (5W/1T/0L, CI [-0.39%, -0.11%]) and 0 losses; KEEP Online BMA(M2,M3) in final stack"
+    artifacts:
+      - common/pillars_policy.py
+      - notebook/nb3_pillar1_pillar2_closedloop.ipynb
+      - research_plan/results/nb3_nb4/nb3_run_log.txt
+      - research_plan/results/nb3_nb4/nb3/nb3_out/nb3_pillar1_table.csv
+      - research_plan/results/nb3_nb4/nb3/nb3_out/nb3_pillar1_bias_variance.csv
+      - research_plan/results/nb3_nb4/nb3/nb3_out/nb3_pillar1_summary.json
 
   - id: E5_multiseed
     hypothesis: H5
     question: "30-day x 3 independent occupancy seeds verification of nmindui departure sensing + Kalman vs M2 innovation SNR + ground-truth precision/recall (Pillar 2)"
     go: "positive mean gain across >=2/3 seeds & low false-release rate"
-    status: ready_scheduled
+    status: done
     week: 3
     depends_on: [B0, E3a]
-    artifacts: [common/pillars_policy.py, notebook/nb3_pillar1_pillar2_closedloop.ipynb]
+    kaggle_url: "https://www.kaggle.com/code/dathoang2006/sb-nb3-pillar1-pillar2-closedloop"
+    result: "NB3 Block B (scriptVersionId=380070500, 124.8m for 24 runs, 3 scenarios x 3 independent seeds [17321, 2026, 99991] verified via distinct occ_sha, 9 runs vs nmindui_noocc 0.01745): nmindui_orig (M2 innovation) won 9W/0T/0L (dScore -0.40%, mean -0.77%, 95% CI [-1.14%, -0.45%], p_sign=0.0039, worst -0.22%, dComf -0.00%, 3.23 ms/st; denver -1.49%, singapore -0.57%, fairbanks -0.25%), achieving 100.0% precision and 0.0% false-release rate across ALL 9/9 runs (76,239 zone-steps released), aft_recall 11.2-35.4%, SNR 12.04-17.60. p2_kalman_occ (Kalman innovation) won 8W/1T/0L (dScore -0.17%, mean -0.40%, 95% CI [-0.60%, -0.22%], p=0.0078, 4.22 ms/st), but SNR dropped nearly in half (8.43-10.12), false-release rose to 0.5-2.2% on fairbanks/denver, and aft_recall dropped to 6.5-24.3%."
+    decision: "PASS (nmindui_orig / M2 innovation) + STATE-ABSORPTION FINDING: 100.0% precision (0.0% false release) across 9/9 multi-seed runs confirms H5 innovation-based departure sensing is seed-robust; fast 2-state Kalman absorbs occupant departure steps into latent thermal mass/drift, weakening SNR -> decouple observers (BMA(M2,M3) for control prediction, slower M2 innovation for occupancy departure sensing)"
+    artifacts:
+      - common/pillars_policy.py
+      - notebook/nb3_pillar1_pillar2_closedloop.ipynb
+      - research_plan/results/nb3_nb4/nb3_run_log.txt
+      - research_plan/results/nb3_nb4/nb3/nb3_out/nb3_pillar2_table.csv
+      - research_plan/results/nb3_nb4/nb3/nb3_out/nb3_pillar2_multiseed.json
+      - research_plan/results/nb3_nb4/nb3/nb3_out/nb3_results.jsonl
 
   - id: E4a
     hypothesis: H4
@@ -102,18 +121,35 @@ experiments:
     hypothesis: H4
     question: "Closed-loop per-AHU 2-state bisection recovery scheduler (Pillar 3, comfort-inclusive objective, 30-min cache <= 1 ms/step) + isolated nmindui+P3 & compliant >=277K arms"
     go: "acceptance gate + amortized scheduler latency <= 1 ms/step"
-    status: ready_scheduled
+    status: done
     week: 4
     depends_on: [E3b, E4a]
-    artifacts: [common/pillars_policy.py, notebook/nb4_pillar3_unified_ablation.ipynb]
+    kaggle_url: "https://www.kaggle.com/code/dathoang2006/sb-nb4-pillar3-unified-ablation"
+    result: "NB4 Stage 1+2 (scriptVersionId=380070889, 6h 33m 45s / 23625s total, 0 errors). On 6-scen Stage 1 vs 05_nmindui_base: 08_plus_p3_rec lost on total score (+0.33% dScore, 0.01565 vs 0.01560, 4W/0T/2L, CI [-0.71%, +0.33%], fairbanks_1 +0.89%, minneapolis_1 +0.41%, 6.51 ms/st), while slashing comfort penalty by 87% (0.00014 -> 0.00002) and cutting min_occ_margin (-7.04 -> -4.70 K). On Stage 2 (3 cold scenarios vs 05_nmindui_base): 07_plus_p2_occ 3W/0T/0L (-0.65% dScore); 08b_nm_plus_p3 2W/0T/1L (-0.09% dScore, denver -1.47%, fairbanks -0.09%, minneapolis +0.19%, minOcc -4.01 K); 08_plus_p3_rec 1W/0T/2L (+0.62%, minOcc -3.94 K); 09_full_comp_277 1W/0T/2L (+3.00%, fairbanks +3.71%, minOcc -3.70 K). On unseen large building_0502/fairbanks_1: 05_nmindui_base 0.05551 (comf 0.00580, minOcc -14.20 K) vs 08b_nm_plus_p3 0.05922 (+6.67%, comf 0.00052, minOcc -6.97 K) and 08_plus_p3_rec 0.06043 (+8.86%, comf 0.00067, minOcc -6.98 K). Scheduler latency: ms/step_amort = 1.825-3.801 ms/st (exceeded <=1.0 ms/st target; denver_2 09_full_comp_277 total 10.21 ms/st)."
+    decision: "FAIL closed-loop total-score/stress/latency gate in v1 (keep Pareto comfort-rescue scientific finding; do NOT submit auto-exported submit_nb4_best_aggressive.py which selected 08_plus_p3_rec instead of true winner 07_plus_p2_occ)"
+    artifacts:
+      - common/pillars_policy.py
+      - notebook/nb4_pillar3_unified_ablation.ipynb
+      - research_plan/results/nb3_nb4/nb4_run_log.txt
+      - research_plan/results/nb3_nb4/nb4/nb4_out/nb4_pillar3_diagnostics.json
+      - research_plan/results/nb3_nb4/nb4/nb4_out/nb4_results.jsonl
 
   - id: E_ablation
     hypothesis: narrative_4part
     question: "Unified 8-row 30d OOD ablation table (pid_water -> v6 -> v16_es -> v27_finale -> nmindui -> +P1_BMA -> +P2_Occ -> +P3_Recovery) with 4-component decomposition & LaTeX export"
-    status: ready_scheduled
+    status: done
     week: 4
     depends_on: [E3b, E4b]
-    artifacts: [notebook/nb4_pillar3_unified_ablation.ipynb]
+    kaggle_url: "https://www.kaggle.com/code/dathoang2006/sb-nb4-pillar3-unified-ablation"
+    result: "NB4 Stage 1 (scriptVersionId=380070889, 286.3m, 6 OOD scenarios x 30d incl. minneapolis_1; score / vs_v6 / vs_nmindui / 95% CI vs nmindui / comf / ms_per_step): 01_pid_water 0.11658 (+635.71% / +647.42% / [+615.38,+978.03]% / 0.05337 / 0.96); 02_v6_base 0.01585 (BASE / +1.59% / [+1.03,+2.17]% / 0.00020 / 6.04); 03_v16_es_res 0.01591 (+0.41% / +2.01% / [+1.48,+2.73]% / 0.00023 / 6.35); 04_v27_finale 0.01564 (-1.27% / +0.30% / [-1.28,+1.39]% / 0.00018 / 6.93); 05_nmindui_base 0.01560 (-1.57% / BASE / --- / 0.00014 / 3.67); 06_plus_p1_bma 0.01554 (-1.90% / -0.34% / [-0.39,-0.11]% / 0.00012 / 4.86); 07_plus_p2_occ 0.01550 (-2.20% / -0.64% / [-0.98,-0.56]% / 0.00012 / 4.86, 6W/0T/0L, mean -0.73%, p=0.0312, atlanta -0.75%, denver -1.34%, fairbanks -0.58%, minneapolis -0.63%, phoenix -0.63%, singapore -0.47%); 08_plus_p3_rec 0.01565 (-1.24% / +0.33% / [-0.71,+0.33]% / 0.00002 / 6.51). E1 rank-order validation across 5 known R2 LB controllers (pid_water 0.07414, v16_es 0.00998, v6 0.00994, v27 0.00975, nmindui 0.00953): Spearman rho = 1.0000 (p=0.0000)."
+    decision: "COMPLETE: 07_plus_p2_occ (nmindui + Pillar 1 BMA(M2,M3) + Pillar 2 M2-innovation OccSense) is the undisputed best internal candidate (PASS acceptance gate: -0.64% dScore, -0.73% mean, CI [-0.98%, -0.56%], 6W/0T/0L, 4.86 ms/st); WARNING: do NOT submit submit_nb4_best_aggressive.py because NB4 auto-export selected 08_plus_p3_rec"
+    artifacts:
+      - notebook/nb4_pillar3_unified_ablation.ipynb
+      - research_plan/results/nb3_nb4/nb4_run_log.txt
+      - research_plan/results/nb3_nb4/nb4/nb4_out/nb4_unified_ablation.csv
+      - research_plan/results/nb3_nb4/nb4/nb4_out/nb4_unified_ablation.json
+      - research_plan/results/nb3_nb4/nb4/nb4_out/nb4_ablation_latex.tex
+      - research_plan/results/nb3_nb4/nb4/nb4_out/nb4_results.jsonl
 
   - id: E8
     hypothesis: H8
@@ -162,7 +198,8 @@ lb_log:
   - {date: "2026-12-07", submission: "ML-finale V26 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.01036, pool: "unknown", notes: "regressed"}
   - {date: "2026-12-07", submission: "ML-finale V27 (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00975, pool: "unknown", notes: "best team LB as of 2026-12-08; local notebook/ml-finale.ipynb is V27a_h2_strict sample"}
   - {date: "2026-12-08", submission: "A+ ML here we go V1 (Dat Do Hoang)", local_pred: null, lb_result: null, pool: "kaggle", notes: "error: Notebook Inference Server Never Started"}
-  - {date: "2026-12-08", submission: "A+ ML here we go V3 / NB1 (Dat Do Hoang)", local_pred: null, lb_result: null, pool: "nb1_stage2_6scen", notes: "running (scoring); nmindui_orig, Stage 2 -1.90% dScore vs v6"}
+  - {date: "2026-12-08", submission: "A+ ML here we go V3 / NB1 (Dat Do Hoang)", local_pred: null, lb_result: 0.00953, pool: "nb1_stage2_6scen", notes: "succeeded; nmindui_orig, Stage 2 -1.90% dScore vs v6"}
   - {date: "2026-12-08", submission: "A+ ML here we go V4 / NB2 (Dat Do Hoang)", local_pred: 0.00690, lb_result: 0.00994, pool: "nb2_offline_only", notes: "succeeded; notebook finished in 40m36s, inference server ran fallback v6 (reproduced 0.00994 LB)"}
-  - {date: "2026-12-08", submission: "ML-finale V27 rerun (Nguyen Huu Canh)", local_pred: null, lb_result: null, pool: "unknown", notes: "running (scoring); notebook already at V28/29"}
-  - {date: "2026-12-08", submission: "alifeofavibecoder-dd626e V1 (Dat Do Hoang, scriptVersionId=379745815)", local_pred: null, lb_result: null, pool: "kaggle_fork_elreyleon_v10", notes: "running (commit + scoring, 4/5 daily quota); exact Apache-2.0 fork of elreyleon/alifeofavibecoder V10 (0.00946 public LB): RegimeHBD + SafePolicy"}
+  - {date: "2026-12-08", submission: "ML-finale V27 rerun (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00975, pool: "unknown", notes: "succeeded; matched V27 score 0.00975"}
+  - {date: "2026-12-08", submission: "notebookc323671165 V2 (Pham Thanh Hung)", local_pred: null, lb_result: 0.07414, pool: "unknown", notes: "succeeded; pid_water baseline reproduction"}
+  - {date: "2026-12-08", submission: "alifeofavibecoder-dd626e V1 (Dat Do Hoang, scriptVersionId=379745815)", local_pred: null, lb_result: 0.00946, pool: "kaggle_fork_elreyleon_v10", notes: "succeeded (team best #217/863 as of 2026-12-09); exact Apache-2.0 fork of elreyleon/alifeofavibecoder V10: RegimeHBD + SafePolicy"}

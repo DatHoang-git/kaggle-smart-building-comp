@@ -1,0 +1,297 @@
+Log Message
+
+11.8s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+
+11.8s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+
+11.8s	3	0.00s - to python to disable frozen modules.
+
+11.8s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+12.8s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+
+12.8s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+
+12.8s	7	0.00s - to python to disable frozen modules.
+
+12.8s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+16.0s	9	ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | IS_RERUN=False | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.8h
+
+16.0s	10	OUT_DIR=/kaggle/working/nb4_out
+
+16.1s	11	Da ghi va nap 6 module thanh cong tai: /kaggle/working/nb4_out/src
+
+24.5s	12	Da sinh tram chua thay: building_train_1/minneapolis_1
+
+24.5s	13	Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']
+
+24.5s	14	Available composite styles: ['architectural', 'random']
+
+24.9s	15	Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']
+
+24.9s	16	
+
+24.9s	17	Generating 1 building(s) with shape='composite': seeds [502]
+
+24.9s	18	  building_0502: shape=composite 658x393 ft, floors=2, AHUs>=4, facade U=1.81 W/m2K, envelope C=0.72 MJ/m3K
+
+26.5s	19	    saved /kaggle/working/nb4_out/gen_buildings/building_0502.yaml
+
+26.5s	20	
+
+26.5s	21	Done. Wrote 1 file(s) to /kaggle/working/nb4_out/gen_buildings.
+
+28.9s	22	Da sinh toa nha du phong: building_0502/fairbanks_1
+
+28.9s	23	Stage 1: 6 scenarios x 8 variants = 48
+
+28.9s	24	Stage 2: 3 cold scenarios x 2 variants = 6
+
+29.0s	25	
+
+29.0s	26	=== CHAY BATCH: da co 0/48 (resume), can chay 48 luot (workers=4) ===
+
+1550.0s	27	  [1/48] building_train_1/fairbanks_1 01_pid_water     loss=0.30178 (1.25ms/st, min_occ=-12.171875476837158) | ETA ~297.7m
+
+1602.7s	28	  [2/48] building_train_1/fairbanks_1 02_v6_base       loss=0.04336 (6.51ms/st, min_occ=-7.2107239961624146) | ETA ~296.4m
+
+1608.2s	29	  [3/48] building_train_1/fairbanks_1 03_v16_es_res    loss=0.04334 (6.88ms/st, min_occ=-7.482666015625) | ETA ~292.0m
+
+1623.7s	30	  [4/48] building_train_1/fairbanks_1 04_v27_finale    loss=0.04272 (7.47ms/st, min_occ=-7.079162836074829) | ETA ~287.2m
+
+3038.1s	31	  [5/48] building_train_1/fairbanks_1 05_nmindui_base  loss=0.04251 (3.83ms/st, min_occ=-7.03558349609375) | ETA ~277.8m
+
+3090.8s	32	  [6/48] building_train_1/fairbanks_1 06_plus_p1_bma   loss=0.04231 (-0.47%) (5.14ms/st, min_occ=-7.103119134902954) | ETA ~269.5m
+
+3091.8s	33	  [7/48] building_train_1/fairbanks_1 07_plus_p2_occ   loss=0.04226 (-0.58%) (5.13ms/st, min_occ=-7.103576898574829) | ETA ~261.7m
+
+3137.1s	34	  [8/48] building_train_1/fairbanks_1 08_plus_p3_rec   loss=0.04289 (+0.89%) (8.11ms/st, min_occ=-3.7449952363967896) | ETA ~254.9m
+
+4924.8s	35	  [9/48] building_train_4/denver_2    01_pid_water     loss=0.05389 (0.98ms/st, min_occ=-13.982116222381592) | ETA ~255.0m
+
+5013.9s	36	  [10/48] building_train_4/denver_2    02_v6_base       loss=0.00484 (7.70ms/st, min_occ=-5.5946656465530396) | ETA ~254.1m
+
+5021.1s	37	  [11/48] building_train_4/denver_2    03_v16_es_res    loss=0.00483 (8.04ms/st, min_occ=-5.613219976425171) | ETA ~251.9m
+
+5063.1s	38	  [12/48] building_train_4/denver_2    04_v27_finale    loss=0.00483 (8.76ms/st, min_occ=-5.5946656465530396) | ETA ~248.8m
+
+6833.9s	39	  [13/48] building_train_4/denver_2    05_nmindui_base  loss=0.00471 (4.71ms/st, min_occ=-1.1687622368335724) | ETA ~244.7m
+
+6930.5s	40	  [14/48] building_train_4/denver_2    06_plus_p1_bma   loss=0.00469 (-0.36%) (5.96ms/st, min_occ=-1.1033325791358948) | ETA ~240.1m
+
+6938.8s	41	  [15/48] building_train_4/denver_2    07_plus_p2_occ   loss=0.00464 (-1.34%) (5.94ms/st, min_occ=-3.031829833984375) | ETA ~235.1m
+
+7012.8s	42	  [16/48] building_train_4/denver_2    08_plus_p3_rec   loss=0.00467 (-0.73%) (9.58ms/st, min_occ=-3.0299072861671448) | ETA ~229.9m
+
+8215.9s	43	  [17/48] building_train_1/atlanta_2   01_pid_water     loss=0.02458 (0.77ms/st, min_occ=-8.023193120956421) | ETA ~220.1m
+
+8363.8s	44	  [18/48] building_train_1/atlanta_2   02_v6_base       loss=0.00274 (5.81ms/st, min_occ=-1.3168639838695526) | ETA ~211.2m
+
+8368.1s	45	  [19/48] building_train_1/atlanta_2   03_v16_es_res    loss=0.00274 (6.14ms/st, min_occ=-1.4003906548023224) | ETA ~202.5m
+
+8449.4s	46	  [20/48] building_train_1/atlanta_2   04_v27_finale    loss=0.00264 (6.66ms/st, min_occ=-2.01055908203125) | ETA ~194.1m
+
+9611.7s	47	  [21/48] building_train_1/atlanta_2   05_nmindui_base  loss=0.00271 (3.51ms/st, min_occ=-0.5000000596046448) | ETA ~185.7m
+
+9769.2s	48	  [22/48] building_train_1/atlanta_2   07_plus_p2_occ   loss=0.00269 (-0.75%) (4.71ms/st, min_occ=-2.4572753310203552) | ETA ~177.6m
+
+9775.1s	49	  [23/48] building_train_1/atlanta_2   06_plus_p1_bma   loss=0.00270 (-0.30%) (4.73ms/st, min_occ=-0.3201904296875) | ETA ~169.7m
+
+9866.6s	50	  [24/48] building_train_1/atlanta_2   08_plus_p3_rec   loss=0.00269 (-0.88%) (5.55ms/st, min_occ=-2.9821776747703552) | ETA ~162.1m
+
+10987.9s	51	  [25/48] building_train_1/phoenix_5   01_pid_water     loss=0.12650 (1.00ms/st, min_occ=-7.8163145780563354) | ETA ~154.4m
+
+11188.3s	52	  [26/48] building_train_1/phoenix_5   02_v6_base       loss=0.01427 (5.70ms/st, min_occ=-0.7831727266311646) | ETA ~147.0m
+
+11198.5s	53	  [27/48] building_train_1/phoenix_5   03_v16_es_res    loss=0.01463 (6.00ms/st, min_occ=-0.6098936796188354) | ETA ~139.7m
+
+11291.6s	54	  [28/48] building_train_1/phoenix_5   04_v27_finale    loss=0.01414 (6.57ms/st, min_occ=-4.118561029434204) | ETA ~132.6m
+
+12389.9s	55	  [29/48] building_train_1/phoenix_5   05_nmindui_base  loss=0.01418 (3.54ms/st, min_occ=-0.8646239638328552) | ETA ~125.4m
+
+12597.9s	56	  [30/48] building_train_1/phoenix_5   06_plus_p1_bma   loss=0.01418 (-0.05%) (4.74ms/st, min_occ=-0.7683410048484802) | ETA ~118.4m
+
+12607.4s	57	  [31/48] building_train_1/phoenix_5   07_plus_p2_occ   loss=0.01409 (-0.63%) (4.73ms/st, min_occ=-4.7018431425094604) | ETA ~111.4m
+
+12692.9s	58	  [32/48] building_train_1/phoenix_5   08_plus_p3_rec   loss=0.01409 (-0.63%) (4.75ms/st, min_occ=-4.7018431425094604) | ETA ~104.5m
+
+13214.9s	59	  [33/48] building_train_8/singapore_7 01_pid_water     loss=0.06196 (0.77ms/st, min_occ=-8.41839599609375) | ETA ~96.6m
+
+13473.9s	60	  [34/48] building_train_8/singapore_7 02_v6_base       loss=0.00530 (4.75ms/st, min_occ=-0.3759154975414276) | ETA ~89.0m
+
+13484.0s	61	  [35/48] building_train_8/singapore_7 03_v16_es_res    loss=0.00535 (5.02ms/st, min_occ=-0.3680725693702698) | ETA ~81.6m
+
+13576.1s	62	  [36/48] building_train_8/singapore_7 04_v27_finale    loss=0.00522 (5.50ms/st, min_occ=-1.8692626357078552) | ETA ~74.5m
+
+14081.5s	63	  [37/48] building_train_8/singapore_7 05_nmindui_base  loss=0.00520 (2.84ms/st, min_occ=-0.5224915146827698) | ETA ~67.5m
+
+14333.2s	64	  [38/48] building_train_8/singapore_7 06_plus_p1_bma   loss=0.00520 (+0.01%) (4.00ms/st, min_occ=-0.11062625050544739) | ETA ~60.7m
+
+14343.7s	65	  [39/48] building_train_8/singapore_7 07_plus_p2_occ   loss=0.00518 (-0.47%) (3.97ms/st, min_occ=-2.4727477431297302) | ETA ~54.0m
+
+14435.4s	66	  [40/48] building_train_8/singapore_7 08_plus_p3_rec   loss=0.00518 (-0.47%) (4.01ms/st, min_occ=-2.4727477431297302) | ETA ~47.6m
+
+15451.5s	67	  [41/48] building_train_1/minneapolis_1 01_pid_water     loss=0.13076 (1.03ms/st, min_occ=-11.447998523712158) | ETA ~41.6m
+
+15743.0s	68	  [42/48] building_train_1/minneapolis_1 02_v6_base       loss=0.02457 (5.76ms/st, min_occ=-5.4923399686813354) | ETA ~35.6m
+
+15759.3s	69	  [43/48] building_train_1/minneapolis_1 03_v16_es_res    loss=0.02458 (6.04ms/st, min_occ=-5.734405755996704) | ETA ~29.7m
+
+15854.3s	70	  [44/48] building_train_1/minneapolis_1 04_v27_finale    loss=0.02433 (6.60ms/st, min_occ=-3.8969116806983948) | ETA ~23.7m
+
+16850.6s	71	  [45/48] building_train_1/minneapolis_1 05_nmindui_base  loss=0.02427 (3.58ms/st, min_occ=-4.0725096464157104) | ETA ~17.8m
+
+17082.9s	72	  [46/48] building_train_1/minneapolis_1 06_plus_p1_bma   loss=0.02418 (-0.36%) (4.59ms/st, min_occ=-4.122619867324829) | ETA ~11.9m
+
+17134.8s	73	  [47/48] building_train_1/minneapolis_1 07_plus_p2_occ   loss=0.02412 (-0.63%) (4.68ms/st, min_occ=-4.122619867324829) | ETA ~5.9m
+
+17204.6s	74	  [48/48] building_train_1/minneapolis_1 08_plus_p3_rec   loss=0.02437 (+0.41%) (7.07ms/st, min_occ=-3.937591552734375) | ETA ~0.0m
+
+17204.7s	75	Xong batch sau 286.3 phut; loi=0
+
+17204.7s	76	
+
+17204.7s	77	================ PAIRED REPORT vs 02_v6_base (% am = TOT HON) ================
+
+17204.7s	78	variant           n   W/T/L    Score  dScore%   mean%            95% CI    Comf    Ener    Carb  ms/st minOccK  GATE
+
+17204.7s	79	01_pid_water      6  0/0/ 6  0.11658  +635.71 +782.41 [+606.62,+958.20] 0.05337 0.02955 0.03366   0.96  -13.98  CHECK
+
+17204.7s	80	02_v6_base        6  0/6/ 0  0.01585    +0.00   +0.00 [ +0.00, +0.00] 0.00020 0.00625 0.00939   6.04   -7.21  BASE
+
+17204.7s	81	03_v16_es_res     6  3/0/ 3  0.01591    +0.41   +0.54 [ -0.09, +1.43] 0.00023 0.00629 0.00939   6.35   -7.48  CHECK
+
+17204.7s	82	04_v27_finale     6  6/0/ 0  0.01564    -1.27   -1.47 [ -2.49, -0.74] 0.00018 0.00618 0.00929   6.93   -7.08  CHECK
+
+17204.7s	83	05_nmindui_base   6  6/0/ 0  0.01560    -1.57   -1.55 [ -2.13, -1.02] 0.00014 0.00621 0.00925   3.67   -7.04  CHECK
+
+17204.7s	84	06_plus_p1_bma    6  6/0/ 0  0.01554    -1.90   -1.80 [ -2.47, -1.18] 0.00012 0.00620 0.00923   4.86   -7.10  CHECK
+
+17204.7s	85	07_plus_p2_occ    6  6/0/ 0  0.01550    -2.20   -2.27 [ -3.05, -1.64] 0.00012 0.00618 0.00920   4.86   -7.10  CHECK
+
+17204.7s	86	08_plus_p3_rec    6  6/0/ 0  0.01565    -1.24   -1.78 [ -2.56, -1.14] 0.00002 0.00626 0.00937   6.51   -4.70  CHECK
+
+17204.7s	87	
+
+17204.7s	88	================ PAIRED REPORT vs 05_nmindui_base (% am = TOT HON) ================
+
+17204.7s	89	variant           n   W/T/L    Score  dScore%   mean%            95% CI    Comf    Ener    Carb  ms/st minOccK  GATE
+
+17204.7s	90	01_pid_water      6  0/0/ 6  0.11658  +647.42 +796.96 [+615.38,+978.03] 0.05337 0.02955 0.03366   0.96  -13.98  CHECK
+
+17204.7s	91	02_v6_base        6  0/0/ 6  0.01585    +1.59   +1.58 [ +1.03, +2.17] 0.00020 0.00625 0.00939   6.04   -7.21  CHECK
+
+17204.7s	92	03_v16_es_res     6  0/0/ 6  0.01591    +2.01   +2.12 [ +1.48, +2.73] 0.00023 0.00629 0.00939   6.35   -7.48  CHECK
+
+17204.7s	93	04_v27_finale     6  2/0/ 4  0.01564    +0.30   +0.09 [ -1.28, +1.39] 0.00018 0.00618 0.00929   6.93   -7.08  CHECK
+
+17204.7s	94	05_nmindui_base   6  0/6/ 0  0.01560    +0.00   +0.00 [ +0.00, +0.00] 0.00014 0.00621 0.00925   3.67   -7.04  BASE
+
+17204.7s	95	06_plus_p1_bma    6  5/1/ 0  0.01554    -0.34   -0.26 [ -0.39, -0.11] 0.00012 0.00620 0.00923   4.86   -7.10  CHECK
+
+17204.7s	96	07_plus_p2_occ    6  6/0/ 0  0.01550    -0.64   -0.73 [ -0.98, -0.56] 0.00012 0.00618 0.00920   4.86   -7.10  CHECK
+
+17204.7s	97	08_plus_p3_rec    6  4/0/ 2  0.01565    +0.33   -0.23 [ -0.71, +0.33] 0.00002 0.00626 0.00937   6.51   -4.70  CHECK
+
+17204.8s	98	Da xuat bang Ablation CSV/JSON/LaTeX tai: /kaggle/working/nb4_out
+
+17204.8s	99	
+
+17204.8s	100	=== CHAY BATCH: da co 48/6 (resume), can chay 6 luot (workers=4) ===
+
+18715.3s	101	  [1/6] building_train_1/fairbanks_1 08b_nm_plus_p3   loss=0.04247 (-0.09%) (6.86ms/st, min_occ=-4.0127869844436646) | ETA ~31.5m
+
+18735.5s	102	  [2/6] building_train_1/fairbanks_1 09_full_comp_277 loss=0.04408 (+3.71%) (9.16ms/st, min_occ=-3.6964415907859802) | ETA ~25.3m
+
+19238.7s	103	  [3/6] building_train_4/denver_2    08b_nm_plus_p3   loss=0.00464 (-1.47%) (8.60ms/st, min_occ=-3.1933593153953552) | ETA ~21.1m
+
+19252.2s	104	  [4/6] building_train_4/denver_2    09_full_comp_277 loss=0.00469 (-0.35%) (10.21ms/st, min_occ=-3.0299072861671448) | ETA ~14.8m
+
+19807.2s	105	  [5/6] building_train_1/minneapolis_1 08b_nm_plus_p3   loss=0.02432 (+0.19%) (4.59ms/st, min_occ=-3.6300047636032104) | ETA ~6.8m
+
+19830.6s	106	  [6/6] building_train_1/minneapolis_1 09_full_comp_277 loss=0.02485 (+2.40%) (5.95ms/st, min_occ=-3.6791380643844604) | ETA ~0.0m
+
+19830.7s	107	Xong batch sau 43.8 phut; loi=0
+
+19830.7s	108	
+
+19830.7s	109	================ PAIRED REPORT vs 05_nmindui_base (% am = TOT HON) ================
+
+19830.7s	110	variant           n   W/T/L    Score  dScore%   mean%            95% CI    Comf    Ener    Carb  ms/st minOccK  GATE
+
+19830.7s	111	02_v6_base        3  0/0/ 3  0.02426    +1.80   +2.03 [ +1.25, +2.85] 0.00034 0.00684 0.01708   6.66   -7.21  CHECK
+
+19830.7s	112	05_nmindui_base   3  0/3/ 0  0.02383    +0.00   +0.00 [ +0.00, +0.00] 0.00027 0.00675 0.01680   4.04   -7.04  BASE
+
+19830.7s	113	07_plus_p2_occ    3  3/0/ 0  0.02367    -0.65   -0.85 [ -1.34, -0.58] 0.00023 0.00672 0.01672   5.25   -7.10  CHECK
+
+19830.7s	114	08_plus_p3_rec    3  1/0/ 2  0.02398    +0.62   +0.19 [ -0.73, +0.89] 0.00003 0.00689 0.01706   8.25   -3.94  CHECK
+
+19830.7s	115	08b_nm_plus_p3    3  2/0/ 1  0.02381    -0.09   -0.46 [ -1.47, +0.19] 0.00008 0.00682 0.01690   6.69   -4.01  CHECK
+
+19830.7s	116	09_full_comp_277  3  1/0/ 2  0.02454    +3.00   +1.92 [ -0.35, +3.71] 0.00003 0.00705 0.01747   8.44   -3.70  CHECK
+
+19830.7s	117	
+
+19830.7s	118	=== CHAN DOAN BO LAP LICH PHUC HOI PILLAR 3 (E4b) ===
+
+19830.7s	119	  building_train_1/fairbanks_1 08_plus_p3_rec   calls= 617 | ms/call=40.01 ms/step_amort=2.857 total=8.11 | picks(L/C/2S)=303/184/130 sat=9
+
+19830.7s	120	  building_train_1/fairbanks_1 08b_nm_plus_p3   calls= 696 | ms/call=37.16 ms/step_amort=2.993 total=6.86 | picks(L/C/2S)=371/180/145 sat=7
+
+19830.7s	121	  building_train_1/fairbanks_1 09_full_comp_277 calls= 627 | ms/call=42.45 ms/step_amort=3.081 total=9.16 | picks(L/C/2S)=351/190/86 sat=8
+
+19830.7s	122	  building_train_4/denver_2    08_plus_p3_rec   calls=1169 | ms/call=26.33 ms/step_amort=3.563 total=9.58 | picks(L/C/2S)=893/229/47 sat=0
+
+19830.7s	123	  building_train_4/denver_2    08b_nm_plus_p3   calls=1180 | ms/call=27.06 ms/step_amort=3.696 total=8.60 | picks(L/C/2S)=980/176/24 sat=0
+
+19830.7s	124	  building_train_4/denver_2    09_full_comp_277 calls=1168 | ms/call=28.12 ms/step_amort=3.801 total=10.21 | picks(L/C/2S)=901/220/47 sat=0
+
+19830.7s	125	  building_train_1/minneapolis_1 08_plus_p3_rec   calls= 736 | ms/call=28.72 ms/step_amort=2.447 total=7.07 | picks(L/C/2S)=470/209/57 sat=1
+
+19830.7s	126	  building_train_1/minneapolis_1 08b_nm_plus_p3   calls= 760 | ms/call=20.75 ms/step_amort=1.825 total=4.59 | picks(L/C/2S)=489/246/25 sat=1
+
+19830.7s	127	  building_train_1/minneapolis_1 09_full_comp_277 calls= 730 | ms/call=22.59 ms/step_amort=1.908 total=5.95 | picks(L/C/2S)=461/222/47 sat=1
+
+19830.7s	128	
+
+19830.7s	129	=== CHAY BATCH: da co 54/3 (resume), can chay 3 luot (workers=4) ===
+
+22709.7s	130	  [1/3] building_0502/fairbanks_1    05_nmindui_base  loss=0.05551 (3.50ms/st, min_occ=-14.200531482696533) | ETA ~24.0m
+
+22711.7s	131	  [2/3] building_0502/fairbanks_1    08b_nm_plus_p3   loss=0.05922 (+6.67%) (5.73ms/st, min_occ=-6.96905517578125) | ETA ~12.0m
+
+22776.0s	132	  [3/3] building_0502/fairbanks_1    08_plus_p3_rec   loss=0.06043 (+8.86%) (6.14ms/st, min_occ=-6.9842835664749146) | ETA ~0.0m
+
+22776.1s	133	Xong batch sau 49.1 phut; loi=0
+
+22776.1s	134	Chot NB4 submissions -> Aggressive: 08_plus_p3_rec ({'kind': 'recovery_2st', 'kwargs': {'observer_mode': 'bma_2state', 'occ_enabled': True, 'occ_innov_source': 'm2', 'recovery_enabled': True}}) | Compliant: 09_full_comp_277
+
+22776.1s	135	Da xuat: /kaggle/working/nb4_out/submit_nb4_best_aggressive.py (77,666 bytes)
+
+22776.1s	136	Da xuat: /kaggle/working/nb4_out/submit_nb4_best_compliant.py (77,718 bytes)
+
+22776.1s	137	[INFER NB4] Starting SmartBuildingsInferenceServer -> {'kind': 'recovery_2st', 'kwargs': {'observer_mode': 'bma_2state', 'occ_enabled': True, 'occ_innov_source': 'm2', 'recovery_enabled': True}}
+
+23611.0s	138	Episode finished! Total reward: {'agent_0': -23.236968659806735}
+
+23611.0s	139	[gateway] building_train_1/atlanta_2: mean reward=-0.0027 over 8641 steps in 832s
+
+23611.2s	140	[gateway] mean scenario reward total, for logs only: -0.0027
+
+23618.1s	141	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+
+23618.1s	142	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+
+23618.3s	143	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+
+23618.3s	144	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+
+23619.5s	145	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+
+23619.7s	146	[NbConvertApp] Writing 246988 bytes to __notebook__.ipynb
+
+23623.3s	147	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+
+23624.1s	148	[NbConvertApp] Writing 804938 bytes to __results__.html
