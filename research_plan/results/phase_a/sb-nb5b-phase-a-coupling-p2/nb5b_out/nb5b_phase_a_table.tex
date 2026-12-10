@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Phase A Pillar 1-Pillar 2 Coupling Verification (3 Shipped Scenarios x 3 Seeds).}
+\label{tab:nb5b_coupling}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Arm & Score $\downarrow$ & $\Delta$Score (\%) & 95\% CI (\%) & W/T/L & $p_{\text{sign}}$ & $\Delta$Comf (\%) & ms/step \\
+\midrule
+\texttt{01\_coupled\_m2\_m2} & 0.01738 & --- & --- & 0/9/0 & 1.0000 & +0.00\% & 3.81 \\
+\texttt{02\_coupled\_m3\_m3} & 0.01743 & +0.28\% & [+0.29, +0.66]\% & 0/0/9 & 0.0039 & -0.20\% & 5.33 \\
+\texttt{03\_bma\_to\_m3} & 0.01740 & +0.11\% & [+0.14, +0.71]\% & 1/1/7 & 0.0703 & -0.15\% & 5.27 \\
+\texttt{04\_coupled\_bma\_bma} & 0.01738 & -0.00\% & [-0.05, +0.13]\% & 4/0/5 & 1.0000 & -0.19\% & 5.36 \\
+\texttt{05\_decoupled\_bma\_m2} & 0.01740 & +0.08\% & [-0.03, +0.09]\% & 2/0/7 & 0.1797 & -0.02\% & 5.24 \\
+\texttt{06\_regime\_fast\_m2} & 0.01719 & -1.08\% & [-2.00, -0.15]\% & 6/0/3 & 0.5078 & +0.71\% & 3.81 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -233,6 +233,30 @@ experiments:
     decision: "KEEP locally as Pareto contrast to Pillar 3; NOT YET SUBMITTED to Kaggle LB. Caveats: post-hoc selection bias on os_min_obs=20, ~85% structural overlap with ApexCrownPolicy (y_safety=0.75), V30b NOWK not yet evaluated on held-out."
     artifacts: [update_since_1205.zip]
 
+  - id: PHASE_A_NB5A
+    hypothesis: H3
+    question: "Fair occ=True NB4-6 ablation (66 eps x 30d): v2_fixed vs v1_old, static controls (50/50, scaleprior, hard_switch), 10x rls_ridge, alifeofavibecoder"
+    status: done
+    result: "66/66 eps complete (6.17h). vs nmindui_orig (0.01555, occ=True): alifeofavibecoder -0.72% (5/0/1, dComf +1.05%), bma_v1_old -0.30%, bma_v2_fixed (ridge=0.0010) -0.10% (3/0/3), static_50_50 -0.25%, static_scaleprior -0.27%, hard_size_switch -0.23%, bma_v2_ridge_0003 -0.43% (5/0/1, 95% CI [-0.52%, -0.09%], rmse1=0.023, w3_S/L=0.48/0.26, 100% prec)."
+    decision: "KEEP; confirms train-building gain of CMA-ES (-0.72%) matches LB (-0.73%) and identifies ridge=0.0003 as sharper on train buildings"
+    artifacts: [research_plan/results/phase_a/sb-nb5a-phase-a-ablation-nb4-6/nb5a_out/nb5a_phase_a_summary.csv]
+
+  - id: PHASE_A_NB5B
+    hypothesis: H5
+    question: "6-arm multi-seed coupling matrix (3 shipped x 3 seeds + 1 OOD building x 3 seeds = 60 eps) including Coupled BMA->BMA and RegimeHBD_fastM2"
+    status: done
+    result: "60/60 eps complete (6.31h, distinct gt_occ_checksum verified). Coupled M3->M3: 0/0/9 (+0.28%, p=0.0039, SNR 14.24->6.60, recall 26.7->11.2%). Coupled BMA->BMA: partial state-absorption (SNR 16.04->10.89, recall 26.2->22.0%) and 80.4% precision (19.6% false-release) on OOD building_0604/minneapolis_1 vs Decoupled BMA->M2 (-0.16%, 0 false-release, SNR 16.04 on shipped)."
+    decision: "PASS Pillar 2 Decoupled Dual-Observer with decisive Coupled BMA->BMA falsification"
+    artifacts: [research_plan/results/phase_a/sb-nb5b-phase-a-coupling-p2/nb5b_out/nb5b_phase_a_summary.csv]
+
+  - id: PHASE_A_OOD12_A0
+    hypothesis: H3
+    question: "Zero-shot generalization on 12 unseen buildings (OOD-12, 30d, identical SHA-256 across nb6a/nb6b/nb6c) + A0 (+0.01 Pa) switching noise floor + RegimeHBD additivity"
+    status: done
+    result: "72/72 eps complete (nb6a 5.30h, nb6b 3.34h, nb6c 5.15h). A0 noise floor: median +0.0002%, 10/12 within 0.013%, 2/12 switching bifurcations (-0.589%, +0.908%) -> std=0.325%. vs nmindui_orig (0.02620): bma_v2_fixed #1 at 0.02600 (-0.77%, 9W/0T/3L, dComf -0.94%, RMSE1 0.0233 vs M2 0.0293 & M3 0.0323), >2x static_scaleprior (-0.35%); alifeofavibecoder REGRESSED to 0.02633 (+0.49%, worst +5.42%, dComf +2.64% across all 12/12 buildings). Additivity: Regime+BMA_v2+m2_slow beat alifeofavibecoder 10W/0T/2L (-0.84%, 95% CI [-1.53%, -0.21%], p=0.0386, dComf -1.04%, 100.0% occ precision)."
+    decision: "STRONG PASS on OOD-12 generalization & statistically significant additivity (p=0.0386); promote Regime+BMA_v2+m2_slow for LB Sub #2"
+    artifacts: [docs/PHASE_A_RESULTS.md, research_plan/results/phase_a/sb-nb6a-phase-a-ood12-base-noise/nb6a_out/ood12_manifest.json]
+
 killed:
   - {hypothesis: H5_passive_pi, reason: "E0 + public audit: passive per-zone presence on noisy PI loop is at chance level; NOTE: nmindui innovation-based departure sensing (RMSE1=0.054 K, SNR gate) beat no-occ 11/11 (-0.48%, p=0.0010) in NB1 Stage 1 -> reopened for 30d + multi-seed verification"}
   - {hypothesis: H6, reason: "perfect 12 h forecast worth +0.01% over a fixed rule; rule risk (764628)"}
@@ -255,3 +279,4 @@ lb_log:
   - {date: "2026-12-08", submission: "ML-finale V27 rerun (Nguyen Huu Canh)", local_pred: null, lb_result: 0.00975, pool: "unknown", notes: "succeeded; matched V27 score 0.00975"}
   - {date: "2026-12-08", submission: "notebookc323671165 V2 (Pham Thanh Hung)", local_pred: null, lb_result: 0.07414, pool: "unknown", notes: "succeeded; pid_water baseline reproduction"}
   - {date: "2026-12-08", submission: "alifeofavibecoder-dd626e V1 (Dat Do Hoang, scriptVersionId=379745815)", local_pred: null, lb_result: 0.00946, pool: "kaggle_fork_elreyleon_v10", notes: "succeeded (team best #217/863 as of 2026-12-09); byte-identical nmindui + RegimeHBD/TunedPolicy CMA-ES tuning of 23 constants (19 shared, 4 LEAD_* split at -16 C) + SafePolicy, 0 algorithmic changes"}
+  - {date: "2026-12-09", submission: "sb-sub-bma-v2-fixed V1 (Dat Do Hoang, Phase A Sub #1)", local_pred: 0.00949, lb_result: 0.00953, pool: "nb5a_nb4_6_and_ood12", notes: "succeeded; ScaleAdaptive2StatePolicy bma_v2_fixed (Decoupled M2, rls_ridge=0.0010, 0 CMA-ES) matched nmindui_orig 0.00953 on Public LB (consistent with -0.10% on NB4-6 train buildings) while ranking #1 on OOD-12 unseen buildings (-0.77%, 9W/0T/3L vs +0.49% regression of alifeofavibecoder)"}

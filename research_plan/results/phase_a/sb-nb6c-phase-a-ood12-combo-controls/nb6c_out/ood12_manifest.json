@@ -1,0 +1,134 @@
+[
+  {
+    "index": 0,
+    "seed": 702,
+    "building": "building_0702",
+    "weather": "fairbanks_1",
+    "scenario": "building_0702/fairbanks_1",
+    "nz": 22,
+    "n_ahu": 5,
+    "yaml_sha256": "f8a47e025777",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0702/fairbanks_1"
+  },
+  {
+    "index": 1,
+    "seed": 703,
+    "building": "building_0703",
+    "weather": "minneapolis_1",
+    "scenario": "building_0703/minneapolis_1",
+    "nz": 38,
+    "n_ahu": 4,
+    "yaml_sha256": "87563693b5e1",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0703/minneapolis_1"
+  },
+  {
+    "index": 2,
+    "seed": 705,
+    "building": "building_0705",
+    "weather": "denver_2",
+    "scenario": "building_0705/denver_2",
+    "nz": 60,
+    "n_ahu": 7,
+    "yaml_sha256": "fc073e4a0dff",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0705/denver_2"
+  },
+  {
+    "index": 3,
+    "seed": 706,
+    "building": "building_0706",
+    "weather": "atlanta_2",
+    "scenario": "building_0706/atlanta_2",
+    "nz": 64,
+    "n_ahu": 7,
+    "yaml_sha256": "f15337d23bde",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0706/atlanta_2"
+  },
+  {
+    "index": 4,
+    "seed": 707,
+    "building": "building_0707",
+    "weather": "phoenix_5",
+    "scenario": "building_0707/phoenix_5",
+    "nz": 42,
+    "n_ahu": 5,
+    "yaml_sha256": "fee029755487",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0707/phoenix_5"
+  },
+  {
+    "index": 5,
+    "seed": 715,
+    "building": "building_0715",
+    "weather": "singapore_7",
+    "scenario": "building_0715/singapore_7",
+    "nz": 31,
+    "n_ahu": 5,
+    "yaml_sha256": "86dc00227296",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0715/singapore_7"
+  },
+  {
+    "index": 6,
+    "seed": 716,
+    "building": "building_0716",
+    "weather": "fairbanks_1",
+    "scenario": "building_0716/fairbanks_1",
+    "nz": 60,
+    "n_ahu": 6,
+    "yaml_sha256": "d1e1076b0c7d",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0716/fairbanks_1"
+  },
+  {
+    "index": 7,
+    "seed": 717,
+    "building": "building_0717",
+    "weather": "minneapolis_1",
+    "scenario": "building_0717/minneapolis_1",
+    "nz": 30,
+    "n_ahu": 4,
+    "yaml_sha256": "b55fdf6a6f10",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0717/minneapolis_1"
+  },
+  {
+    "index": 8,
+    "seed": 719,
+    "building": "building_0719",
+    "weather": "denver_2",
+    "scenario": "building_0719/denver_2",
+    "nz": 51,
+    "n_ahu": 7,
+    "yaml_sha256": "be1bdde59a54",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0719/denver_2"
+  },
+  {
+    "index": 9,
+    "seed": 722,
+    "building": "building_0722",
+    "weather": "atlanta_2",
+    "scenario": "building_0722/atlanta_2",
+    "nz": 33,
+    "n_ahu": 4,
+    "yaml_sha256": "a86a8a31a4e0",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0722/atlanta_2"
+  },
+  {
+    "index": 10,
+    "seed": 723,
+    "building": "building_0723",
+    "weather": "phoenix_5",
+    "scenario": "building_0723/phoenix_5",
+    "nz": 64,
+    "n_ahu": 7,
+    "yaml_sha256": "23bb6cea685a",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0723/phoenix_5"
+  },
+  {
+    "index": 11,
+    "seed": 724,
+    "building": "building_0724",
+    "weather": "singapore_7",
+    "scenario": "building_0724/singapore_7",
+    "nz": 37,
+    "n_ahu": 5,
+    "yaml_sha256": "43593c30b6f9",
+    "scen_dir": "/kaggle/working/nb6c_out/gen_ood12_scenarios/building_0724/singapore_7"
+  }
+]

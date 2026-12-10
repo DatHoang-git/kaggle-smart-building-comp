@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Phase A Ablation across NB4-6 (30-day closed-loop).}
+\label{tab:nb5a_ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Arm & Score $\downarrow$ & $\Delta$Score (\%) & 95\% CI (\%) & W/T/L & $p_{\text{sign}}$ & $\Delta$Comf (\%) & ms/step \\
+\midrule
+\texttt{01\_nmindui\_orig} & 0.01555 & --- & --- & 0/6/0 & 1.0000 & +0.00\% & 3.52 \\
+\texttt{02\_alifeofavibecoder} & 0.01543 & -0.72\% & [-2.12, -0.12]\% & 5/0/1 & 0.2188 & +1.05\% & 3.52 \\
+\texttt{03\_bma\_v1\_old} & 0.01550 & -0.30\% & [-0.34, +0.04]\% & 4/0/2 & 0.6875 & -0.16\% & 4.71 \\
+\texttt{04\_bma\_v2\_fixed} & 0.01553 & -0.10\% & [-0.32, +0.07]\% & 3/0/3 & 1.0000 & +0.01\% & 4.87 \\
+\texttt{05\_m3\_raw\_v2} & 0.01549 & -0.34\% & [-0.50, +0.08]\% & 5/0/1 & 0.2188 & -0.27\% & 4.85 \\
+\texttt{06\_m3\_adapt\_v2} & 0.01549 & -0.33\% & [-0.45, +0.09]\% & 4/0/2 & 0.6875 & -0.16\% & 4.88 \\
+\texttt{07\_static\_50\_50} & 0.01551 & -0.25\% & [-0.32, +0.02]\% & 4/0/2 & 0.6875 & -0.10\% & 4.87 \\
+\texttt{08\_static\_scaleprior} & 0.01550 & -0.27\% & [-0.35, +0.01]\% & 4/0/2 & 0.6875 & -0.09\% & 4.80 \\
+\texttt{09\_hard\_size\_switch} & 0.01551 & -0.23\% & [-0.36, +0.02]\% & 4/0/2 & 0.6875 & -0.06\% & 5.42 \\
+\texttt{10\_bma\_v2\_ridge\_0003} & 0.01548 & -0.43\% & [-0.52, -0.08]\% & 5/0/1 & 0.2188 & -0.22\% & 4.75 \\
+\texttt{11\_bma\_v2\_ridge\_0030} & 0.01551 & -0.21\% & [-0.31, +0.04]\% & 3/0/3 & 1.0000 & -0.14\% & 4.65 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

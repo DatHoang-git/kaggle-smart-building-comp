@@ -33,7 +33,8 @@ Mục tiêu và câu chuyện nghiên cứu xuyên suốt của nhóm là **Onli
 | `ML-finale V26` (`V25c`) | Mạch 1 (Cảnh): `OccTracker` xác suất | 0.01036 | Thả mềm (precision `0.94`) gây phạt comfort nặng (`+3.31%` / `+6.23%` local) -> loại. |
 | `Residual PPO` (tham khảo R2) | Cộng đồng (`Alex Chilton`) | 0.01109 | RL trên nền PI, dùng làm đối chứng thất bại RL. |
 | `notebookc323671165 V2` (Hùng) | Nền công khai (`pid_water`) | 0.07414 | Mốc baseline PI chuẩn Round 2. |
-| `07_plus_p2_occ` (`NB4` winner) | **Mạch 2 (Đạt): `nmindui + P1 BMA + P2`** | *Chưa nộp LB* | Thắng cổng NB4: `0.01550` (`-0.64%` vs `nmindui`, `-2.20%` vs `v6`, 6W/0T/0L, `4.86 ms/st`). |
+| `sb-sub-bma-v2-fixed V1` *(Phase A Sub #1)* | **Mạch 2 (Đạt): `bma_v2_fixed` (`Decoupled M2`, 0 CMA-ES)** | **0.00953** | Ngang `nmindui_orig` trên Public LB (`-0.10%` trên `NB4-6` train), nhưng **đứng #1 trên `OOD-12`** (`-0.77%`, `9W/0T/3L`, `dComf -0.94%`, thắng `alifeofavibecoder` `-1.25%`). |
+| `05_regime_plus_bma_v2_m2slow` *(Phase A)* | **Mạch 2 (Đạt): `RegimeHBD + BMA_v2 + m2_slow`** | *Đang nộp ở luồng khác* | Thắng `alifeofavibecoder` **`10W/0T/2L` (`-0.84%`, `95% CI [-1.53%, -0.21%]`, `p=0.0386`, `100.0%` precision)** trên 12 tòa nhà mới `OOD-12`. |
 | `cell_V30_v27a_optstart.py` | Mạch 1 (Cảnh): `V27a + OptStart` | *Chưa nộp LB* | Cục bộ held-out `-0.831%` (`-0.926%` wt, 5/3/0 vs `V27a`; lưu ý `os_min_obs=20` có selection bias). |
 
 ### Hợp nhất 2 mạch phát triển vào một câu chuyện thống nhất
@@ -50,12 +51,14 @@ Mục tiêu và câu chuyện nghiên cứu xuyên suốt của nhóm là **Onli
 |---|---|
 | [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) | Bối cảnh Round 2, kiến trúc 3 Trụ cột + hợp nhất 2 mạch, độ trễ cảm biến, minh bạch nguồn gốc vs đóng góp |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Nhật ký quyết định kiến trúc (`ADR-001` đến `ADR-008`) |
-| [`docs/EXPERIMENT_DESIGN_2_3_DAYS.md`](docs/EXPERIMENT_DESIGN_2_3_DAYS.md) | Kế hoạch thực nghiệm 3 ngày (Pre-Gate sửa 4 lỗi `pillars_policy.py`, giải phẫu 5 nhóm `alifeofavibecoder`, thang đối chứng BMA, ma trận 6 nhánh đa seed, lịch `OOD-12` + `A0` chống timeout - chờ duyệt) |
+| [`docs/PHASE_A_RESULTS.md`](docs/PHASE_A_RESULTS.md) | **Báo cáo kết quả Hướng A (Phase A — 198/198 eps 30d + LB Sub #1):** `OOD-12` (`bma_v2_fixed` #1 `-0.77%` vs `alifeofavibecoder` sụp `+0.49%`), tính cộng tính `10W/2L` (`p=0.0386`), sàn nhiễu `A0`, ma trận 6 nhánh `NB5b` |
+| [`docs/EXPERIMENT_DESIGN_2_3_DAYS.md`](docs/EXPERIMENT_DESIGN_2_3_DAYS.md) | Kế hoạch thực nghiệm 3 ngày (Pre-Gate sửa 4 lỗi `pillars_policy.py`, thang đối chứng BMA, ma trận 6 nhánh đa seed, `OOD-12` + `A0`) |
 | [`docs/REPORT_BLUEPRINT.md`](docs/REPORT_BLUEPRINT.md) | Khung báo cáo IEEE/ACL 2 cột (~9 trang chính + Phụ lục), phân công viết 3 thành viên & Checklist Anti-Overclaim |
 | [`docs/TEAMMATE_CONCEPT_GUIDE.md`](docs/TEAMMATE_CONCEPT_GUIDE.md) | Cẩm nang 10 mô-đun khái niệm ML/Control (trực giác -> toán học -> vai trò trong báo cáo) cho đồng đội |
-| [`common/`](common) | Lõi dùng chung: `causal_base.py` (`v6`), `sb_knobs.py`, `pillars_policy.py` (3 Trụ cột trên `nmindui`), `build_submission.py` |
-| [`notebook/`](notebook) | `nb1..nb4` tự chứa cho Kaggle CPU (`B0/H2`, `G3a/G4a`, `NB3 P1+P2`, `NB4 P3+Ablation`), `ml-finale.ipynb`, `kaggle_push/` |
-| [`research_plan/`](research_plan) | `RESEARCH_PLAN.md`, `experiments.yaml` (sổ đăng ký thí nghiệm), `E0_occupancy_observability.md`, kết quả `results/nb3_nb4/` |
+| [`common/`](common) | Lõi dùng chung: `nmindui_base.py`, `pillars_policy.py` (`v2_fixed` BMA + Decoupled + `A0`), `regime_hbd.py`, `causal_base.py` (`v6`), `sb_knobs.py` |
+| [`tests/`](tests) | `test_pillars_v2.py` — bộ 12 unit test pure-NumPy kiểm chứng toán học `v2_fixed`, hồi quy bit-exact và `A0 +0.01 Pa` |
+| [`notebook/`](notebook) | `build_phase_a_notebooks.py`, `nb5a..nb6d`, `nb_sub_bma_v2_fixed.ipynb` (Hướng A) + `nb1..nb4`, `ml-finale.ipynb` |
+| [`research_plan/`](research_plan) | `RESEARCH_PLAN.md`, `experiments.yaml`, `E0_occupancy_observability.md`, kết quả `results/nb3_nb4/` & `results/phase_a/` |
 | [`experiments/`](experiments) | Các nhánh thí nghiệm nền `00_diagnostics` đến `07_v20_variant_screen` (phân tích loss, knob sweep, ES V16, TOU, E0, tòa lớn, sàn điện) |
 | [`update_since_1205.zip`](update_since_1205.zip) | Gói cập nhật `V21-V31` từ 05-09/12 (`SCORES.md`, `code/`, `cells/`, `docs/`, `results/v23b..v30_out/progress.md`) |
 | [`survey/`](survey) & [`SURVEY_REPORT.md`](SURVEY_REPORT.md) | Khảo sát & lưu trữ notebook công khai (`nmindui`, `alifeofavibecoder`, `causal-adaptive`, `hot-loop`, `residual-ppo`, v.v.) |

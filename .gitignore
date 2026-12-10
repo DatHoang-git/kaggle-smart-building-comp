@@ -41,3 +41,11 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Kaggle kernel downloaded artifacts (generated scenarios/buildings, raw logs & duplicated src dumps)
+research_plan/results/**/gen_*/
+research_plan/results/**/src/
+research_plan/results/phase_a/**/*.log
+
+# Kaggle push staging copies (duplicate notebooks & push metadata)
+notebook/kaggle_push/

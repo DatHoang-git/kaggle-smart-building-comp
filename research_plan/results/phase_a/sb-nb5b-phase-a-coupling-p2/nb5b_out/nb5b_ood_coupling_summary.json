@@ -1,0 +1,60 @@
+[
+  {
+    "variant": "04_coupled_bma_bma",
+    "n": 3,
+    "W": 0,
+    "T": 3,
+    "L": 0,
+    "base_score": 0.01737058674474734,
+    "score": 0.01737058674474734,
+    "d_score_pct": 0.0,
+    "mean_rel_pct": 0.0,
+    "ci_lo_pct": 0.0,
+    "ci_hi_pct": 0.0,
+    "p_sign": 1.0,
+    "worst_pct": 0.0,
+    "d_comfort_pct": 0.0,
+    "d_energy_pct": 0.0,
+    "d_carbon_pct": 0.0,
+    "ms_per_step": 5.775781581752484,
+    "p1_rmse1_eff": 0.015600422132459893,
+    "p1_bma_w3_small": 0.4078471842414489,
+    "p1_bma_w3_large": 0.5194631386804621,
+    "gt_precision_pct": 80.35264483627203,
+    "gt_aft_recall_pct": 0.40181344753294473,
+    "occ_mean_snr_ratio": 4.088742965433183,
+    "regime_switches": 0.0,
+    "station_deltas_pct": {
+      "minneapolis": 0.0
+    }
+  },
+  {
+    "variant": "05_decoupled_bma_m2",
+    "n": 3,
+    "W": 2,
+    "T": 0,
+    "L": 1,
+    "base_score": 0.01737058674474734,
+    "score": 0.017343623490940468,
+    "d_score_pct": -0.1552236214186986,
+    "mean_rel_pct": -0.1551446667877165,
+    "ci_lo_pct": -0.2661155813904671,
+    "ci_hi_pct": 0.02980831076757689,
+    "p_sign": 1.0,
+    "worst_pct": 0.02980831076757689,
+    "d_comfort_pct": -0.17285558465819567,
+    "d_energy_pct": 0.0036477043211278716,
+    "d_carbon_pct": 0.013984220688753799,
+    "ms_per_step": 5.716691884107088,
+    "p1_rmse1_eff": 0.015611215927929854,
+    "p1_bma_w3_small": 0.4096630037555968,
+    "p1_bma_w3_large": 0.5187216690457718,
+    "gt_precision_pct": null,
+    "gt_aft_recall_pct": 0.0,
+    "occ_mean_snr_ratio": 3.767593145327609,
+    "regime_switches": 0.0,
+    "station_deltas_pct": {
+      "minneapolis": -0.1552236214186986
+    }
+  }
+]

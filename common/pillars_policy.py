@@ -13,6 +13,16 @@ Implements:
     and recovery trajectory (linear / cap / two_stage) under a comfort-inclusive
     objective (avoiding NB2's saturation metric trap), cached every 30 min (<1 ms/step).
 - SafePolicyWrapper: NaN/exception/bounds guard around any policy.
+- A0PerturbedPolicyWrapper: +0.01 Pa static-pressure null perturbation (A0 noise floor).
+
+Pre-Gate `v2_fixed` (default, `legacy_v1=False`) vs `v1_old` (`legacy_v1=True`, bit-exact
+reproduction of the NB3/NB4 PILLARS_SRC):
+- Fix 1  collaborative `_update_regime(obs)` hook at the top of `_decide()` (always on, no-op).
+- Fix 2  `bma_softmax`: raw_w3 = sigmoid(bma_temp * log(mse_m2 / mse_m3))
+                        = mse_m2^T / (mse_m2^T + mse_m3^T)   (scale invariant, no 1e-4 floor).
+- Fix 3  `phys_blend`:  tie/pull blended in the g-weighted physical domain.
+- Fix 4  `gain_prior` / `ridge_cond` / `nan_safe`.
+Individual fixes can be ablated with `v2_fixes=(...)` (see `ScaleAdaptive2StatePolicy.V2_FIXES`).
 """
 
 from collections import deque
@@ -22,14 +32,42 @@ import time
 
 import numpy as np
 
-from nmindui_base import HeatBalanceDispatchPolicy
+try:
+    from nmindui_base import HeatBalanceDispatchPolicy
+except ImportError:
+    from .nmindui_base import HeatBalanceDispatchPolicy
 
 
 class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
     """Pillar 1 + Pillar 2 closed-loop policy on HeatBalanceDispatchPolicy."""
 
-    VALID_MODES = ("m2_only", "rls2_raw", "rls2_adapt", "bma_2state")
-    VALID_OCC_SOURCES = ("m2", "kalman")
+    VALID_MODES = (
+        "m2_only",
+        "rls2_raw",
+        "rls2_adapt",
+        "bma_2state",
+        "static_50_50",
+        "static_scaleprior",
+        "hard_size_switch",
+    )
+    VALID_OCC_SOURCES = ("m2", "kalman", "bma", "m2_slow")
+
+    # Individually switchable Pre-Gate v2_fixed patches (Fix 1 / MRO hook is always on: it is a
+    # no-op unless a subclass overrides `_update_regime`, so it never changes v1 numerics).
+    #   bma_softmax : Fix 2  scale-invariant prequential BMA  w3 = sigmoid(T * log(mse2 / mse3))
+    #   phys_blend  : Fix 3  physical-domain (g-weighted) blending of tie / pull
+    #   gain_prior  : Fix 4a RLS gain prior theta0[:,0] = gain0*1000 and fit clip 0.25..3.5*gain0*1000
+    #   ridge_cond  : Fix 4b rls_ridge shrinkage only on excited zones
+    #   nan_safe    : Fix 4c rls_bias / Kalman / MSE updates only on finite zones
+    V2_FIXES = ("bma_softmax", "phys_blend", "gain_prior", "ridge_cond", "nan_safe")
+
+    # Canonical nmindui M2 constants for shadow slow observer (occ_innov_source="m2_slow")
+    _SLOW_ZONE_J_PER_M2K = 3620.0
+    _SLOW_MASS_W_PER_M2K = 8.0
+    _SLOW_MASS_RATE = 0.022
+    _SLOW_GAIN_STEP_W_PER_M2 = 8.0
+    _SLOW_DISTURBANCE_RATE = 0.50
+    _SLOW_GAIN_RATE = 0.04
 
     def __init__(
         self,
@@ -41,17 +79,32 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         standby_floor_k=None,
         alpha_m=0.018,
         alpha_me=0.0025,
+        legacy_v1=False,
+        bma_temp=2.0,
+        rls_ridge_base=0.0010,
+        v2_fixes=None,
     ):
         if observer_mode not in self.VALID_MODES:
             raise ValueError(f"Invalid observer_mode: {observer_mode}")
         if occ_innov_source not in self.VALID_OCC_SOURCES:
             raise ValueError(f"Invalid occ_innov_source: {occ_innov_source}")
+        if v2_fixes is None:
+            fixes = () if legacy_v1 else self.V2_FIXES
+        else:
+            fixes = tuple(v2_fixes)
+            unknown = set(fixes) - set(self.V2_FIXES)
+            if unknown:
+                raise ValueError(f"Unknown v2_fixes: {sorted(unknown)} (expected subset of {self.V2_FIXES})")
+        self.fix = {name: (name in fixes) for name in self.V2_FIXES}
         self.observer_mode = str(observer_mode)
         self.OCC_ENABLED = bool(occ_enabled)
         self.occ_innov_source = str(occ_innov_source)
         self.standby_floor_k = None if standby_floor_k is None else float(standby_floor_k)
         self.alpha_m = float(alpha_m)
         self.alpha_me = float(alpha_me)
+        self.legacy_v1 = bool(legacy_v1)
+        self.bma_temp = float(bma_temp)
+        self.rls_ridge_base = float(rls_ridge_base)
         super().__init__(building_meta_data, action_spec)
 
     def _floor_geometry(self, zone_map):
@@ -127,9 +180,13 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         self._large_mask = self.area >= q67
 
         # Physical floor-plan prior for 2-state RLS
-        g_prior = 0.75 * np.clip(
-            300000.0 / (3800.0 * self.area + 21000.0 * np.sqrt(self.area)), 0.08, 2.5
-        )
+        if not self.fix["gain_prior"]:
+            g_prior = 0.75 * np.clip(
+                300000.0 / (3800.0 * self.area + 21000.0 * np.sqrt(self.area)), 0.08, 2.5
+            )
+        else:
+            # Physically consistent K/kW prior matching gain0 (K/W * 1000 W/kW)
+            g_prior = self.gain0 * 1000.0
         self.g_prior = g_prior
         self.theta0 = np.zeros((n, 5), dtype=np.float64)
         self.theta0[:, 0] = g_prior
@@ -148,7 +205,7 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         else:
             self.rls_P = base_p0[None, :, :] / np.sqrt(self.scale_z)[:, None, None]
             self.rls_exc_thresh = 1e-4 * self.scale_z
-            self.rls_ridge = 0.0010 * self.scale_z
+            self.rls_ridge = self.rls_ridge_base * self.scale_z
         self.rls_lam = 0.996
 
         # 2x2 Kalman Filter state for [T_a, T_m]
@@ -159,11 +216,27 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
 
         # Prequential error & online BMA weights
         self.applied_oat = []
-        self.bma_w3 = 1.0 / (1.0 + self.scale_z)
+        self._scale_prior_w3 = 1.0 / (1.0 + self.scale_z)
+        self.bma_w3 = self._scale_prior_w3.copy()
         self.mse_m2 = np.full(n, 0.003, dtype=np.float64)
         self.mse_m3 = np.full(n, 0.003, dtype=np.float64)
         self.last_w3 = np.zeros(n, dtype=np.float64)
         self._last_outside_obs = np.full(n, 290.0, dtype=np.float64)
+        self._last_e_m2 = None
+        self._last_e_m3 = None
+        self._last_sens_m2 = None
+        self._last_sens_m3 = None
+
+        # Shadow canonical M2 observer (only instantiated when occ_innov_source == "m2_slow")
+        if self.occ_innov_source == "m2_slow":
+            self._slow_gain0 = self.STEP_SECONDS / (self._SLOW_ZONE_J_PER_M2K * self.area)
+            self._slow_gain = self._slow_gain0.copy()
+            self._slow_load = np.zeros(n, dtype=np.float64)
+            self._slow_coupling = self._SLOW_MASS_W_PER_M2K * self.area
+            self._slow_mass = None
+            self._slow_mode_step = self._SLOW_GAIN_STEP_W_PER_M2 * self.area
+            self._slow_seen = None
+            self._slow_applied_mass = []
 
         # Diagnostics
         self._p1_sq_m2 = np.zeros(n, dtype=np.float64)
@@ -190,13 +263,73 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         tm_next = (1.0 - self.alpha_m - self.alpha_me) * tm + self.alpha_m * ta + self.alpha_me * oat
         return ta_next, tm_next, denom, c_am, g
 
+    def _update_regime(self, obs):
+        """Collaborative MRO hook called at the top of _decide() before _observe()."""
+        pass
+
     def _current_w3(self):
         if self.observer_mode == "m2_only":
             return np.zeros(self.nz, dtype=np.float64)
         ramp = min(1.0, max(0.0, (self.k - 6) / 12.0))
         if self.observer_mode in ("rls2_raw", "rls2_adapt"):
             return np.full(self.nz, ramp, dtype=np.float64)
+        if self.observer_mode == "static_50_50":
+            return np.full(self.nz, 0.5 * ramp, dtype=np.float64)
+        if self.observer_mode == "static_scaleprior":
+            return self._scale_prior_w3 * ramp
+        if self.observer_mode == "hard_size_switch":
+            if np.allclose(self.area, self.area[0]):
+                return np.full(self.nz, 0.5 * ramp, dtype=np.float64)
+            return (self.area < np.median(self.area)).astype(np.float64) * ramp
         return self.bma_w3 * ramp
+
+    def _observe_m2_slow(self, reading):
+        """Shadow canonical M2 observer (immune to RegimeHBD fast constants) for Pillar 2."""
+        e_slow = None
+        sens_slow = None
+        if self._slow_mass is None:
+            self._slow_mass = reading.copy()
+        else:
+            self._slow_mass = self._slow_mass + self._SLOW_MASS_RATE * (reading - self._slow_mass)
+        if self._slow_seen is not None and len(self.applied) >= 2 and len(self._slow_applied_mass) >= 2:
+            rec = self.applied[-2]
+            mass_rec = self._slow_applied_mass[-2]
+            total = self._slow_load + (self._slow_mode_step if rec[3] else 0.0)
+            predicted = (
+                self._slow_seen
+                + self._slow_gain * (rec[2] + rec[0] * rec[1] + self._slow_coupling * mass_rec + total)
+            ) / (1.0 + self._slow_gain * (rec[0] + self._slow_coupling))
+            e_slow = np.clip(reading - predicted, -3.0, 3.0)
+            stiffness = (1.0 + self._slow_gain * (rec[0] + self._slow_coupling)) / self._slow_gain
+            sens_slow = 1.0 / stiffness
+            changed = len(self.applied) >= 3 and self.applied[-3][3] != rec[3]
+            if changed:
+                sign = 1.0 if rec[3] else -1.0
+                self._slow_mode_step = np.clip(
+                    self._slow_mode_step + 0.5 * sign * e_slow * stiffness,
+                    0.0,
+                    40.0 * self.area,
+                )
+            else:
+                self._slow_load = self._slow_load + self._SLOW_DISTURBANCE_RATE * e_slow * stiffness
+            drive = (
+                rec[2]
+                + rec[0] * (rec[1] - predicted)
+                + self._slow_coupling * (mass_rec - predicted)
+                + total
+            )
+            self._slow_gain = np.clip(
+                self._slow_gain
+                + self._SLOW_GAIN_RATE
+                * e_slow
+                * (1.0 + self._slow_gain * (rec[0] + self._slow_coupling))
+                * drive
+                / (drive * drive + 400.0 ** 2),
+                0.35 * self._slow_gain0,
+                3.0 * self._slow_gain0,
+            )
+        self._slow_seen = reading.copy()
+        return e_slow, sens_slow
 
     def _update_m3(self, t_prev, t_curr, rec, oat_prev):
         G, SA, Q, mode_flag, _ = rec
@@ -210,6 +343,8 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
             t_prev, tm_prev, G, SA, Q, oat_prev, mode_f
         )
         e_m3 = np.clip(t_curr - ta_pred_pre, -3.0, 3.0)
+        if self.fix["nan_safe"]:
+            e_m3 = np.where(np.isfinite(e_m3), e_m3, 0.0)
 
         # 1) Bounded MAP-RLS update with conditional forgetting
         x = np.column_stack([
@@ -230,17 +365,26 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
 
             px = np.einsum("nij,nj->ni", p, xg)
             xpx = np.sum(xg * px, axis=1)
-            lam_vec = np.where(xpx > self.rls_exc_thresh[idx_g], self.rls_lam, 1.0)
+            excited = xpx > self.rls_exc_thresh[idx_g]
+            lam_vec = np.where(excited, self.rls_lam, 1.0)
             k = px / (lam_vec + xpx)[:, None]
             innov = np.clip(dy[idx_g] - self.rls_bias[idx_g] - np.sum(xg * self.rls_theta[idx_g], axis=1), -2.5, 2.5)
             prop = self.rls_theta[idx_g] + k * innov[:, None]
             if np.any(self.rls_ridge > 0.0):
-                prop = prop - self.rls_ridge[idx_g, None] * (prop - self.theta0[idx_g])
+                if not self.fix["ridge_cond"]:
+                    prop = prop - self.rls_ridge[idx_g, None] * (prop - self.theta0[idx_g])
+                else:
+                    ridge_eff = np.where(excited, self.rls_ridge[idx_g], 0.0)
+                    prop = prop - ridge_eff[:, None] * (prop - self.theta0[idx_g])
 
             lo = np.zeros_like(prop)
             hi = np.broadcast_to([4.0, 4.0, 15.0, 2.0, 3.0], prop.shape).copy()
-            lo[:, 0] = 0.25 * self.g_prior[idx_g]
-            hi[:, 0] = np.maximum(3.50 * self.g_prior[idx_g], 3.0)
+            if not self.fix["gain_prior"]:
+                lo[:, 0] = 0.25 * self.g_prior[idx_g]
+                hi[:, 0] = np.maximum(3.50 * self.g_prior[idx_g], 3.0)
+            else:
+                lo[:, 0] = 0.25 * self.gain0[idx_g] * 1000.0
+                hi[:, 0] = 3.5 * self.gain0[idx_g] * 1000.0
             lo[:, 2] = 0.02
             lo[:, 3] = -2.0
             self.rls_theta[idx_g] = np.clip(prop, lo, hi)
@@ -248,8 +392,12 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
             p_new = (p - np.einsum("ni,nj->nij", k, px)) / lam_vec[:, None, None]
             self.rls_P[idx_g] = 0.5 * (p_new + p_new.transpose(0, 2, 1))
 
-            res = np.clip(dy - np.sum(x * self.rls_theta, axis=1), -3.0, 3.0)
-            self.rls_bias = np.clip(0.80 * self.rls_bias + 0.20 * res, -2.0, 2.0)
+            if not self.fix["nan_safe"]:
+                res = np.clip(dy - np.sum(x * self.rls_theta, axis=1), -3.0, 3.0)
+                self.rls_bias = np.clip(0.80 * self.rls_bias + 0.20 * res, -2.0, 2.0)
+            else:
+                res_g = np.clip(dy[idx_g] - np.sum(xg * self.rls_theta[idx_g], axis=1), -3.0, 3.0)
+                self.rls_bias[idx_g] = np.clip(0.80 * self.rls_bias[idx_g] + 0.20 * res_g, -2.0, 2.0)
 
         # 2) 2x2 Kalman Filter Predict + Update for [T_a, T_m]
         ta_pred, tm_pred, denom, c_am, _ = self._m3_step_state(
@@ -273,14 +421,24 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         S = pp00 + self.R_kf
         K0 = pp00 / S
         K1 = pp01 / S
-        y_err = np.clip(t_curr - ta_pred, -4.0, 4.0)
-
-        self.x_kf[:, 0] = ta_pred + K0 * y_err
-        self.x_kf[:, 1] = np.clip(tm_pred + K1 * y_err, 240.0, 330.0)
-        self.P_kf[:, 0, 0] = np.maximum((1.0 - K0) * pp00, 1e-6)
-        self.P_kf[:, 0, 1] = (1.0 - K0) * pp01
-        self.P_kf[:, 1, 0] = self.P_kf[:, 0, 1]
-        self.P_kf[:, 1, 1] = np.maximum(pp11 - K1 * pp01, 1e-5)
+        if not self.fix["nan_safe"]:
+            y_err = np.clip(t_curr - ta_pred, -4.0, 4.0)
+            self.x_kf[:, 0] = ta_pred + K0 * y_err
+            self.x_kf[:, 1] = np.clip(tm_pred + K1 * y_err, 240.0, 330.0)
+            self.P_kf[:, 0, 0] = np.maximum((1.0 - K0) * pp00, 1e-6)
+            self.P_kf[:, 0, 1] = (1.0 - K0) * pp01
+            self.P_kf[:, 1, 0] = self.P_kf[:, 0, 1]
+            self.P_kf[:, 1, 1] = np.maximum(pp11 - K1 * pp01, 1e-5)
+        else:
+            kf_ok = np.isfinite(ta_pred) & np.isfinite(tm_pred) & np.isfinite(t_curr)
+            if kf_ok.any():
+                y_err = np.clip(t_curr[kf_ok] - ta_pred[kf_ok], -4.0, 4.0)
+                self.x_kf[kf_ok, 0] = ta_pred[kf_ok] + K0[kf_ok] * y_err
+                self.x_kf[kf_ok, 1] = np.clip(tm_pred[kf_ok] + K1[kf_ok] * y_err, 240.0, 330.0)
+                self.P_kf[kf_ok, 0, 0] = np.maximum((1.0 - K0[kf_ok]) * pp00[kf_ok], 1e-6)
+                self.P_kf[kf_ok, 0, 1] = (1.0 - K0[kf_ok]) * pp01[kf_ok]
+                self.P_kf[kf_ok, 1, 0] = self.P_kf[kf_ok, 0, 1]
+                self.P_kf[kf_ok, 1, 1] = np.maximum(pp11[kf_ok] - K1[kf_ok] * pp01[kf_ok], 1e-5)
 
         return e_m3, g_pre / np.maximum(denom_pre, 1e-9)
 
@@ -288,10 +446,19 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         prev_seen = None if self.seen is None else self.seen.copy()
         noise_before = self.noise.copy()
         super()._observe(reading)
+        e_m2_base = None if self.innovation is None else self.innovation.copy()
+        sens_m2_base = None if self.sensitivity is None else self.sensitivity.copy()
 
-        need_m3 = (self.observer_mode != "m2_only") or (self.occ_innov_source == "kalman")
+        e_m2_slow, sens_m2_slow = (None, None)
+        if self.occ_innov_source == "m2_slow":
+            e_m2_slow, sens_m2_slow = self._observe_m2_slow(reading)
+
+        need_m3 = (self.observer_mode != "m2_only") or (self.occ_innov_source in ("kalman", "bma"))
         if not need_m3:
             self.last_w3 = np.zeros(self.nz, dtype=np.float64)
+            if self.occ_innov_source == "m2_slow" and e_m2_slow is not None and sens_m2_slow is not None:
+                self.innovation = e_m2_slow
+                self.sensitivity = sens_m2_slow
             return
 
         if self.x_kf is None:
@@ -300,14 +467,30 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         if prev_seen is not None and len(self.applied) >= 2 and len(self.applied_oat) >= 2:
             rec = self.applied[-2]
             oat_prev = self.applied_oat[-2]
-            e_m2 = self.innovation.copy()
+            e_m2 = e_m2_base
+            sens_m2 = sens_m2_base
             e_m3, sens_m3 = self._update_m3(prev_seen, reading, rec, oat_prev)
+            self._last_e_m2, self._last_e_m3 = e_m2, e_m3
+            self._last_sens_m2, self._last_sens_m3 = sens_m2, sens_m3
 
             # Update causal EWMA MSEs and BMA weights
-            self.mse_m2 = 0.96 * self.mse_m2 + 0.04 * (e_m2 * e_m2)
-            self.mse_m3 = 0.96 * self.mse_m3 + 0.04 * (e_m3 * e_m3)
-            if self.k >= 24:
-                raw_w3 = (self.mse_m2 + 1e-4) / (self.mse_m2 + self.mse_m3 + 2e-4)
+            if self.fix["nan_safe"]:
+                sq2 = np.where(np.isfinite(e_m2), e_m2 * e_m2, self.mse_m2)
+                sq3 = np.where(np.isfinite(e_m3), e_m3 * e_m3, self.mse_m3)
+                self.mse_m2 = 0.96 * self.mse_m2 + 0.04 * sq2
+                self.mse_m3 = 0.96 * self.mse_m3 + 0.04 * sq3
+            else:
+                self.mse_m2 = 0.96 * self.mse_m2 + 0.04 * (e_m2 * e_m2)
+                self.mse_m3 = 0.96 * self.mse_m3 + 0.04 * (e_m3 * e_m3)
+            if self.k >= 24 and self.observer_mode != "static_scaleprior":
+                if not self.fix["bma_softmax"]:
+                    raw_w3 = (self.mse_m2 + 1e-4) / (self.mse_m2 + self.mse_m3 + 2e-4)
+                else:
+                    # Scale-invariant power/Hedge BMA: sigmoid(T*log(m2/m3)) == m2^T / (m2^T + m3^T).
+                    # 1e-8 (RMSE 1e-4 K) only guards log(0); it is 1e4x below the v1 1e-4 floor.
+                    log_ratio = np.log(np.maximum(self.mse_m2, 1e-8) / np.maximum(self.mse_m3, 1e-8))
+                    raw_w3 = 1.0 / (1.0 + np.exp(-np.clip(self.bma_temp * log_ratio, -20.0, 20.0)))
+                    raw_w3 = np.where(np.isfinite(raw_w3), raw_w3, self.bma_w3)
                 self.bma_w3 = 0.90 * self.bma_w3 + 0.10 * np.clip(raw_w3, 0.05, 0.95)
             w3 = self._current_w3()
             self.last_w3 = w3
@@ -327,11 +510,25 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
             if self.occ_innov_source == "kalman" and self.k >= 12:
                 self.innovation = e_m3
                 self.sensitivity = sens_m3
+            elif self.occ_innov_source == "bma" and self.k >= 12:
+                self.innovation = (1.0 - w3) * e_m2 + w3 * e_m3
+                self.sensitivity = (1.0 - w3) * sens_m2 + w3 * sens_m3
+
+        if self.occ_innov_source == "m2_slow" and e_m2_slow is not None and sens_m2_slow is not None:
+            self.innovation = e_m2_slow
+            self.sensitivity = sens_m2_slow
 
     def _sense(self, obs):
         prev_c1, prev_c2 = self.count_1, self.count_2
         super()._sense(obs)
-        if prev_c2 is not None and prev_c1 is not None and self.innovation is not None and self.sensitivity is not None:
+        if (
+            (not self.sense_dead)
+            and (self.count_col is not None)
+            and prev_c2 is not None
+            and prev_c1 is not None
+            and self.innovation is not None
+            and self.sensitivity is not None
+        ):
             change = prev_c1 - prev_c2
             if abs(change) >= 0.5:
                 raw = math.copysign(1.0, change) * self.innovation / (self.PERSON_W * self.sensitivity)
@@ -455,12 +652,17 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         pull3 = (c_ext * outside_z + c_am * tm_now + q_base) / np.maximum(g3, 1e-9)
 
         g_eff = (1.0 - w3) * g2 + w3 * g3
-        tie_eff = (1.0 - w3) * tie2 + w3 * tie3
-        pull_eff = (1.0 - w3) * pull2 + w3 * pull3
+        if not self.fix["phys_blend"]:
+            tie_eff = (1.0 - w3) * tie2 + w3 * tie3
+            pull_eff = (1.0 - w3) * pull2 + w3 * pull3
+        else:
+            tie_eff = ((1.0 - w3) * g2 * tie2 + w3 * g3 * tie3) / np.maximum(g_eff, 1e-9)
+            pull_eff = ((1.0 - w3) * g2 * pull2 + w3 * g3 * pull3) / np.maximum(g_eff, 1e-9)
         return g_eff, tie_eff, pull_eff
 
     def _decide(self, obs):
         obs = np.asarray(obs, dtype=float).reshape(-1)
+        self._update_regime(obs)
         reading = self._zone_temperatures(obs)
         self._observe(reading)
         try:
@@ -566,6 +768,22 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
         if len(self.pressure_slot) > self.na:
             continuous[self.pressure_slot[-1]] = self._encode("differential_pressure_setpoint", pressure, 0.0, 20.0)
 
+        if self.occ_innov_source == "m2_slow":
+            est_slow = reading
+            if self.applied and self._slow_applied_mass:
+                rec1 = self.applied[-1]
+                m1 = self._slow_applied_mass[-1]
+                tot1 = self._slow_load + (self._slow_mode_step if rec1[3] else 0.0)
+                est_slow = (
+                    reading
+                    + self._slow_gain * (rec1[2] + rec1[0] * rec1[1] + self._slow_coupling * m1 + tot1)
+                ) / (1.0 + self._slow_gain * (rec1[0] + self._slow_coupling))
+                est_slow = np.clip(est_slow, reading - 6.0, reading + 6.0)
+            slow_mass_now = self._slow_mass + self._SLOW_MASS_RATE * (est_slow - self._slow_mass)
+            self._slow_applied_mass.append(slow_mass_now)
+            if len(self._slow_applied_mass) > 4:
+                del self._slow_applied_mass[0]
+
         self.applied.append((conductance, supply, delivered, now_flag, mass_now))
         self.applied_oat.append(outside_z.copy())
         if len(self.applied) > 4:
@@ -608,6 +826,10 @@ class ScaleAdaptive2StatePolicy(HeatBalanceDispatchPolicy):
             out["p1_bma_w3_large"] = 0.0
         out["occ_mean_spread"] = float(self._occ_spread_sum / self._occ_spread_n) if self._occ_spread_n else 0.0
         out["occ_mean_snr_ratio"] = float(self._occ_snr_ratio_sum / self._occ_snr_ratio_n) if self._occ_snr_ratio_n else 0.0
+        for name in self.V2_FIXES:
+            out[f"p1_fix_{name}"] = 1.0 if self.fix[name] else 0.0
+        out["p1_bma_temp"] = float(self.bma_temp)
+        out["p1_rls_ridge_base"] = float(self.rls_ridge_base)
         return out
 
 
@@ -991,3 +1213,71 @@ class SafePolicyWrapper:
                 "continuous_action": np.zeros(nc, dtype=np.float32),
                 "discrete_action": np.ones(nd, dtype=np.int32),
             }
+
+
+class A0PerturbedPolicyWrapper:
+    """Wrap any policy and add a +delta_pa static-pressure perturbation (default +0.01 Pa)
+    on ON AHUs to measure the discrete switching noise floor (A0 null control).
+
+    The offset is applied in the normalized action space with the exact inverse of
+    `HeatBalanceDispatchPolicy._encode`: delta_norm = delta_pa * (nhi - nlo) / (hi - lo),
+    i.e. 0.01 * 2 / 2000 = 1e-5 for the default [0, 2000] Pa -> [-1, 1] mapping.
+    If the inner action already sits at the upper bound (2000 Pa), +delta would be
+    clipped away, so the sign is flipped (-delta_pa) to keep the perturbation non-zero.
+    """
+
+    def __init__(self, inner_policy, delta_pa=0.01):
+        self.inner = inner_policy
+        self.delta_pa = float(delta_pa)
+        self.perturbed_ahu_steps = 0
+        self.flipped_ahu_steps = 0
+
+    def __getattr__(self, name):
+        return getattr(self.inner, name)
+
+    def reset(self):
+        self.perturbed_ahu_steps = 0
+        self.flipped_ahu_steps = 0
+        if hasattr(self.inner, "reset"):
+            return self.inner.reset()
+
+    def experiment_diagnostics(self):
+        out = dict(self.inner.experiment_diagnostics()) if hasattr(self.inner, "experiment_diagnostics") else {}
+        out["a0_perturbed_ahu_steps"] = float(self.perturbed_ahu_steps)
+        out["a0_flipped_ahu_steps"] = float(self.flipped_ahu_steps)
+        return out
+
+    def _delta_norm_for_ahu(self, a):
+        ahus = getattr(self.inner, "ahus", [])
+        act_norm = getattr(self.inner, "act_norm", {}) or {}
+        key = f"{ahus[a]}_supply_air_static_pressure_setpoint" if a < len(ahus) else ""
+        info = act_norm.get(key, {})
+        lo = float(info.get("min_native_value", 0.0))
+        hi = float(info.get("max_native_value", 2000.0))
+        nlo = float(info.get("min_normalized_value", -1.0))
+        nhi = float(info.get("max_normalized_value", 1.0))
+        delta_norm = self.delta_pa * (nhi - nlo) / max(hi - lo, 1e-9)
+        return delta_norm, nlo, nhi
+
+    def get_action(self, obs):
+        act = self.inner.get_action(obs)
+        cont = np.array(act["continuous_action"], dtype=np.float32, copy=True)
+        disc = np.array(act["discrete_action"], dtype=np.int32, copy=True)
+        na = int(getattr(self.inner, "na", 0))
+        pressure_slot = list(getattr(self.inner, "pressure_slot", []))
+        n_ahu = min(na, len(pressure_slot), len(disc))
+        for a in range(n_ahu):
+            if int(disc[a]) == 1:
+                slot = int(pressure_slot[a])
+                if 0 <= slot < cont.size:
+                    delta_norm, nlo, nhi = self._delta_norm_for_ahu(a)
+                    lo_b, hi_b = max(-1.0, nlo), min(1.0, nhi)
+                    base = float(cont[slot])
+                    val = base + delta_norm
+                    if val > hi_b:
+                        val = base - delta_norm
+                        self.flipped_ahu_steps += 1
+                    cont[slot] = np.float32(np.clip(val, lo_b, hi_b))
+                    self.perturbed_ahu_steps += 1
+        return {"continuous_action": cont, "discrete_action": disc}
+

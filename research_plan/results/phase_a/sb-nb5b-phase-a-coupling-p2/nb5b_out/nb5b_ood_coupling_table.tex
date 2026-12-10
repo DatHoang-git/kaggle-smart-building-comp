@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{NB5b OOD Coupling Check on Unseen Building.}
+\label{tab:nb5b_ood_coupling}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Arm & Score $\downarrow$ & $\Delta$Score (\%) & 95\% CI (\%) & W/T/L & $p_{\text{sign}}$ & $\Delta$Comf (\%) & ms/step \\
+\midrule
+\texttt{04\_coupled\_bma\_bma} & 0.01737 & --- & --- & 0/3/0 & 1.0000 & +0.00\% & 5.78 \\
+\texttt{05\_decoupled\_bma\_m2} & 0.01734 & -0.16\% & [-0.27, +0.03]\% & 2/0/1 & 1.0000 & -0.17\% & 5.72 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
