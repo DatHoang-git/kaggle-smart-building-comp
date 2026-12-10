@@ -1,0 +1,280 @@
+{
+  "probe_a_c0": {
+    "building_train_1/fairbanks_1": {
+      "scenario": "building_train_1/fairbanks_1",
+      "nz": 39,
+      "na": 4,
+      "weights": {
+        "wp": 0.6,
+        "we": 0.2,
+        "wc": 0.2
+      },
+      "fd_probe": null
+    },
+    "building_train_8/denver_2": {
+      "scenario": "building_train_8/denver_2",
+      "nz": 30,
+      "na": 3,
+      "weights": {
+        "wp": 0.6,
+        "we": 0.2,
+        "wc": 0.2
+      },
+      "fd_probe": null
+    }
+  },
+  "probe_b_1855": {
+    "steps": 576,
+    "d_comf_sum": 0.0,
+    "d_total_pct": 0.0,
+    "zero_comfort_regression": true,
+    "boundary_window_sample": [
+      {
+        "k": 152,
+        "hour": 18.6667,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 153,
+        "hour": 18.75,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 154,
+        "hour": 18.8333,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 155,
+        "hour": 18.9167,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 156,
+        "hour": 19.0,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 157,
+        "hour": 19.0833,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 158,
+        "hour": 19.1667,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 159,
+        "hour": 19.25,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 440,
+        "hour": 18.6667,
+        "now": 1,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 441,
+        "hour": 18.75,
+        "now": 1,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 442,
+        "hour": 18.8333,
+        "now": 1,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 443,
+        "hour": 18.9167,
+        "now": 1,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 444,
+        "hour": 19.0,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 445,
+        "hour": 19.0833,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 446,
+        "hour": 19.1667,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      },
+      {
+        "k": 447,
+        "hour": 19.25,
+        "now": 0,
+        "n_occ": 0.0,
+        "d_comf": 0.0,
+        "d_tot": 0.0
+      }
+    ]
+  },
+  "probe_c_l1a_gate": {
+    "steps": 2016,
+    "scenarios": [
+      {
+        "scenario": "building_train_1/fairbanks_1",
+        "steps": 2016,
+        "nz": 39,
+        "base": {
+          "n1": 1872,
+          "n12": 155,
+          "rmse1": 0.02161708594453553,
+          "rmse1_small": 0.02733941036614702,
+          "rmse1_large": 0.01636901180891725,
+          "rmse12": 0.27776714592241747,
+          "rmse12_small": 0.33581992065307065,
+          "rmse12_large": 0.22066045248158164,
+          "theta5_abs_mean": 0.0
+        },
+        "lag": {
+          "n1": 1872,
+          "n12": 155,
+          "rmse1": 0.018416960484452956,
+          "rmse1_small": 0.021169280524890078,
+          "rmse1_large": 0.01586421894285028,
+          "rmse12": 0.2790931304180473,
+          "rmse12_small": 0.33952268088099474,
+          "rmse12_large": 0.21980177062671993,
+          "theta5_abs_mean": 0.03698464680309622
+        },
+        "d_rmse1_pct": -14.803685697014668,
+        "d_rmse1_large_pct": -3.083832255481511,
+        "d_rmse12_pct": 0.477372689713329,
+        "scen_pass": true,
+        "secs": 256.07758927345276
+      },
+      {
+        "scenario": "building_train_1/atlanta_2",
+        "steps": 2016,
+        "nz": 39,
+        "base": {
+          "n1": 1872,
+          "n12": 155,
+          "rmse1": 0.011776217220115352,
+          "rmse1_small": 0.014778647437759137,
+          "rmse1_large": 0.009097074638961438,
+          "rmse12": 0.1450290299868179,
+          "rmse12_small": 0.17373949030209693,
+          "rmse12_large": 0.12224776732894899,
+          "theta5_abs_mean": 0.0
+        },
+        "lag": {
+          "n1": 1872,
+          "n12": 155,
+          "rmse1": 0.01175269646523041,
+          "rmse1_small": 0.014767445544396973,
+          "rmse1_large": 0.009088306920146816,
+          "rmse12": 0.14501913438867658,
+          "rmse12_small": 0.1736988499625514,
+          "rmse12_large": 0.1222930959355512,
+          "theta5_abs_mean": 0.01837581995779849
+        },
+        "d_rmse1_pct": -0.1997309869995023,
+        "d_rmse1_large_pct": -0.09637954136455518,
+        "d_rmse12_pct": -0.006823184394344484,
+        "scen_pass": false,
+        "secs": 237.9314467906952
+      },
+      {
+        "scenario": "building_0502/fairbanks_1",
+        "steps": 2016,
+        "nz": 45,
+        "base": {
+          "n1": 1872,
+          "n12": 155,
+          "rmse1": 0.021745888879703034,
+          "rmse1_small": 0.028005133898159968,
+          "rmse1_large": 0.016526922797502223,
+          "rmse12": 0.2713230785258725,
+          "rmse12_small": 0.3445222805256703,
+          "rmse12_large": 0.20876112324030435,
+          "theta5_abs_mean": 0.0
+        },
+        "lag": {
+          "n1": 1872,
+          "n12": 155,
+          "rmse1": 0.021993980002991676,
+          "rmse1_small": 0.028267211522930626,
+          "rmse1_large": 0.016717197970358,
+          "rmse12": 0.2735720857743283,
+          "rmse12_small": 0.3491254252932045,
+          "rmse12_large": 0.20894742872937913,
+          "theta5_abs_mean": 0.010918994967539706
+        },
+        "d_rmse1_pct": 1.1408644855175565,
+        "d_rmse1_large_pct": 1.1513043001842638,
+        "d_rmse12_pct": 0.8289037779885433,
+        "scen_pass": false,
+        "secs": 516.3010816574097
+      }
+    ],
+    "pass_count": 1,
+    "s502_large_d_rmse1_pct": 1.1513043001842638,
+    "l1a_gate_pass": false,
+    "verdict": "KILL L1a + L3c (DROP FROM STACK)"
+  },
+  "probe_d_latency": {
+    "scenario": "building_0502/fairbanks_1",
+    "nz": 45,
+    "na": 5,
+    "steps": 576,
+    "ms_mean": 4.088193880210472,
+    "ms_p95": 15.765699499922903,
+    "ms_max": 20.628223000130674,
+    "l3v2_calls": 90.0,
+    "l3v2_ms_per_call": 10.757988577789648,
+    "guarded_steps": 0,
+    "latency_pass": false
+  }
+}

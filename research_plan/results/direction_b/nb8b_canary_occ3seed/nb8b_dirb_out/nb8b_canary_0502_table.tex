@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Direction B Saturation Canary on Unseen building\_0502/fairbanks\_1 (30d).}
+\label{tab:nb8b_canary_0502}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Arm & Score $\downarrow$ & $\Delta$Score (\%) & 95\% CI (\%) & W/T/L & $p_{\text{sign}}$ & $\Delta$Comf (\%) & ms/step \\
+\midrule
+\texttt{01\_nmindui\_orig} & 0.05551 & +0.11\% & [+0.11, +0.11]\% & 0/0/1 & 1.0000 & -0.23\% & 3.97 \\
+\texttt{02\_phase\_a\_l1fix} & 0.05545 & --- & --- & 0/1/0 & 1.0000 & +0.00\% & 5.90 \\
+\texttt{03\_plus\_l3a\_v2\_t1} & 0.06639 & +19.73\% & [+19.73, +19.73]\% & 0/0/1 & 1.0000 & +27.10\% & 8.27 \\
+\texttt{10\_dirb\_core\_combo} & 0.06639 & +19.73\% & [+19.73, +19.73]\% & 0/0/1 & 1.0000 & +27.86\% & 8.21 \\
+\texttt{11\_dirb\_full\_t1} & 0.06636 & +19.67\% & [+19.67, +19.67]\% & 0/0/1 & 1.0000 & +28.08\% & 8.35 \\
+\texttt{12\_dirb\_full\_t2\_277} & 0.06634 & +19.64\% & [+19.64, +19.64]\% & 0/0/1 & 1.0000 & +19.81\% & 9.88 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

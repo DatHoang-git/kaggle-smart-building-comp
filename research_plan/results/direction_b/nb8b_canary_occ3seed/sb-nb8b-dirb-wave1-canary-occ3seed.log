@@ -1,0 +1,105 @@
+[{"stream_name":"stderr","time":8.7267861,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.72692287,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.726933516999999,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.726944779,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.481993114,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.482030805,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.482036191,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.48204041,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.8808968,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":11.880939619,"data":"OUT_DIR=/kaggle/working/nb8b_dirb_out\n"}
+,{"stream_name":"stdout","time":12.028000715,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb8b_dirb_out/src\n"}
+,{"stream_name":"stdout","time":17.350829862,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":17.350886643,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":17.558455425,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":17.558531357,"data":"\n"}
+,{"stream_name":"stdout","time":17.558536283,"data":"Generating 1 building(s) with shape='composite': seeds [502]\n"}
+,{"stream_name":"stdout","time":17.558540703,"data":"  building_0502: shape=composite 658x393 ft, floors=2, AHUs\u003e=4, facade U=1.81 W/m2K, envelope C=0.72 MJ/m3K\n"}
+,{"stream_name":"stdout","time":19.122130295,"data":"    saved /kaggle/working/nb8b_dirb_out/gen_buildings/building_0502.yaml\n"}
+,{"stream_name":"stdout","time":19.122171495,"data":"\n"}
+,{"stream_name":"stdout","time":19.12218314,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb8b_dirb_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":42.087250605,"data":"Block 1 Canary: building_0502/fairbanks_1 ({'nz': 45, 'n_ahu': 5, 'yaml_sha256': '3ec831b7712e', 'seed': 502})\n"}
+,{"stream_name":"stdout","time":42.087289052,"data":"Block 1 jobs: 6 | Block 2 jobs: 27 | Total: 33\n"}
+,{"stream_name":"stdout","time":42.106052527,"data":"\n"}
+,{"stream_name":"stdout","time":42.10610587,"data":"=== RUN BATCH: cached=0/33, todo=33 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":3294.212434028,"data":"  [1/33] building_0502/fairbanks_1  sd=17321 01_nmindui_orig            loss=0.05551 (3.97ms/st, max=20.75ms, nz=45) | ETA ~433.4m\n"}
+,{"stream_name":"stdout","time":3307.210549867,"data":"  [2/33] building_0502/fairbanks_1  sd=17321 02_phase_a_l1fix           loss=0.05545 (5.90ms/st, max=18.78ms, nz=45) | ETA ~420.7m\n"}
+,{"stream_name":"stdout","time":3328.145998821,"data":"  [3/33] building_0502/fairbanks_1  sd=17321 10_dirb_core_combo         loss=0.06639 (+19.73%) (8.21ms/st, max=68.52ms, nz=45) | ETA ~408.3m\n"}
+,{"stream_name":"stdout","time":3344.942420139,"data":"  [4/33] building_0502/fairbanks_1  sd=17321 03_plus_l3a_v2_t1          loss=0.06639 (+19.73%) (8.27ms/st, max=49.79ms, nz=45) | ETA ~395.7m\n"}
+,{"stream_name":"stdout","time":4651.489390061,"data":"  [5/33] building_train_1/fairbanks_1 sd=17321 02_phase_a_l1fix           loss=0.04211 (5.34ms/st, max=29.08ms, nz=39) | ETA ~336.5m\n"}
+,{"stream_name":"stdout","time":4695.31824459,"data":"  [6/33] building_train_1/fairbanks_1 sd=17321 10_dirb_core_5k            loss=0.04582 (+8.82%) (7.36ms/st, max=63.45ms, nz=39) | ETA ~295.8m\n"}
+,{"stream_name":"stdout","time":5998.89198328,"data":"  [7/33] building_train_1/fairbanks_1 sd=17321 13_dirb_core_7k            loss=0.04584 (+8.86%) (7.25ms/st, max=71.94ms, nz=39) | ETA ~265.0m\n"}
+,{"stream_name":"stdout","time":6025.194838952,"data":"  [8/33] building_train_1/fairbanks_1 sd=2026 02_phase_a_l1fix           loss=0.04194 (5.45ms/st, max=24.36ms, nz=39) | ETA ~240.2m\n"}
+,{"stream_name":"stdout","time":6508.586254249,"data":"  [9/33] building_0502/fairbanks_1  sd=17321 11_dirb_full_t1            loss=0.06636 (+19.67%) (8.35ms/st, max=84.96ms, nz=45) | ETA ~240.7m\n"}
+,{"stream_name":"stdout","time":6527.755301961,"data":"  [10/33] building_0502/fairbanks_1  sd=17321 12_dirb_full_t2_277        loss=0.06634 (+19.64%) (9.88ms/st, max=62.31ms, nz=45) | ETA ~238.5m\n"}
+,{"stream_name":"stdout","time":7353.053957592,"data":"  [11/33] building_train_1/fairbanks_1 sd=2026 10_dirb_core_5k            loss=0.04569 (+8.93%) (7.32ms/st, max=47.56ms, nz=39) | ETA ~218.6m\n"}
+,{"stream_name":"stdout","time":7388.025039159,"data":"  [12/33] building_train_1/fairbanks_1 sd=2026 13_dirb_core_7k            loss=0.04568 (+8.92%) (7.50ms/st, max=61.68ms, nz=39) | ETA ~201.3m\n"}
+,{"stream_name":"stdout","time":7846.720844218,"data":"  [13/33] building_train_1/fairbanks_1 sd=99991 02_phase_a_l1fix           loss=0.04203 (5.42ms/st, max=20.02ms, nz=39) | ETA ~185.5m\n"}
+,{"stream_name":"stdout","time":7889.156364402,"data":"  [14/33] building_train_1/fairbanks_1 sd=99991 10_dirb_core_5k            loss=0.04507 (+7.24%) (7.41ms/st, max=54.19ms, nz=39) | ETA ~171.3m\n"}
+,{"stream_name":"stdout","time":8704.283986299,"data":"  [15/33] building_train_1/fairbanks_1 sd=99991 13_dirb_core_7k            loss=0.04505 (+7.19%) (7.37ms/st, max=68.35ms, nz=39) | ETA ~158.3m\n"}
+,{"stream_name":"stdout","time":9204.221731918,"data":"  [16/33] building_train_4/denver_2  sd=17321 02_phase_a_l1fix           loss=0.00463 (6.58ms/st, max=27.09ms, nz=54) | ETA ~148.2m\n"}
+,{"stream_name":"stdout","time":9665.104208847,"data":"  [17/33] building_train_4/denver_2  sd=17321 10_dirb_core_5k            loss=0.00497 (+7.55%) (9.01ms/st, max=64.28ms, nz=54) | ETA ~138.4m\n"}
+,{"stream_name":"stdout","time":9717.993657548,"data":"  [18/33] building_train_4/denver_2  sd=17321 13_dirb_core_7k            loss=0.00497 (+7.55%) (9.04ms/st, max=45.94ms, nz=54) | ETA ~128.9m\n"}
+,{"stream_name":"stdout","time":10506.696590786,"data":"  [19/33] building_train_4/denver_2  sd=2026 02_phase_a_l1fix           loss=0.00463 (6.43ms/st, max=23.94ms, nz=54) | ETA ~119.5m\n"}
+,{"stream_name":"stdout","time":11036.389513851,"data":"  [20/33] building_train_4/denver_2  sd=2026 10_dirb_core_5k            loss=0.00503 (+8.71%) (9.19ms/st, max=66.20ms, nz=54) | ETA ~110.4m\n"}
+,{"stream_name":"stdout","time":11485.102317117,"data":"  [21/33] building_train_4/denver_2  sd=2026 13_dirb_core_7k            loss=0.00503 (+8.71%) (8.98ms/st, max=55.49ms, nz=54) | ETA ~101.3m\n"}
+,{"stream_name":"stdout","time":11527.686491184,"data":"  [22/33] building_train_4/denver_2  sd=99991 02_phase_a_l1fix           loss=0.00462 (6.45ms/st, max=24.29ms, nz=54) | ETA ~92.4m\n"}
+,{"stream_name":"stdout","time":12314.423856917,"data":"  [23/33] building_train_8/singapore_7 sd=17321 02_phase_a_l1fix           loss=0.00518 (4.57ms/st, max=16.72ms, nz=30) | ETA ~81.9m\n"}
+,{"stream_name":"stdout","time":12328.540348222,"data":"  [24/33] building_train_4/denver_2  sd=99991 10_dirb_core_5k            loss=0.00512 (+10.90%) (9.00ms/st, max=59.18ms, nz=54) | ETA ~73.5m\n"}
+,{"stream_name":"stdout","time":12360.745954517,"data":"  [25/33] building_train_8/singapore_7 sd=17321 10_dirb_core_5k            loss=0.00521 (+0.39%) (4.94ms/st, max=21.01ms, nz=30) | ETA ~63.8m\n"}
+,{"stream_name":"stdout","time":12863.881238443,"data":"  [26/33] building_train_4/denver_2  sd=99991 13_dirb_core_7k            loss=0.00512 (+10.89%) (9.27ms/st, max=61.15ms, nz=54) | ETA ~55.7m\n"}
+,{"stream_name":"stdout","time":13147.202403302,"data":"  [27/33] building_train_8/singapore_7 sd=17321 13_dirb_core_7k            loss=0.00521 (+0.39%) (4.95ms/st, max=20.13ms, nz=30) | ETA ~46.8m\n"}
+,{"stream_name":"stdout","time":13159.594854118,"data":"  [28/33] building_train_8/singapore_7 sd=2026 02_phase_a_l1fix           loss=0.00518 (4.56ms/st, max=21.92ms, nz=30) | ETA ~38.2m\n"}
+,{"stream_name":"stdout","time":13194.87218246,"data":"  [29/33] building_train_8/singapore_7 sd=2026 10_dirb_core_5k            loss=0.00519 (+0.11%) (4.96ms/st, max=19.64ms, nz=30) | ETA ~30.0m\n"}
+,{"stream_name":"stdout","time":13700.543907503,"data":"  [30/33] building_train_8/singapore_7 sd=2026 13_dirb_core_7k            loss=0.00519 (+0.11%) (5.07ms/st, max=16.67ms, nz=30) | ETA ~22.1m\n"}
+,{"stream_name":"stdout","time":13912.548560893,"data":"  [31/33] building_train_8/singapore_7 sd=99991 02_phase_a_l1fix           loss=0.00518 (4.24ms/st, max=19.58ms, nz=30) | ETA ~14.5m\n"}
+,{"stream_name":"stdout","time":13942.085279959,"data":"  [32/33] building_train_8/singapore_7 sd=99991 10_dirb_core_5k            loss=0.00518 (-0.03%) (4.63ms/st, max=22.36ms, nz=30) | ETA ~7.1m\n"}
+,{"stream_name":"stdout","time":13964.383082327,"data":"  [33/33] building_train_8/singapore_7 sd=99991 13_dirb_core_7k            loss=0.00518 (-0.03%) (4.58ms/st, max=21.28ms, nz=30) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":13965.523542255,"data":"Batch finished in 232.1m; failed=0\n"}
+,{"stream_name":"stdout","time":13965.550421537,"data":"\n"}
+,{"stream_name":"stdout","time":13965.55045402,"data":"--- BLOCK 1: building_0502/fairbanks_1 SATURATION CANARY ---\n"}
+,{"stream_name":"stdout","time":13965.550461194,"data":"\n"}
+,{"stream_name":"stdout","time":13965.550466841,"data":"================ PAIRED REPORT vs 02_phase_a_l1fix (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":13965.550472158,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":13965.550477574,"data":"01_nmindui_orig             1  0/0/ 1  0.05551    +0.11 [ +0.11, +0.11] 1.0000   +0.11   -0.23   3.97  20.75  0.000  n/a/ 0.0  7.89\n"}
+,{"stream_name":"stdout","time":13965.550482746,"data":"02_phase_a_l1fix            1  0/1/ 0  0.05545    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   5.90  18.78  0.017 73.9/ 0.6  6.65\n"}
+,{"stream_name":"stdout","time":13965.550489713,"data":"03_plus_l3a_v2_t1           1  0/0/ 1  0.06639   +19.73 [+19.73,+19.73] 1.0000  +19.73  +27.10   8.27  49.79  0.035  n/a/ 0.0  5.53\n"}
+,{"stream_name":"stdout","time":13965.550500722,"data":"10_dirb_core_combo          1  0/0/ 1  0.06639   +19.73 [+19.73,+19.73] 1.0000  +19.73  +27.86   8.21  68.52  0.036  n/a/ 0.0  5.70\n"}
+,{"stream_name":"stdout","time":13965.550517453,"data":"11_dirb_full_t1             1  0/0/ 1  0.06636   +19.67 [+19.67,+19.67] 1.0000  +19.67  +28.08   8.35  84.96  0.036  n/a/ 0.0  6.05\n"}
+,{"stream_name":"stdout","time":13965.550521227,"data":"12_dirb_full_t2_277         1  0/0/ 1  0.06634   +19.64 [+19.64,+19.64] 1.0000  +19.64  +19.81   9.88  62.31  0.032  n/a/ 0.0  6.15\n"}
+,{"stream_name":"stdout","time":13965.550553193,"data":"\n"}
+,{"stream_name":"stdout","time":13965.550557686,"data":"================ PAIRED REPORT vs 01_nmindui_orig (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":13965.550569408,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":13965.550574343,"data":"01_nmindui_orig             1  0/1/ 0  0.05551    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   3.97  20.75  0.000  n/a/ 0.0  7.89\n"}
+,{"stream_name":"stdout","time":13965.550578916,"data":"02_phase_a_l1fix            1  1/0/ 0  0.05545    -0.11 [ -0.11, -0.11] 1.0000   -0.11   +0.22   5.90  18.78  0.017 73.9/ 0.6  6.65\n"}
+,{"stream_name":"stdout","time":13965.550583554,"data":"03_plus_l3a_v2_t1           1  0/0/ 1  0.06639   +19.60 [+19.60,+19.60] 1.0000  +19.60  +27.30   8.27  49.79  0.035  n/a/ 0.0  5.53\n"}
+,{"stream_name":"stdout","time":13965.550588273,"data":"10_dirb_core_combo          1  0/0/ 1  0.06639   +19.60 [+19.60,+19.60] 1.0000  +19.60  +28.06   8.21  68.52  0.036  n/a/ 0.0  5.70\n"}
+,{"stream_name":"stdout","time":13965.550592478,"data":"11_dirb_full_t1             1  0/0/ 1  0.06636   +19.54 [+19.54,+19.54] 1.0000  +19.54  +28.27   8.35  84.96  0.036  n/a/ 0.0  6.05\n"}
+,{"stream_name":"stdout","time":13965.550598269,"data":"12_dirb_full_t2_277         1  0/0/ 1  0.06634   +19.51 [+19.51,+19.51] 1.0000  +19.51  +20.01   9.88  62.31  0.032  n/a/ 0.0  6.15\n"}
+,{"stream_name":"stdout","time":13965.55060234,"data":"Exported: nb8b_canary_0502_episodes.csv, nb8b_canary_0502_summary.csv, nb8b_canary_0502_summary.json, nb8b_canary_0502_table.tex\n"}
+,{"stream_name":"stdout","time":13965.566305353,"data":"\n"}
+,{"stream_name":"stdout","time":13965.566336456,"data":"--- BLOCK 2: 3-SEED OCCUPANCY PRECISION GATE (\u003e= 99.8% \u0026 7K vs 5K) ---\n"}
+,{"stream_name":"stdout","time":13965.566342906,"data":"\n"}
+,{"stream_name":"stdout","time":13965.566347393,"data":"================ PAIRED REPORT vs 02_phase_a_l1fix (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":13965.566352131,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":13965.566356949,"data":"02_phase_a_l1fix            9  0/9/ 0  0.01728    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   5.45  29.08  0.019 99.8/29.8 18.30\n"}
+,{"stream_name":"stdout","time":13965.566361949,"data":"10_dirb_core_5k             9  1/0/ 8  0.01859    +7.58 [ +2.95, +8.40] 0.0391  +10.90  +11.00   7.09  66.20  0.035 99.9/24.3 15.35\n"}
+,{"stream_name":"stdout","time":13965.566366193,"data":"13_dirb_core_7k             9  1/0/ 8  0.01859    +7.57 [ +3.00, +8.37] 0.0391  +10.89  +11.02   7.11  71.94  0.035 99.9/24.2 14.75\n"}
+,{"stream_name":"stdout","time":13965.566370539,"data":"\n"}
+,{"stream_name":"stdout","time":13965.566374341,"data":"================ PAIRED REPORT vs 10_dirb_core_5k (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":13965.566378501,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":13965.566403781,"data":"10_dirb_core_5k             9  0/9/ 0  0.01859    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   7.09  66.20  0.035 99.9/24.3 15.35\n"}
+,{"stream_name":"stdout","time":13965.566408026,"data":"13_dirb_core_7k             9  2/6/ 1  0.01859    -0.01 [ -0.02, +0.01] 1.0000   +0.03   +0.02   7.11  71.94  0.035 99.9/24.2 14.75\n"}
+,{"stream_name":"stdout","time":13965.566410904,"data":"  [OCC GATE] 02_phase_a_l1fix      : precision=99.842% (TP=84858, FP=134, tot=84992) | PASS(\u003e=99.8%)=True\n"}
+,{"stream_name":"stdout","time":13965.566413763,"data":"  [OCC GATE] 10_dirb_core_5k       : precision=99.891% (TP=69439, FP=76, tot=69515) | PASS(\u003e=99.8%)=True\n"}
+,{"stream_name":"stdout","time":13965.566417696,"data":"  [OCC GATE] 13_dirb_core_7k       : precision=99.870% (TP=69142, FP=90, tot=69232) | PASS(\u003e=99.8%)=True\n"}
+,{"stream_name":"stdout","time":13965.566443181,"data":"Exported: nb8b_occ_3seed_episodes.csv, nb8b_occ_3seed_summary.csv, nb8b_occ_3seed_summary.json, nb8b_occ_3seed_table.tex\n"}
+,{"stream_name":"stderr","time":13971.136452804,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":13971.136490988,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":13971.319067021,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":13971.319094761,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13972.342172473,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13972.4464185,"data":"[NbConvertApp] Writing 241138 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":13975.680761735,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13976.362830782,"data":"[NbConvertApp] Writing 732523 bytes to __results__.html\n"}
+]

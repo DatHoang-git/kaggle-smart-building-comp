@@ -1,0 +1,306 @@
+[{"stream_name":"stderr","time":9.134972509,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.135145352,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.13515289,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.135160225,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.89554208,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.895579075,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.895584362,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.895588295,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.33983555,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":12.339878184,"data":"OUT_DIR=/kaggle/working/nb8c_dirb_l3a_v3_out\n"}
+,{"stream_name":"stdout","time":12.481375719,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb8c_dirb_l3a_v3_out/src\n"}
+,{"stream_name":"stdout","time":18.779593394,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":18.779633737,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":18.779639725,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":18.779648197,"data":"\n"}
+,{"stream_name":"stdout","time":18.779651902,"data":"Generating 1 building(s) with shape='composite': seeds [502]\n"}
+,{"stream_name":"stdout","time":18.779655737,"data":"  building_0502: shape=composite 658x393 ft, floors=2, AHUs\u003e=4, facade U=1.81 W/m2K, envelope C=0.72 MJ/m3K\n"}
+,{"stream_name":"stdout","time":20.491504865,"data":"    saved /kaggle/working/nb8c_dirb_l3a_v3_out/gen_buildings/building_0502.yaml\n"}
+,{"stream_name":"stdout","time":20.491541987,"data":"\n"}
+,{"stream_name":"stdout","time":20.491546789,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb8c_dirb_l3a_v3_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":43.622136499,"data":"Scenarios (7): ['building_train_1/fairbanks_1', 'building_train_4/denver_2', 'building_train_1/atlanta_2', 'building_train_1/phoenix_5', 'building_train_8/singapore_7', 'building_train_1/minneapolis_1', 'building_0502/fairbanks_1']\n"}
+,{"stream_name":"stdout","time":43.622254423,"data":"Total jobs: 35\n"}
+,{"stream_name":"stdout","time":43.63941622,"data":"\n"}
+,{"stream_name":"stdout","time":43.639470047,"data":"=== RUN BATCH: cached=0/35, todo=35 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":84.878367838,"data":"  [ERR] building_0502/fairbanks_1 sd=17321 17_dirb_l3a_v3_c18k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":84.885356773,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":84.885393911,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":84.885400016,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":84.885404907,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 230, in make_policy\n"}
+,{"stream_name":"stdout","time":84.885410021,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":84.885414896,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":84.885419658,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":84.885424911,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":84.88542959,"data":"    )\n"}
+,{"stream_name":"stdout","time":84.885434279,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":84.8854582,"data":"\n"}
+,{"stream_name":"stdout","time":84.916393746,"data":"  [ERR] building_0502/fairbanks_1 sd=17321 18_dirb_l3a_v3_c30k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":84.918155921,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":84.918187233,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":84.918193386,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":84.918198765,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 247, in make_policy\n"}
+,{"stream_name":"stdout","time":84.918204206,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":84.918209019,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":84.918213932,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":84.918219517,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":84.918224418,"data":"    )\n"}
+,{"stream_name":"stdout","time":84.918229283,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":84.918234626,"data":"\n"}
+,{"stream_name":"stdout","time":85.307275623,"data":"  [ERR] building_0502/fairbanks_1 sd=17321 16_dirb_l3a_v3_c10k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":85.312121488,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":85.312182601,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":85.312189787,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":85.31219531,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 213, in make_policy\n"}
+,{"stream_name":"stdout","time":85.312200898,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":85.312205815,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":85.312210714,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":85.312234375,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":85.312238559,"data":"    )\n"}
+,{"stream_name":"stdout","time":85.312242633,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":85.312266742,"data":"\n"}
+,{"stream_name":"stdout","time":97.688526873,"data":"  [ERR] building_train_1/fairbanks_1 sd=17321 16_dirb_l3a_v3_c10k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":97.691322965,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":97.691359381,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":97.691364886,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":97.691369074,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 213, in make_policy\n"}
+,{"stream_name":"stdout","time":97.691372928,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":97.691376759,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":97.691380366,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":97.691384771,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":97.691388979,"data":"    )\n"}
+,{"stream_name":"stdout","time":97.691392801,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":97.691397004,"data":"\n"}
+,{"stream_name":"stdout","time":110.300255214,"data":"  [ERR] building_train_1/fairbanks_1 sd=17321 17_dirb_l3a_v3_c18k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":110.303871289,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":110.30390445,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":110.303910721,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":110.303918365,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 230, in make_policy\n"}
+,{"stream_name":"stdout","time":110.303922309,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":110.30392625,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":110.303929683,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":110.303934014,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":110.303937553,"data":"    )\n"}
+,{"stream_name":"stdout","time":110.303941157,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":110.303944834,"data":"\n"}
+,{"stream_name":"stdout","time":122.750125958,"data":"  [ERR] building_train_1/fairbanks_1 sd=17321 18_dirb_l3a_v3_c30k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":122.75180933,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":122.751838986,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":122.751866242,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":122.751903607,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 247, in make_policy\n"}
+,{"stream_name":"stdout","time":122.751909091,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":122.751913287,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":122.751917098,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":122.751921782,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":122.751925551,"data":"    )\n"}
+,{"stream_name":"stdout","time":122.751929753,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":122.751934071,"data":"\n"}
+,{"stream_name":"stdout","time":1352.311597683,"data":"  [7/35] building_train_1/fairbanks_1 sd=17321 15_dirb_full_clean         loss=0.04180 (5.22ms/st, max=20.46ms, nz=39) | ETA ~147.8m\n"}
+,{"stream_name":"stdout","time":1397.591037552,"data":"  [8/35] building_train_1/fairbanks_1 sd=17321 19_dirb_full_clean_277     loss=0.04301 (+2.87%) (5.96ms/st, max=25.50ms, nz=39) | ETA ~143.0m\n"}
+,{"stream_name":"stdout","time":1415.089809694,"data":"  [ERR] building_train_4/denver_2 sd=17321 16_dirb_l3a_v3_c10k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":1415.091542856,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1415.091585361,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":1415.091591258,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":1415.09159585,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 213, in make_policy\n"}
+,{"stream_name":"stdout","time":1415.091600916,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":1415.091605406,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":1415.091610046,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1415.091616051,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":1415.091621053,"data":"    )\n"}
+,{"stream_name":"stdout","time":1415.091625814,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":1415.091632264,"data":"\n"}
+,{"stream_name":"stdout","time":1432.544785744,"data":"  [ERR] building_train_4/denver_2 sd=17321 17_dirb_l3a_v3_c18k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":1432.546546041,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1432.546572062,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":1432.546578793,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":1432.546583966,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 230, in make_policy\n"}
+,{"stream_name":"stdout","time":1432.546588776,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":1432.5465936,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":1432.546598378,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1432.546603558,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":1432.546608424,"data":"    )\n"}
+,{"stream_name":"stdout","time":1432.546613166,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":1432.546636438,"data":"\n"}
+,{"stream_name":"stdout","time":1449.884914279,"data":"  [ERR] building_train_4/denver_2 sd=17321 18_dirb_l3a_v3_c30k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":1449.888364331,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1449.888398122,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":1449.888403085,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":1449.888406821,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 247, in make_policy\n"}
+,{"stream_name":"stdout","time":1449.88841076,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":1449.888414625,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":1449.88841843,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":1449.888422415,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":1449.888425864,"data":"    )\n"}
+,{"stream_name":"stdout","time":1449.888429186,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":1449.88843292,"data":"\n"}
+,{"stream_name":"stdout","time":3084.845952832,"data":"  [12/35] building_train_4/denver_2  sd=17321 15_dirb_full_clean         loss=0.00455 (6.22ms/st, max=23.10ms, nz=54) | ETA ~136.5m\n"}
+,{"stream_name":"stdout","time":3183.826476491,"data":"  [13/35] building_train_4/denver_2  sd=17321 19_dirb_full_clean_277     loss=0.00458 (+0.72%) (6.34ms/st, max=27.64ms, nz=54) | ETA ~137.7m\n"}
+,{"stream_name":"stdout","time":3185.930223058,"data":"  [14/35] building_0502/fairbanks_1  sd=17321 15_dirb_full_clean         loss=0.05509 (5.85ms/st, max=19.41ms, nz=45) | ETA ~160.1m\n"}
+,{"stream_name":"stdout","time":3196.293778777,"data":"  [ERR] building_train_1/atlanta_2 sd=17321 16_dirb_l3a_v3_c10k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":3196.299518208,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":3196.29958105,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":3196.299589675,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":3196.299595009,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 213, in make_policy\n"}
+,{"stream_name":"stdout","time":3196.299600858,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":3196.299606335,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":3196.2996112,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":3196.299616774,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":3196.299621685,"data":"    )\n"}
+,{"stream_name":"stdout","time":3196.299626655,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":3196.299632049,"data":"\n"}
+,{"stream_name":"stdout","time":3198.203327539,"data":"  [ERR] building_train_1/atlanta_2 sd=17321 17_dirb_l3a_v3_c18k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":3198.207368035,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":3198.207464361,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":3198.207474269,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":3198.207478361,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 230, in make_policy\n"}
+,{"stream_name":"stdout","time":3198.207482209,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":3198.207485511,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":3198.207489342,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":3198.20751331,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":3198.207517329,"data":"    )\n"}
+,{"stream_name":"stdout","time":3198.207520819,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":3198.207524546,"data":"\n"}
+,{"stream_name":"stdout","time":3207.610689524,"data":"  [17/35] building_0502/fairbanks_1  sd=17321 19_dirb_full_clean_277     loss=0.05680 (+3.11%) (7.01ms/st, max=26.30ms, nz=45) | ETA ~153.4m\n"}
+,{"stream_name":"stdout","time":3209.496813643,"data":"  [ERR] building_train_1/atlanta_2 sd=17321 18_dirb_l3a_v3_c30k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":3209.501579665,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":3209.501642795,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":3209.501650071,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":3209.501653871,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 247, in make_policy\n"}
+,{"stream_name":"stdout","time":3209.501658207,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":3209.501662047,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":3209.50166592,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":3209.501670747,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":3209.501674594,"data":"    )\n"}
+,{"stream_name":"stdout","time":3209.50167827,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":3209.501681916,"data":"\n"}
+,{"stream_name":"stdout","time":3222.092970485,"data":"  [ERR] building_train_1/phoenix_5 sd=17321 16_dirb_l3a_v3_c10k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":3222.094635742,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":3222.094661592,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":3222.094695802,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":3222.094700663,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 213, in make_policy\n"}
+,{"stream_name":"stdout","time":3222.094705549,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":3222.094710116,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":3222.094714505,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":3222.094719668,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":3222.094740193,"data":"    )\n"}
+,{"stream_name":"stdout","time":3222.094743729,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":3222.094747476,"data":"\n"}
+,{"stream_name":"stdout","time":3234.616613605,"data":"  [ERR] building_train_1/phoenix_5 sd=17321 17_dirb_l3a_v3_c18k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":3234.61988015,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":3234.61994236,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":3234.619948694,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":3234.619953004,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 230, in make_policy\n"}
+,{"stream_name":"stdout","time":3234.619957186,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":3234.61996101,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":3234.619964612,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":3234.61996888,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":3234.619972357,"data":"    )\n"}
+,{"stream_name":"stdout","time":3234.619975971,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":3234.619979983,"data":"\n"}
+,{"stream_name":"stdout","time":3247.183767662,"data":"  [ERR] building_train_1/phoenix_5 sd=17321 18_dirb_l3a_v3_c30k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":3247.187980186,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":3247.188043472,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":3247.188050439,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":3247.188054942,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 247, in make_policy\n"}
+,{"stream_name":"stdout","time":3247.188059204,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":3247.188062529,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":3247.188066171,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":3247.188070236,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":3247.188073969,"data":"    )\n"}
+,{"stream_name":"stdout","time":3247.188078051,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":3247.188082139,"data":"\n"}
+,{"stream_name":"stdout","time":4379.734903557,"data":"  [22/35] building_train_1/atlanta_2 sd=17321 15_dirb_full_clean         loss=0.00257 (5.20ms/st, max=18.29ms, nz=39) | ETA ~105.0m\n"}
+,{"stream_name":"stdout","time":4489.670584457,"data":"  [23/35] building_train_1/atlanta_2 sd=17321 19_dirb_full_clean_277     loss=0.00257 (+0.00%) (5.30ms/st, max=19.28ms, nz=39) | ETA ~92.9m\n"}
+,{"stream_name":"stdout","time":4492.667069436,"data":"  [24/35] building_train_1/phoenix_5 sd=17321 15_dirb_full_clean         loss=0.01394 (5.27ms/st, max=26.31ms, nz=39) | ETA ~82.2m\n"}
+,{"stream_name":"stdout","time":4497.010664268,"data":"  [ERR] building_train_8/singapore_7 sd=17321 16_dirb_l3a_v3_c10k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":4497.015588587,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":4497.015628328,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":4497.015633539,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":4497.015637781,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 213, in make_policy\n"}
+,{"stream_name":"stdout","time":4497.015642079,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":4497.015646292,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":4497.015650077,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":4497.015655024,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":4497.015658717,"data":"    )\n"}
+,{"stream_name":"stdout","time":4497.015679824,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":4497.015684019,"data":"\n"}
+,{"stream_name":"stdout","time":4499.980005105,"data":"  [ERR] building_train_8/singapore_7 sd=17321 17_dirb_l3a_v3_c18k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":4499.98356906,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":4499.98364584,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":4499.983652207,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":4499.983656091,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 230, in make_policy\n"}
+,{"stream_name":"stdout","time":4499.983660703,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":4499.983664639,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":4499.983668204,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":4499.983671989,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":4499.983675583,"data":"    )\n"}
+,{"stream_name":"stdout","time":4499.983679255,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":4499.983683139,"data":"\n"}
+,{"stream_name":"stdout","time":4504.610024805,"data":"  [ERR] building_train_8/singapore_7 sd=17321 18_dirb_l3a_v3_c30k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":4504.613968845,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":4504.614028361,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":4504.614034301,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":4504.614038412,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 247, in make_policy\n"}
+,{"stream_name":"stdout","time":4504.614042744,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":4504.61404657,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":4504.61405069,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":4504.614055295,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":4504.61405918,"data":"    )\n"}
+,{"stream_name":"stdout","time":4504.614083796,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":4504.614088577,"data":"\n"}
+,{"stream_name":"stdout","time":4537.676196061,"data":"  [28/35] building_train_1/phoenix_5 sd=17321 19_dirb_full_clean_277     loss=0.01394 (+0.00%) (5.31ms/st, max=19.43ms, nz=39) | ETA ~50.8m\n"}
+,{"stream_name":"stdout","time":4550.309812744,"data":"  [ERR] building_train_1/minneapolis_1 sd=17321 16_dirb_l3a_v3_c10k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":4550.314756498,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":4550.314830017,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":4550.314837268,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":4550.314841969,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 213, in make_policy\n"}
+,{"stream_name":"stdout","time":4550.31484702,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":4550.314851614,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":4550.314856116,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":4550.31486122,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":4550.314865766,"data":"    )\n"}
+,{"stream_name":"stdout","time":4550.314870367,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":4550.314875176,"data":"\n"}
+,{"stream_name":"stdout","time":4563.127944235,"data":"  [ERR] building_train_1/minneapolis_1 sd=17321 17_dirb_l3a_v3_c18k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":4563.134324711,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":4563.134364483,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":4563.134371624,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":4563.13437693,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 230, in make_policy\n"}
+,{"stream_name":"stdout","time":4563.134381914,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":4563.134386335,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":4563.134390579,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":4563.134395309,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":4563.134399741,"data":"    )\n"}
+,{"stream_name":"stdout","time":4563.134404022,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":4563.134408979,"data":"\n"}
+,{"stream_name":"stdout","time":4575.701310879,"data":"  [ERR] building_train_1/minneapolis_1 sd=17321 18_dirb_l3a_v3_c30k: TypeError(\"direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\")\n"}
+,{"stream_name":"stdout","time":4575.705546866,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":4575.705585072,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 555, in run_episode\n"}
+,{"stream_name":"stdout","time":4575.705591588,"data":"    pol = make_policy(arm_name, meta, env.action_spec())\n"}
+,{"stream_name":"stdout","time":4575.705615474,"data":"  File \"/kaggle/working/nb8c_dirb_l3a_v3_out/src/dirb_harness.py\", line 247, in make_policy\n"}
+,{"stream_name":"stdout","time":4575.705619868,"data":"    inner = DirectionBPolicy(\n"}
+,{"stream_name":"stdout","time":4575.705623856,"data":"        meta,\n"}
+,{"stream_name":"stdout","time":4575.705627989,"data":"    ...\u003c12 lines\u003e...\n"}
+,{"stream_name":"stdout","time":4575.705632318,"data":"        **base_kw,\n"}
+,{"stream_name":"stdout","time":4575.705636528,"data":"    )\n"}
+,{"stream_name":"stdout","time":4575.70564026,"data":"TypeError: direction_b_policy.DirectionBPolicy() got multiple values for keyword argument 'c0_comf_w_per_k'\n"}
+,{"stream_name":"stdout","time":4575.705656899,"data":"\n"}
+,{"stream_name":"stdout","time":5186.160560073,"data":"  [32/35] building_train_8/singapore_7 sd=17321 15_dirb_full_clean         loss=0.00509 (4.56ms/st, max=16.78ms, nz=30) | ETA ~20.7m\n"}
+,{"stream_name":"stdout","time":5287.458923083,"data":"  [33/35] building_train_8/singapore_7 sd=17321 19_dirb_full_clean_277     loss=0.00509 (+0.00%) (4.55ms/st, max=19.52ms, nz=30) | ETA ~13.2m\n"}
+,{"stream_name":"stdout","time":5593.240662365,"data":"  [34/35] building_train_1/minneapolis_1 sd=17321 15_dirb_full_clean         loss=0.02384 (4.46ms/st, max=20.01ms, nz=39) | ETA ~6.4m\n"}
+,{"stream_name":"stdout","time":5654.989784033,"data":"  [35/35] building_train_1/minneapolis_1 sd=17321 19_dirb_full_clean_277     loss=0.02434 (+2.10%) (4.71ms/st, max=17.81ms, nz=39) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":5656.12354889,"data":"Batch finished in 93.5m; failed=21\n"}
+,{"stream_name":"stdout","time":5656.146944938,"data":"\n"}
+,{"stream_name":"stdout","time":5656.147000355,"data":"================ PAIRED REPORT vs 15_dirb_full_clean (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":5656.147005485,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":5656.147009115,"data":"15_dirb_full_clean          7  0/7/ 0  0.02098    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   5.26  26.31  0.019 99.8/20.9 15.20\n"}
+,{"stream_name":"stdout","time":5656.147012486,"data":"19_dirb_full_clean_277      7  0/3/ 4  0.02148    +2.35 [ +0.40, +2.25] 0.1250   +3.11   -1.88   5.59  27.64  0.019 99.8/20.8 15.47\n"}
+,{"stream_name":"stdout","time":5656.147015825,"data":"Exported: nb8c_dirb_l3a_v3_episodes.csv, nb8c_dirb_l3a_v3_summary.csv, nb8c_dirb_l3a_v3_summary.json, nb8c_dirb_l3a_v3_table.tex\n"}
+,{"stream_name":"stderr","time":5661.940065071,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5661.940104561,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5662.134080084,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5662.13411134,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5663.14427347,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5663.251514637,"data":"[NbConvertApp] Writing 253397 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5666.643868601,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5667.373793142,"data":"[NbConvertApp] Writing 741908 bytes to __results__.html\n"}
+]

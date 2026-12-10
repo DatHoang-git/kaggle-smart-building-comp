@@ -1,0 +1,2 @@
+variant,n,W,T,L,base_score,score,d_score_pct,mean_rel_pct,ci_lo_pct,ci_hi_pct,p_sign,worst_pct,d_comfort_pct,d_energy_pct,d_carbon_pct,ms_per_step,p1_rmse1_eff,p1_bma_w3_small,p1_bma_w3_large,gt_precision_pct,gt_aft_recall_pct,occ_mean_snr_ratio,regime_switches
+07_static_50_50,12,0,12,0,0.026028562989807744,0.026028562989807744,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,5.547212653702922,0.025202153785550612,0.5,0.5,99.4799951058363,7.6610584010401315,8.772017286261258,0.0

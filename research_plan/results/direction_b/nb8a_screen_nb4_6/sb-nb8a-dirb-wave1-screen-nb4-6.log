@@ -1,0 +1,113 @@
+[{"stream_name":"stderr","time":16.266029386,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":16.26617429,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":16.266182927,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":16.266187827,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":17.400090496,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":17.400132295,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":17.400138489,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":17.400143129,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.226650288,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":21.226690987,"data":"OUT_DIR=/kaggle/working/nb8a_dirb_out\n"}
+,{"stream_name":"stdout","time":21.378543008,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb8a_dirb_out/src\n"}
+,{"stream_name":"stdout","time":29.848485463,"data":"Scenarios (6): ['building_train_1/fairbanks_1', 'building_train_4/denver_2', 'building_train_1/atlanta_2', 'building_train_1/phoenix_5', 'building_train_8/singapore_7', 'building_train_1/minneapolis_1']\n"}
+,{"stream_name":"stdout","time":29.848550271,"data":"Total jobs: 60\n"}
+,{"stream_name":"stdout","time":29.87237149,"data":"\n"}
+,{"stream_name":"stdout","time":29.872409341,"data":"=== RUN BATCH: cached=0/60, todo=60 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":1440.013335684,"data":"  [1/60] building_train_1/fairbanks_1 sd=17321 01_nmindui_orig            loss=0.04241 (3.68ms/st, max=17.90ms, nz=39) | ETA ~346.3m\n"}
+,{"stream_name":"stdout","time":1466.694171893,"data":"  [2/60] building_train_1/fairbanks_1 sd=17321 02_phase_a_l1fix           loss=0.04211 (5.73ms/st, max=21.90ms, nz=39) | ETA ~343.7m\n"}
+,{"stream_name":"stdout","time":1480.614986717,"data":"  [3/60] building_train_1/fairbanks_1 sd=17321 04_plus_l3a_v2_t2_277      loss=0.04689 (+11.36%) (8.51ms/st, max=62.61ms, nz=39) | ETA ~339.9m\n"}
+,{"stream_name":"stdout","time":1482.321231806,"data":"  [4/60] building_train_1/fairbanks_1 sd=17321 03_plus_l3a_v2_t1          loss=0.04663 (+10.75%) (7.56ms/st, max=59.16ms, nz=39) | ETA ~335.1m\n"}
+,{"stream_name":"stdout","time":2882.198154676,"data":"  [5/60] building_train_1/fairbanks_1 sd=17321 05_plus_l1b_aci            loss=0.04194 (-0.39%) (5.98ms/st, max=24.94ms, nz=39) | ETA ~329.4m\n"}
+,{"stream_name":"stdout","time":2914.524912811,"data":"  [6/60] building_train_1/fairbanks_1 sd=17321 06_plus_l1a_lag            loss=0.04209 (-0.04%) (6.25ms/st, max=26.95ms, nz=39) | ETA ~323.8m\n"}
+,{"stream_name":"stdout","time":2923.446598582,"data":"  [7/60] building_train_1/fairbanks_1 sd=17321 08_plus_hygiene_h1h2       loss=0.04204 (-0.16%) (5.83ms/st, max=26.20ms, nz=39) | ETA ~317.8m\n"}
+,{"stream_name":"stdout","time":2927.080914678,"data":"  [8/60] building_train_1/fairbanks_1 sd=17321 07_plus_l2ab_5k            loss=0.04201 (-0.24%) (5.88ms/st, max=20.46ms, nz=39) | ETA ~312.0m\n"}
+,{"stream_name":"stdout","time":4282.587678517,"data":"  [9/60] building_train_1/fairbanks_1 sd=17321 09_plus_h3_nightflush      loss=0.04211 (+0.00%) (5.70ms/st, max=17.44ms, nz=39) | ETA ~305.1m\n"}
+,{"stream_name":"stdout","time":4328.877371532,"data":"  [10/60] building_train_1/fairbanks_1 sd=17321 10_dirb_core_combo         loss=0.04582 (+8.82%) (7.70ms/st, max=50.88ms, nz=39) | ETA ~298.6m\n"}
+,{"stream_name":"stdout","time":4809.152528384,"data":"  [11/60] building_train_4/denver_2  sd=17321 01_nmindui_orig            loss=0.00464 (4.64ms/st, max=21.80ms, nz=54) | ETA ~301.0m\n"}
+,{"stream_name":"stdout","time":4827.058355262,"data":"  [12/60] building_train_4/denver_2  sd=17321 02_phase_a_l1fix           loss=0.00463 (6.81ms/st, max=27.53ms, nz=54) | ETA ~302.0m\n"}
+,{"stream_name":"stdout","time":6185.896812324,"data":"  [13/60] building_train_4/denver_2  sd=17321 03_plus_l3a_v2_t1          loss=0.00502 (+8.45%) (9.16ms/st, max=49.61ms, nz=54) | ETA ~301.6m\n"}
+,{"stream_name":"stdout","time":6243.380333726,"data":"  [14/60] building_train_4/denver_2  sd=17321 04_plus_l3a_v2_t2_277      loss=0.00505 (+9.13%) (9.30ms/st, max=75.58ms, nz=54) | ETA ~300.3m\n"}
+,{"stream_name":"stdout","time":6697.887142338,"data":"  [15/60] building_train_4/denver_2  sd=17321 05_plus_l1b_aci            loss=0.00456 (-1.41%) (6.98ms/st, max=27.58ms, nz=54) | ETA ~297.8m\n"}
+,{"stream_name":"stdout","time":6726.191370529,"data":"  [16/60] building_train_4/denver_2  sd=17321 06_plus_l1a_lag            loss=0.00465 (+0.44%) (7.27ms/st, max=28.88ms, nz=54) | ETA ~294.7m\n"}
+,{"stream_name":"stdout","time":8104.227928599,"data":"  [17/60] building_train_4/denver_2  sd=17321 07_plus_l2ab_5k            loss=0.00462 (-0.02%) (6.90ms/st, max=29.83ms, nz=54) | ETA ~291.3m\n"}
+,{"stream_name":"stdout","time":8156.966300173,"data":"  [18/60] building_train_4/denver_2  sd=17321 08_plus_hygiene_h1h2       loss=0.00461 (-0.38%) (6.92ms/st, max=36.92ms, nz=54) | ETA ~287.3m\n"}
+,{"stream_name":"stdout","time":8632.350717293,"data":"  [19/60] building_train_4/denver_2  sd=17321 09_plus_h3_nightflush      loss=0.00463 (+0.00%) (6.96ms/st, max=34.05ms, nz=54) | ETA ~283.1m\n"}
+,{"stream_name":"stdout","time":8669.095723964,"data":"  [20/60] building_train_4/denver_2  sd=17321 10_dirb_core_combo         loss=0.00497 (+7.55%) (9.57ms/st, max=61.32ms, nz=54) | ETA ~278.6m\n"}
+,{"stream_name":"stdout","time":9484.781091877,"data":"  [21/60] building_train_1/atlanta_2 sd=17321 01_nmindui_orig            loss=0.00270 (3.49ms/st, max=18.45ms, nz=39) | ETA ~269.4m\n"}
+,{"stream_name":"stdout","time":9555.348461901,"data":"  [22/60] building_train_1/atlanta_2 sd=17321 02_phase_a_l1fix           loss=0.00269 (5.55ms/st, max=20.62ms, nz=39) | ETA ~260.6m\n"}
+,{"stream_name":"stdout","time":10035.42454147,"data":"  [23/60] building_train_1/atlanta_2 sd=17321 03_plus_l3a_v2_t1          loss=0.00293 (+8.74%) (6.32ms/st, max=62.87ms, nz=39) | ETA ~252.1m\n"}
+,{"stream_name":"stdout","time":10077.037303961,"data":"  [24/60] building_train_1/atlanta_2 sd=17321 04_plus_l3a_v2_t2_277      loss=0.00293 (+8.74%) (6.39ms/st, max=55.74ms, nz=39) | ETA ~243.9m\n"}
+,{"stream_name":"stdout","time":10906.034103041,"data":"  [25/60] building_train_1/atlanta_2 sd=17321 05_plus_l1b_aci            loss=0.00266 (-1.27%) (5.73ms/st, max=25.14ms, nz=39) | ETA ~235.9m\n"}
+,{"stream_name":"stdout","time":10982.621545033,"data":"  [26/60] building_train_1/atlanta_2 sd=17321 06_plus_l1a_lag            loss=0.00269 (-0.05%) (6.03ms/st, max=23.01ms, nz=39) | ETA ~228.1m\n"}
+,{"stream_name":"stdout","time":11447.197472853,"data":"  [27/60] building_train_1/atlanta_2 sd=17321 07_plus_l2ab_5k            loss=0.00269 (+0.00%) (5.60ms/st, max=19.69ms, nz=39) | ETA ~220.4m\n"}
+,{"stream_name":"stdout","time":11493.615101603,"data":"  [28/60] building_train_1/atlanta_2 sd=17321 08_plus_hygiene_h1h2       loss=0.00268 (-0.34%) (5.62ms/st, max=25.58ms, nz=39) | ETA ~212.8m\n"}
+,{"stream_name":"stdout","time":12322.248086225,"data":"  [29/60] building_train_1/atlanta_2 sd=17321 09_plus_h3_nightflush      loss=0.00261 (-2.96%) (5.59ms/st, max=25.84ms, nz=39) | ETA ~205.4m\n"}
+,{"stream_name":"stdout","time":12404.92352831,"data":"  [30/60] building_train_1/atlanta_2 sd=17321 10_dirb_core_combo         loss=0.00290 (+7.91%) (6.56ms/st, max=44.16ms, nz=39) | ETA ~198.1m\n"}
+,{"stream_name":"stdout","time":12825.261833472,"data":"  [31/60] building_train_1/phoenix_5 sd=17321 01_nmindui_orig            loss=0.01411 (3.53ms/st, max=23.95ms, nz=39) | ETA ~190.6m\n"}
+,{"stream_name":"stdout","time":12898.813050486,"data":"  [32/60] building_train_1/phoenix_5 sd=17321 02_phase_a_l1fix           loss=0.01409 (5.53ms/st, max=21.72ms, nz=39) | ETA ~183.4m\n"}
+,{"stream_name":"stdout","time":13664.718292813,"data":"  [33/60] building_train_1/phoenix_5 sd=17321 03_plus_l3a_v2_t1          loss=0.01433 (+1.72%) (5.68ms/st, max=19.36ms, nz=39) | ETA ~176.1m\n"}
+,{"stream_name":"stdout","time":13738.671499945,"data":"  [34/60] building_train_1/phoenix_5 sd=17321 04_plus_l3a_v2_t2_277      loss=0.01433 (+1.72%) (5.73ms/st, max=24.75ms, nz=39) | ETA ~168.8m\n"}
+,{"stream_name":"stdout","time":14161.525330796,"data":"  [35/60] building_train_1/phoenix_5 sd=17321 05_plus_l1b_aci            loss=0.01404 (-0.38%) (5.47ms/st, max=21.82ms, nz=39) | ETA ~161.7m\n"}
+,{"stream_name":"stdout","time":14240.22807102,"data":"  [36/60] building_train_1/phoenix_5 sd=17321 06_plus_l1a_lag            loss=0.01409 (-0.01%) (5.68ms/st, max=22.83ms, nz=39) | ETA ~154.6m\n"}
+,{"stream_name":"stdout","time":14994.923332587,"data":"  [37/60] building_train_1/phoenix_5 sd=17321 07_plus_l2ab_5k            loss=0.01409 (+0.00%) (5.31ms/st, max=21.05ms, nz=39) | ETA ~147.6m\n"}
+,{"stream_name":"stdout","time":15057.874362836,"data":"  [38/60] building_train_1/phoenix_5 sd=17321 08_plus_hygiene_h1h2       loss=0.01406 (-0.22%) (5.29ms/st, max=20.33ms, nz=39) | ETA ~140.7m\n"}
+,{"stream_name":"stdout","time":15487.318135445,"data":"  [39/60] building_train_1/phoenix_5 sd=17321 09_plus_h3_nightflush      loss=0.01404 (-0.38%) (5.34ms/st, max=20.52ms, nz=39) | ETA ~133.8m\n"}
+,{"stream_name":"stdout","time":15577.743619123,"data":"  [40/60] building_train_1/phoenix_5 sd=17321 10_dirb_core_combo         loss=0.01428 (+1.37%) (5.85ms/st, max=21.71ms, nz=39) | ETA ~127.0m\n"}
+,{"stream_name":"stdout","time":15800.441700885,"data":"  [41/60] building_train_8/singapore_7 sd=17321 01_nmindui_orig            loss=0.00518 (2.69ms/st, max=13.45ms, nz=30) | ETA ~119.3m\n"}
+,{"stream_name":"stdout","time":15882.635481431,"data":"  [42/60] building_train_8/singapore_7 sd=17321 02_phase_a_l1fix           loss=0.00518 (4.56ms/st, max=20.20ms, nz=30) | ETA ~111.8m\n"}
+,{"stream_name":"stdout","time":16311.994101355,"data":"  [43/60] building_train_8/singapore_7 sd=17321 03_plus_l3a_v2_t1          loss=0.00523 (+0.89%) (4.76ms/st, max=18.79ms, nz=30) | ETA ~104.5m\n"}
+,{"stream_name":"stdout","time":16403.505960099,"data":"  [44/60] building_train_8/singapore_7 sd=17321 04_plus_l3a_v2_t2_277      loss=0.00523 (+0.89%) (4.81ms/st, max=22.97ms, nz=30) | ETA ~97.4m\n"}
+,{"stream_name":"stdout","time":16620.81020501,"data":"  [45/60] building_train_8/singapore_7 sd=17321 05_plus_l1b_aci            loss=0.00516 (-0.47%) (4.69ms/st, max=19.43ms, nz=30) | ETA ~90.4m\n"}
+,{"stream_name":"stdout","time":16706.890050565,"data":"  [46/60] building_train_8/singapore_7 sd=17321 06_plus_l1a_lag            loss=0.00518 (-0.02%) (4.89ms/st, max=15.93ms, nz=30) | ETA ~83.6m\n"}
+,{"stream_name":"stdout","time":17132.986607212,"data":"  [47/60] building_train_8/singapore_7 sd=17321 07_plus_l2ab_5k            loss=0.00518 (-0.13%) (4.58ms/st, max=17.70ms, nz=30) | ETA ~76.9m\n"}
+,{"stream_name":"stdout","time":17226.846319853,"data":"  [48/60] building_train_8/singapore_7 sd=17321 08_plus_hygiene_h1h2       loss=0.00517 (-0.19%) (4.60ms/st, max=15.70ms, nz=30) | ETA ~70.4m\n"}
+,{"stream_name":"stdout","time":17440.480895411,"data":"  [49/60] building_train_8/singapore_7 sd=17321 09_plus_h3_nightflush      loss=0.00514 (-0.95%) (4.57ms/st, max=23.21ms, nz=30) | ETA ~63.9m\n"}
+,{"stream_name":"stdout","time":17534.983805794,"data":"  [50/60] building_train_8/singapore_7 sd=17321 10_dirb_core_combo         loss=0.00521 (+0.39%) (4.93ms/st, max=17.53ms, nz=30) | ETA ~57.7m\n"}
+,{"stream_name":"stdout","time":18441.614304305,"data":"  [51/60] building_train_1/minneapolis_1 sd=17321 01_nmindui_orig            loss=0.02424 (3.44ms/st, max=15.96ms, nz=39) | ETA ~51.8m\n"}
+,{"stream_name":"stdout","time":18554.403448098,"data":"  [52/60] building_train_1/minneapolis_1 sd=17321 02_phase_a_l1fix           loss=0.02403 (5.34ms/st, max=31.81ms, nz=39) | ETA ~46.0m\n"}
+,{"stream_name":"stdout","time":18777.357247889,"data":"  [53/60] building_train_1/minneapolis_1 sd=17321 03_plus_l3a_v2_t1          loss=0.02649 (+10.25%) (6.86ms/st, max=52.87ms, nz=39) | ETA ~40.3m\n"}
+,{"stream_name":"stdout","time":18872.602249814,"data":"  [54/60] building_train_1/minneapolis_1 sd=17321 04_plus_l3a_v2_t2_277      loss=0.02686 (+11.78%) (7.38ms/st, max=67.66ms, nz=39) | ETA ~34.5m\n"}
+,{"stream_name":"stdout","time":19764.524227281,"data":"  [55/60] building_train_1/minneapolis_1 sd=17321 05_plus_l1b_aci            loss=0.02391 (-0.49%) (5.49ms/st, max=20.50ms, nz=39) | ETA ~28.7m\n"}
+,{"stream_name":"stdout","time":19880.745339372,"data":"  [56/60] building_train_1/minneapolis_1 sd=17321 06_plus_l1a_lag            loss=0.02402 (-0.04%) (5.71ms/st, max=26.85ms, nz=39) | ETA ~23.0m\n"}
+,{"stream_name":"stdout","time":20100.068940305,"data":"  [57/60] building_train_1/minneapolis_1 sd=17321 07_plus_l2ab_5k            loss=0.02400 (-0.13%) (5.35ms/st, max=22.10ms, nz=39) | ETA ~17.2m\n"}
+,{"stream_name":"stdout","time":20181.465203458,"data":"  [58/60] building_train_1/minneapolis_1 sd=17321 08_plus_hygiene_h1h2       loss=0.02400 (-0.14%) (5.34ms/st, max=26.53ms, nz=39) | ETA ~11.5m\n"}
+,{"stream_name":"stdout","time":20726.285525603,"data":"  [59/60] building_train_1/minneapolis_1 sd=17321 09_plus_h3_nightflush      loss=0.02403 (+0.00%) (3.93ms/st, max=17.12ms, nz=39) | ETA ~5.7m\n"}
+,{"stream_name":"stdout","time":20802.320993831,"data":"  [60/60] building_train_1/minneapolis_1 sd=17321 10_dirb_core_combo         loss=0.02641 (+9.90%) (4.81ms/st, max=39.54ms, nz=39) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":20803.603569146,"data":"Batch finished in 346.2m; failed=0\n"}
+,{"stream_name":"stdout","time":20803.672881036,"data":"\n"}
+,{"stream_name":"stdout","time":20803.67291765,"data":"================ PAIRED REPORT vs 02_phase_a_l1fix (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":20803.672925587,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":20803.672931594,"data":"01_nmindui_orig             6  1/0/ 5  0.01555    +0.59 [ +0.06, +0.63] 0.2188   +0.86   +0.28   3.58  23.95  0.000 100.0/21.6 14.85\n"}
+,{"stream_name":"stdout","time":20803.672937361,"data":"02_phase_a_l1fix            6  0/6/ 0  0.01545    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   5.59  31.81  0.019 99.9/24.3 18.55\n"}
+,{"stream_name":"stdout","time":20803.672943601,"data":"03_plus_l3a_v2_t1           6  0/0/ 6  0.01677    +8.52 [ +3.69, +9.82] 0.0312  +10.75  +10.97   6.72  62.87  0.032 99.9/20.6 17.14\n"}
+,{"stream_name":"stdout","time":20803.672949113,"data":"04_plus_l3a_v2_t2_277       6  0/0/ 6  0.01688    +9.23 [ +3.77,+10.69] 0.0312  +11.78   +9.02   7.02  75.58  0.030 100.0/20.4 17.30\n"}
+,{"stream_name":"stdout","time":20803.67295417,"data":"05_plus_l1b_aci             6  6/0/ 0  0.01538    -0.50 [ -1.08, -0.42] 0.0312   -0.38   +0.06   5.72  27.58  0.019 100.0/23.1 18.02\n"}
+,{"stream_name":"stdout","time":20803.672959595,"data":"06_plus_l1a_lag             6  4/1/ 1  0.01545    -0.01 [ -0.04, +0.21] 0.3750   +0.44   +0.03   5.97  28.88  0.019 99.8/23.6 19.26\n"}
+,{"stream_name":"stdout","time":20803.672977482,"data":"07_plus_l2ab_5k             6  4/2/ 0  0.01543    -0.15 [ -0.16, -0.03] 0.1250   +0.00   +0.03   5.60  29.83  0.020 100.0/23.8 18.33\n"}
+,{"stream_name":"stdout","time":20803.672982181,"data":"08_plus_hygiene_h1h2        6  6/0/ 0  0.01543    -0.18 [ -0.31, -0.17] 0.0312   -0.14   +0.01   5.60  36.92  0.020 100.0/23.7 18.24\n"}
+,{"stream_name":"stdout","time":20803.672986584,"data":"09_plus_h3_nightflush       6  3/3/ 0  0.01542    -0.20 [ -1.64, -0.06] 0.2500   +0.00   -0.00   5.35  34.05  0.019 99.9/26.2 17.79\n"}
+,{"stream_name":"stdout","time":20803.672991971,"data":"10_dirb_core_combo          6  0/0/ 6  0.01660    +7.41 [ +3.05, +8.72] 0.0312   +9.90  +10.40   6.57  61.32  0.032 99.9/19.1 16.28\n"}
+,{"stream_name":"stdout","time":20803.672996255,"data":"\n"}
+,{"stream_name":"stdout","time":20803.673021396,"data":"================ PAIRED REPORT vs 01_nmindui_orig (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":20803.673026128,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":20803.673033336,"data":"01_nmindui_orig             6  0/6/ 0  0.01555    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   3.58  23.95  0.000 100.0/21.6 14.85\n"}
+,{"stream_name":"stdout","time":20803.673038124,"data":"02_phase_a_l1fix            6  5/0/ 1  0.01545    -0.58 [ -0.62, -0.06] 0.2188   +0.18   -0.28   5.59  31.81  0.019 99.9/24.3 18.55\n"}
+,{"stream_name":"stdout","time":20803.673044464,"data":"03_plus_l3a_v2_t1           6  0/0/ 6  0.01677    +7.89 [ +3.63, +9.16] 0.0312   +9.95  +10.62   6.72  62.87  0.032 99.9/20.6 17.14\n"}
+,{"stream_name":"stdout","time":20803.673049678,"data":"04_plus_l3a_v2_t2_277       6  0/0/ 6  0.01688    +8.60 [ +3.72,+10.02] 0.0312  +10.83   +8.68   7.02  75.58  0.030 100.0/20.4 17.30\n"}
+,{"stream_name":"stdout","time":20803.673053811,"data":"05_plus_l1b_aci             6  6/0/ 0  0.01538    -1.07 [ -1.44, -0.64] 0.0312   -0.29   -0.23   5.72  27.58  0.019 100.0/23.1 18.02\n"}
+,{"stream_name":"stdout","time":20803.673057914,"data":"06_plus_l1a_lag             6  4/0/ 2  0.01545    -0.59 [ -0.62, +0.05] 0.6875   +0.20   -0.26   5.97  28.88  0.019 99.8/23.6 19.26\n"}
+,{"stream_name":"stdout","time":20803.673062578,"data":"07_plus_l2ab_5k             6  5/0/ 1  0.01543    -0.73 [ -0.73, -0.12] 0.2188   +0.05   -0.26   5.60  29.83  0.020 100.0/23.8 18.33\n"}
+,{"stream_name":"stdout","time":20803.673066856,"data":"08_plus_hygiene_h1h2        6  5/1/ 0  0.01543    -0.76 [ -0.82, -0.31] 0.0625   -0.01   -0.28   5.60  36.92  0.020 100.0/23.7 18.24\n"}
+,{"stream_name":"stdout","time":20803.67307117,"data":"09_plus_h3_nightflush       6  6/0/ 0  0.01542    -0.78 [ -1.95, -0.48] 0.0312   -0.24   -0.28   5.35  34.05  0.019 99.9/26.2 17.79\n"}
+,{"stream_name":"stdout","time":20803.67307535,"data":"10_dirb_core_combo          6  0/0/ 6  0.01660    +6.78 [ +3.01, +8.11] 0.0312   +8.95  +10.06   6.57  61.32  0.032 99.9/19.1 16.28\n"}
+,{"stream_name":"stdout","time":20803.673079564,"data":"Exported: nb8a_dirb_vs_phase_a_episodes.csv, nb8a_dirb_vs_phase_a_summary.csv, nb8a_dirb_vs_phase_a_summary.json, nb8a_dirb_vs_phase_a_table.tex\n"}
+,{"stream_name":"stdout","time":20803.678806299,"data":"Exported: nb8a_dirb_vs_nmindui_episodes.csv, nb8a_dirb_vs_nmindui_summary.csv, nb8a_dirb_vs_nmindui_summary.json, nb8a_dirb_vs_nmindui_table.tex\n"}
+,{"stream_name":"stderr","time":20809.268434258,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20809.268479412,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":20809.462377054,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":20809.462405896,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":20810.480821922,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":20810.582898663,"data":"[NbConvertApp] Writing 241204 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":20813.851095081,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":20814.550476867,"data":"[NbConvertApp] Writing 725107 bytes to __results__.html\n"}
+]

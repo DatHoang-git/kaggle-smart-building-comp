@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Direction B 3-Seed Occupancy Precision & 5K vs 7K Release Gate (3 Scenarios x 3 Seeds).}
+\label{tab:nb8b_occ_3seed}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Arm & Score $\downarrow$ & $\Delta$Score (\%) & 95\% CI (\%) & W/T/L & $p_{\text{sign}}$ & $\Delta$Comf (\%) & ms/step \\
+\midrule
+\texttt{02\_phase\_a\_l1fix} & 0.01728 & --- & --- & 0/9/0 & 1.0000 & +0.00\% & 5.45 \\
+\texttt{10\_dirb\_core\_5k} & 0.01859 & +7.58\% & [+2.95, +8.40]\% & 1/0/8 & 0.0391 & +11.00\% & 7.09 \\
+\texttt{13\_dirb\_core\_7k} & 0.01859 & +7.57\% & [+3.00, +8.37]\% & 1/0/8 & 0.0391 & +11.02\% & 7.11 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

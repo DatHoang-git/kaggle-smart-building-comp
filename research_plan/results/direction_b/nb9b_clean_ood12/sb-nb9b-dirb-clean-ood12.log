@@ -1,0 +1,43 @@
+[{"stream_name":"stderr","time":7.835067938,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.835137532,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.835145336,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.835150055,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.57081794,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.570852441,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.570858617,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.570863777,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.738664727,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":10.738721787,"data":"OUT_DIR=/kaggle/working/nb9b_dirb_clean_ood12_out\n"}
+,{"stream_name":"stdout","time":10.884036786,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb9b_dirb_clean_ood12_out/src\n"}
+,{"stream_name":"stderr","time":11.341839295,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":11.342603294,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":11.342620024,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":11.342625874,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.342629831,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":11.342634841,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":11.342639532,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.342643858,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":11.342648635,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":11.342653021,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":11.342657467,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":11.342661954,"data":"Exception encountered at \"In [3]\":\n"}
+,{"stream_name":"stderr","time":11.342666221,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":11.342670841,"data":"TypeError                                 Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":11.342675192,"data":"/tmp/ipykernel_16/208356436.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":11.342679892,"data":"      1 # ===================== CELL 3: OOD-12 SCENARIOS \u0026 ARMS =====================\n"}
+,{"stream_name":"stderr","time":11.342706348,"data":"----\u003e 2 SCENARIOS, SCEN_DIRS, SCEN_META = H.build_ood12_scenarios(ROOT, OUT_DIR, n_target=2 if SMOKE else 12)\n"}
+,{"stream_name":"stderr","time":11.342711675,"data":"      3 ARMS = [\"14_dirb_core_clean\", \"15_dirb_full_clean\"]\n"}
+,{"stream_name":"stderr","time":11.342716722,"data":"      4 BASE_ARM = \"14_dirb_core_clean\"\n"}
+,{"stream_name":"stderr","time":11.342721372,"data":"      5 OCC_SEED = 17321\n"}
+,{"stream_name":"stderr","time":11.342726127,"data":"\n"}
+,{"stream_name":"stderr","time":11.342730827,"data":"TypeError: build_ood12_scenarios() got an unexpected keyword argument 'n_target'\n"}
+,{"stream_name":"stderr","time":11.342734146,"data":"\n"}
+,{"stream_name":"stderr","time":14.290241118,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14.290277691,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14.464255172,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14.46428374,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15.386690978,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":15.487396893,"data":"[NbConvertApp] Writing 233379 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":18.794615482,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":19.495571209,"data":"[NbConvertApp] Writing 722586 bytes to __results__.html\n"}
+]

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Direction B Wave 1 Standalone Ablation vs nmindui\_orig (NB4-6, 30d).}
+\label{tab:nb8a_dirb_vs_nm}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Arm & Score $\downarrow$ & $\Delta$Score (\%) & 95\% CI (\%) & W/T/L & $p_{\text{sign}}$ & $\Delta$Comf (\%) & ms/step \\
+\midrule
+\texttt{01\_nmindui\_orig} & 0.01555 & --- & --- & 0/6/0 & 1.0000 & +0.00\% & 3.58 \\
+\texttt{02\_phase\_a\_l1fix} & 0.01545 & -0.58\% & [-0.62, -0.06]\% & 5/0/1 & 0.2188 & -0.28\% & 5.59 \\
+\texttt{03\_plus\_l3a\_v2\_t1} & 0.01677 & +7.89\% & [+3.63, +9.16]\% & 0/0/6 & 0.0312 & +10.62\% & 6.72 \\
+\texttt{04\_plus\_l3a\_v2\_t2\_277} & 0.01688 & +8.60\% & [+3.72, +10.02]\% & 0/0/6 & 0.0312 & +8.68\% & 7.02 \\
+\texttt{05\_plus\_l1b\_aci} & 0.01538 & -1.07\% & [-1.44, -0.64]\% & 6/0/0 & 0.0312 & -0.23\% & 5.72 \\
+\texttt{06\_plus\_l1a\_lag} & 0.01545 & -0.59\% & [-0.62, +0.05]\% & 4/0/2 & 0.6875 & -0.26\% & 5.97 \\
+\texttt{07\_plus\_l2ab\_5k} & 0.01543 & -0.73\% & [-0.73, -0.12]\% & 5/0/1 & 0.2188 & -0.26\% & 5.60 \\
+\texttt{08\_plus\_hygiene\_h1h2} & 0.01543 & -0.76\% & [-0.82, -0.31]\% & 5/1/0 & 0.0625 & -0.28\% & 5.60 \\
+\texttt{09\_plus\_h3\_nightflush} & 0.01542 & -0.78\% & [-1.95, -0.48]\% & 6/0/0 & 0.0312 & -0.28\% & 5.35 \\
+\texttt{10\_dirb\_core\_combo} & 0.01660 & +6.78\% & [+3.01, +8.11]\% & 0/0/6 & 0.0312 & +10.06\% & 6.57 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
