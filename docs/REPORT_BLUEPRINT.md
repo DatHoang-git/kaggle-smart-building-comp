@@ -6,13 +6,15 @@ Tài liệu này khóa chặt cấu trúc báo cáo cuối kỳ môn `INT3405E1`
 
 ## 1. Bốn Nguyên Tắc Bất Biến Của Báo Cáo
 
-1. **Một đóng góp kiến trúc hợp nhất duy nhất (Single Unified Architectural Novelty):**
-   - **Kiến trúc Quan sát Kép Tách rời thích nghi quy mô (Scale-Adaptive Decoupled Dual-Observer Architecture)** trên nền bộ phân bổ cân bằng nhiệt dạng đóng:
-     - *(A) Nhánh Điều khiển:* Mô hình 2 trạng thái (**Scale-Adaptive MAP-RLS + Bộ lọc Kalman 2x2**) kết hợp **Online Prequential Bayesian Model Averaging (`BMA(M2, M3)`)** để dung hòa đánh đổi Bias-Variance theo quy mô phòng.
-     - *(B) Nhánh Cảm nhận Rời phòng:* Kiến trúc **Tách rời Bộ quan sát (Decoupled Dual-Observer)** dẫn xuất từ phát hiện **Hấp thụ Trạng thái / Che khuất Phần dư (State-Absorption / Innovation Masking)**, giữ nhánh `M2` có độ cứng vật lý cao chạy song song chỉ để cung cấp phần dư SNR cao cho cơ chế quy gán rời phòng chặt.
-2. **Đặt đúng vị trí cho nội dung phụ trợ (Không tô vẽ thành novelty chính):**
-   - *Saturation Trap & Reward Misalignment:* Chỉ giữ làm một tiểu mục ngắn trong **Section 7.1 (Error Analysis)** để giải thích giới hạn vật lý khi công suất sưởi bão hòa; toàn bộ chi tiết thuật toán lập lịch phục hồi bisection (Pillar 3) đẩy xuống **Appendix C**.
-   - *Giao thức Đánh giá Hai chân (Public LB + Bộ OOD có kiểm soát + Sàn nhiễu `A0`):* Là **Evaluation Protocol** ở Section 5, không gắn nhãn là đóng góp thuật toán mới.
+1. **Một đóng góp kiến trúc hợp nhất duy nhất (Single Unified Architectural Novelty - Direction B Clean 3-Pillar Architecture):**
+   - **Kiến trúc Nhận dạng Chọn kênh - Conformal - Quan sát Kép Tách rời** trên nền bộ phân bổ cân bằng nhiệt dạng đóng (**0 tham số CMA-ES**):
+     - *(A) Trụ 1A - Nhận dạng Chọn kênh & Online BMA:* **Joseph-Form Selective-Channel MAP-RLS** (khóa mặt nạ kênh kích thích + cửa sổ chuyển chế độ `6` bước, `0.0` trôi đêm và bất biến PSD) + Bộ lọc Kalman 2x2 + **Online Prequential BMA** trộn trong miền vật lý giải đánh đổi Bias-Variance phòng nhỏ/lớn.
+     - *(B) Trụ 1B - Biên Bất định Phi tham số:* **Online Adaptive Conformal Margin (ACI)** bất đối xứng cập nhật riêng trên bước có người chưa nhả phòng + sàn phương sai BMA + bước nhảy phụ tải $70\text{ W}$ có hướng sáng/chiều.
+     - *(C) Trụ 2 - Cảm nhận Biến ẩn Tách rời:* **Decoupled Dual-Observer** giữ nhánh vật lý cứng `m2_slow` độc lập (triệt tiêu State-Absorption / Innovation Masking) + **Kiểm định Ngày lễ Nhị thức Chính xác** (`[6, 36]`) + **Giải phóng phòng sát điểm gãy bậc hai $5.0\text{ K}$**.
+     - *(D) Lớp tách riêng trong bảng Ablation:* **Attributed Physics Hygiene** (`H1` trọng số điện $2.20$, `H2` ngắt bước biên `18:55`, `H3` xả lạnh ban đêm có kiểm soát theo từng phòng).
+2. **Đặt đúng vị trí cho nội dung phụ trợ & kết quả âm (Không tô vẽ thành novelty chính):**
+   - *Saturation Trap, bác bỏ Nhiệt trễ ngoại sinh ($u_{t-1}$) & giới hạn Khởi động muộn:* Giữ làm **Section 7.1 (Error Analysis & Negative Findings)**; toàn bộ chi tiết thử nghiệm khởi động muộn đẩy xuống **Appendix C**.
+   - *Giao thức Đánh giá Hai chân (Public LB + `OOD-12` + `Stress-6` + Đa seed hiện diện + Sàn nhiễu `A0`):* Là **Evaluation Protocol** ở Section 5, không gắn nhãn là đóng góp thuật toán mới.
 3. **Ranh giới tuyệt đối giữa Thân bài và Phụ lục (Main Body vs Appendix Rule):**
    - **Thân bài chính** viết bằng văn phong học thuật trừu tượng, mạch lạc: **TUYỆT ĐỐI KHÔNG** đưa tên file (`.py`, `.ipynb`, `.csv`), tên script, cờ CLI, tên hàm nội bộ hay tên trường telemetry thô (`num_occupants`, `comfort_mode_now`, `building_0502`, `07_plus_p2_occ`...) vào thân bài. Thay bằng thuật ngữ tường minh (ví dụ: *tổng số người hiện diện toàn tòa nhà*, *cờ chế độ tiện nghi theo lịch*, *tòa nhà tổ hợp chưa từng thấy*, *kiến trúc đề xuất Dual-Observer BMA*).
    - **Phụ lục (Appendix)** lưu toàn bộ chi tiết triển khai kỹ thuật, siêu tham số, giải phẫu 23 hằng số CMA-ES, toàn bộ mạch tiến hóa trên nền `v6` (`H2`, `V27a`, `V30 OptStart`) và **Sổ Kết quả Âm** (`V16/V24 ES`, `V25` thả mềm, Plackett-Burman, `ret_flow`, `rls_ff`, `bias_res_clip`, nhánh tuân thủ `>= 277 K`).
