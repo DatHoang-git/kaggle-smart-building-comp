@@ -62,6 +62,15 @@ OOD12_CLIMATES = [
     "singapore_7",
 ] * 2
 
+STRESS6_CLIMATES = [
+    "fairbanks_1",
+    "minneapolis_1",
+    "denver_2",
+    "atlanta_2",
+    "phoenix_5",
+    "singapore_7",
+]
+
 NB4_6_SCENARIOS = [
     "building_train_1/fairbanks_1",
     "building_train_4/denver_2",
@@ -85,6 +94,81 @@ def _get_ev(root):
     return _EV[root_str]
 
 
+def _load_regime_diag_class():
+    from regime_hbd import TunedPolicy
+
+    class RegimeHBDWithOccDiag(TunedPolicy):
+        """Non-invasive diagnostic wrapper over TunedPolicy (verbatim alifeofavibecoder)
+        recording occupancy SNR and release mask without altering any control action.
+        """
+
+        def reset(self):
+            super().reset()
+            n = self.nz
+            self._occ_spread_sum = 0.0
+            self._occ_spread_n = 0
+            self._occ_snr_ratio_sum = 0.0
+            self._occ_snr_ratio_n = 0
+            self.last_release_active = False
+            self.last_released_mask = np.zeros(n, dtype=bool)
+            self.last_comfort_now = True
+
+        def _sense(self, obs):
+            prev_c1, prev_c2 = self.count_1, self.count_2
+            super()._sense(obs)
+            if (
+                not self.sense_dead
+                and self.count_col is not None
+                and prev_c1 is not None
+                and prev_c2 is not None
+                and prev_c1 != prev_c2
+                and self.innovation is not None
+                and self.sensitivity is not None
+            ):
+                change = prev_c1 - prev_c2
+                raw = math.copysign(1.0, change) * self.innovation / (self.PERSON_W * self.sensitivity)
+                surprise = raw - np.median(raw)
+                for group in self.members:
+                    if group.size >= 4:
+                        surprise[group] = raw[group] - np.median(raw[group])
+                spread = 1.4826 * float(np.median(np.abs(surprise)))
+                self._occ_spread_sum += spread
+                self._occ_spread_n += 1
+                if round(abs(change)) == 1 and self.nz >= 3:
+                    best = float(np.max(surprise))
+                    self._occ_snr_ratio_sum += best / max(spread, 1e-6)
+                    self._occ_snr_ratio_n += 1
+
+        def _targets(self, obs, estimate, hour, day):
+            low, high, now, engaged = super()._targets(obs, estimate, hour, day)
+            self.last_comfort_now = bool(now)
+            self.last_release_active = bool(
+                now
+                and engaged
+                and self.OCC_ENABLED
+                and (not self.sense_dead)
+                and (not self.day_off)
+                and self.leaving
+                and self.released.any()
+            )
+            self.last_released_mask = (
+                self.released.copy() if self.last_release_active else np.zeros(self.nz, dtype=bool)
+            )
+            return low, high, now, engaged
+
+        def experiment_diagnostics(self):
+            out = super().experiment_diagnostics()
+            out["occ_mean_spread"] = (
+                float(self._occ_spread_sum / self._occ_spread_n) if self._occ_spread_n else 0.0
+            )
+            out["occ_mean_snr_ratio"] = (
+                float(self._occ_snr_ratio_sum / self._occ_snr_ratio_n) if self._occ_snr_ratio_n else 0.0
+            )
+            return out
+
+    return RegimeHBDWithOccDiag
+
+
 def make_policy(arm_name, meta, action_spec):
     """Canonical Direction B policy factory. Always enables occupancy and wraps with SafePolicyWrapper."""
     from direction_b_policy import DirectionBPolicy
@@ -106,6 +190,9 @@ def make_policy(arm_name, meta, action_spec):
         inner = ScaleAdaptive2StatePolicy(
             meta, action_spec, observer_mode="m2_only", occ_enabled=True, occ_innov_source="m2", legacy_v1=False
         )
+    elif name == "04_alifeofavibecoder":
+        RegimeDiag = _load_regime_diag_class()
+        inner = RegimeDiag(meta, action_spec)
     elif name == "02_bma_v2_fixed":
         inner = ScaleAdaptive2StatePolicy(
             meta, action_spec, observer_mode="bma_2state", occ_enabled=True, occ_innov_source="m2", legacy_v1=False
@@ -549,6 +636,162 @@ def build_ood12_scenarios(root, out_dir, min_zones=20, max_zones=65, seed_start=
 
     if len(manifest) != 12:
         raise RuntimeError(f"Only collected {len(manifest)}/12 OOD-12 buildings in range({seed_start}, {seed_end})")
+
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return scenarios, scen_dirs, scen_meta, manifest
+
+
+def build_stress6_scenarios(
+    root,
+    out_dir,
+    seed_start=801,
+    seed_end=860,
+    small_max=26,
+    large_min=65,
+    large_max=88,
+):
+    """Deterministic Stress-6 extreme-scale unseen building registry (seeds 801..859, disjoint from OOD-12 701..724).
+
+    Collects 3 compact buildings (8 <= nz <= small_max) and 3 large buildings (large_min <= nz <= large_max),
+    interleaved across all 6 climates for balanced runtime and cold/hot x small/large coverage.
+    Falls back deterministically to the most extreme valid buildings (8 <= nz <= large_max) if a bucket has < 3.
+    Identical across nb10a_p1 and nb10a_p2 for exact 1:1 cross-kernel pairing.
+    """
+    out_dir = Path(out_dir)
+    gen_bld_dir = out_dir / "gen_stress6_buildings"
+    gen_scen_dir = out_dir / "gen_stress6_scenarios"
+    probe_dir = out_dir / "_probe_stress6"
+    gen_bld_dir.mkdir(parents=True, exist_ok=True)
+    gen_scen_dir.mkdir(parents=True, exist_ok=True)
+    probe_dir.mkdir(parents=True, exist_ok=True)
+
+    manifest_path = out_dir / "stress6_manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if len(manifest) == 6 and all((Path(item["scen_dir"]) / "config.gin").exists() for item in manifest):
+            scenarios = [item["scenario"] for item in manifest]
+            scen_dirs = {item["scenario"]: Path(item["scen_dir"]) for item in manifest}
+            scen_meta = {
+                item["scenario"]: {
+                    "nz": item["nz"],
+                    "n_ahu": item["n_ahu"],
+                    "yaml_sha256": item["yaml_sha256"],
+                    "seed": item["seed"],
+                    "bucket": item.get("bucket", "stress"),
+                }
+                for item in manifest
+            }
+            return scenarios, scen_dirs, scen_meta, manifest
+
+    cwd_bak = os.getcwd()
+    small_cand = []
+    large_cand = []
+    all_valid = []
+    try:
+        os.chdir(root)
+        from smart_buildings.run_floor_generator import main as gen_floor_main
+        from smart_buildings.smart_control.utils.scenario_generator import (
+            generate_scenario_from_config,
+            load_scenario_from_parts,
+        )
+
+        for seed in range(int(seed_start), int(seed_end)):
+            if len(small_cand) >= 3 and len(large_cand) >= 3:
+                break
+            try:
+                os.chdir(root)
+                bld_yaml = gen_bld_dir / f"building_{seed:04d}.yaml"
+                if not bld_yaml.exists():
+                    try:
+                        gen_floor_main(["--seeds", str(seed), "--no-pdf", "--output-dir", str(gen_bld_dir)])
+                    except SystemExit as se:
+                        print(f"  [Stress-6 skip-gen] seed={seed} exited code={se.code}", flush=True)
+                        continue
+                if not bld_yaml.exists():
+                    continue
+                nz, na = _probe_building_nz_and_na(root, bld_yaml, probe_dir)
+                if not (8 <= nz <= int(large_max)):
+                    print(f"  [Stress-6 skip] seed={seed} nz={nz} outside [8, {large_max}]", flush=True)
+                    continue
+                rec = {"seed": int(seed), "nz": int(nz), "n_ahu": int(na), "bld_yaml": bld_yaml}
+                all_valid.append(rec)
+                if nz <= int(small_max) and len(small_cand) < 3:
+                    rec_copy = dict(rec, bucket="small")
+                    small_cand.append(rec_copy)
+                    print(f"  [Stress-6 small {len(small_cand)}/3] seed={seed} nz={nz} na={na}", flush=True)
+                elif nz >= int(large_min) and len(large_cand) < 3:
+                    rec_copy = dict(rec, bucket="large")
+                    large_cand.append(rec_copy)
+                    print(f"  [Stress-6 large {len(large_cand)}/3] seed={seed} nz={nz} na={na}", flush=True)
+            except Exception as e:
+                print(f"  [Stress-6 err] seed={seed}: {e}", flush=True)
+                continue
+
+        picked_seeds = {r["seed"] for r in small_cand} | {r["seed"] for r in large_cand}
+        rem = [r for r in all_valid if r["seed"] not in picked_seeds]
+        rem.sort(key=lambda r: (-abs(r["nz"] - 42), r["seed"]))
+        while len(small_cand) < 3 and rem:
+            small_cand.append(dict(rem.pop(0), bucket="fallback_extreme"))
+        while len(large_cand) < 3 and rem:
+            large_cand.append(dict(rem.pop(0), bucket="fallback_extreme"))
+
+        # Interleave small/large across the 6 climates for balanced runtime and climate x scale coverage
+        ordered = []
+        for i in range(3):
+            if i < len(small_cand):
+                ordered.append(small_cand[i])
+            if i < len(large_cand):
+                ordered.append(large_cand[i])
+        if len(ordered) != 6:
+            raise RuntimeError(f"Only collected {len(ordered)}/6 Stress-6 buildings in range({seed_start}, {seed_end})")
+
+        manifest = []
+        scenarios = []
+        scen_dirs = {}
+        scen_meta = {}
+        for idx, rec in enumerate(ordered):
+            seed = rec["seed"]
+            nz = rec["nz"]
+            na = rec["n_ahu"]
+            bld_yaml = rec["bld_yaml"]
+            weather = STRESS6_CLIMATES[idx]
+            os.chdir(root)
+            cfg = load_scenario_from_parts(str(bld_yaml), weather, output_base_dir=str(gen_scen_dir))
+            r = generate_scenario_from_config(cfg)
+            sdir = Path(r["output_dir"]).resolve()
+            if not (sdir / "config.gin").exists():
+                raise RuntimeError(f"Stress-6 missing config.gin for seed={seed}/{weather}")
+            yaml_sha = hashlib.sha256(bld_yaml.read_bytes()).hexdigest()[:12]
+            scen_name = f"building_{seed:04d}/{weather}"
+            entry = {
+                "index": idx,
+                "seed": int(seed),
+                "building": f"building_{seed:04d}",
+                "weather": weather,
+                "scenario": scen_name,
+                "nz": int(nz),
+                "n_ahu": int(na),
+                "bucket": rec["bucket"],
+                "yaml_sha256": yaml_sha,
+                "scen_dir": str(sdir),
+            }
+            manifest.append(entry)
+            scenarios.append(scen_name)
+            scen_dirs[scen_name] = sdir
+            scen_meta[scen_name] = {
+                "nz": int(nz),
+                "n_ahu": int(na),
+                "yaml_sha256": yaml_sha,
+                "seed": int(seed),
+                "bucket": rec["bucket"],
+            }
+            print(
+                f"  [Stress-6 {idx+1}/6] {scen_name:28s} nz={nz:2d} na={na:2d} ({rec['bucket']}) sha={yaml_sha}",
+                flush=True,
+            )
+    finally:
+        os.chdir(cwd_bak)
+        shutil.rmtree(probe_dir, ignore_errors=True)
 
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return scenarios, scen_dirs, scen_meta, manifest
@@ -2140,16 +2383,17 @@ H.export_results(
 
 def build_nb9b_clean_ood12() -> dict:
     md = (
-        "# NB9b: Direction B — Definitive Clean OOD-12 Confirmation (24 Episodes, ~5.5h)\n\n"
+        "# NB9b: Direction B — Definitive Clean OOD-12 Full Stack (`15_dirb_full_clean`, 12 Episodes, ~2.3h)\n\n"
         "- Scenarios: EXACT IDENTICAL `OOD-12` 30-day registry as Phase A `nb6a/nb6b/nb6c/nb6d`\n"
-        "- Arms (2 x 12 = 24 eps): `14_dirb_core_clean` (Core ML/Control) & `15_dirb_full_clean` (Core + H1/H2/H3 Hygiene), 0 L3a, 0 CMA-ES"
+        "- Arm (1 x 12 = 12 eps): `15_dirb_full_clean` (Core + H1/H2/H3 Hygiene, 0 L3a, 0 CMA-ES)\n"
+        "- Paired 1:1 offline against `nb6a/b/c/d` (`01_nmindui_orig`, `02_a0_null_001pa`, `03_bma_v2_fixed`, `04_alifeofavibecoder`) and `nb9c` (`14_dirb_core_clean`)."
     )
     c3 = '''# ===================== CELL 3: OOD-12 SCENARIOS & ARMS =====================
-SCENARIOS, SCEN_DIRS, SCEN_META = H.build_ood12_scenarios(ROOT, OUT_DIR)
+SCENARIOS, SCEN_DIRS, SCEN_META, OOD12_MANIFEST = H.build_ood12_scenarios(ROOT, OUT_DIR)
 if SMOKE:
     SCENARIOS = SCENARIOS[:2]
-ARMS = ["14_dirb_core_clean", "15_dirb_full_clean"]
-BASE_ARM = "14_dirb_core_clean"
+ARMS = ["15_dirb_full_clean"]
+BASE_ARM = "15_dirb_full_clean"
 OCC_SEED = 17321
 JOBS = [(s, arm, OCC_SEED, STEPS) for s in SCENARIOS for arm in ARMS]
 print(f"OOD-12 Scenarios ({len(SCENARIOS)}): {SCENARIOS}")
@@ -2176,7 +2420,7 @@ H.export_results(
     DONE,
     ROWS,
     BASE_ARM,
-    caption="Direction B Clean Definitive OOD-12 Confirmation (Core vs Full, 0 L3a, 0 CMA-ES).",
+    caption=r"Direction B Full Clean Stack on OOD-12 (15\\_dirb\\_full\\_clean, 0 L3a, 0 CMA-ES).",
     label="tab:nb9b_dirb_clean_ood12",
 )
 '''
@@ -2184,6 +2428,249 @@ H.export_results(
         [
             make_md_cell(md),
             make_code_cell(bootstrap_cell("nb9b_dirb_clean_ood12_out", default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_nb9c_core_ood12() -> dict:
+    md = (
+        "# NB9c: Direction B — Definitive Clean OOD-12 Pure ML/Control Core (`14_dirb_core_clean`, 12 Episodes, ~2.3h)\n\n"
+        "- Scenarios: EXACT IDENTICAL `OOD-12` 30-day registry as Phase A `nb6a/nb6b/nb6c/nb6d` and `nb9b`\n"
+        "- Arm (1 x 12 = 12 eps): `14_dirb_core_clean` (Pure Core ML/Control: L1-Fix + BMA + L1b ACI + L2ab 5K + m2_slow, 0 Hygiene, 0 L3a, 0 CMA-ES)"
+    )
+    c3 = '''# ===================== CELL 3: OOD-12 SCENARIOS & ARMS =====================
+SCENARIOS, SCEN_DIRS, SCEN_META, OOD12_MANIFEST = H.build_ood12_scenarios(ROOT, OUT_DIR)
+if SMOKE:
+    SCENARIOS = SCENARIOS[:2]
+ARMS = ["14_dirb_core_clean"]
+BASE_ARM = "14_dirb_core_clean"
+OCC_SEED = 17321
+JOBS = [(s, arm, OCC_SEED, STEPS) for s in SCENARIOS for arm in ARMS]
+print(f"OOD-12 Scenarios ({len(SCENARIOS)}): {SCENARIOS}")
+print(f"Total jobs: {len(JOBS)}")
+'''
+    c4 = '''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "nb9c_dirb_core_ood12_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant=BASE_ARM,
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+PAIR_KEYS = [(s, OCC_SEED) for s in SCENARIOS]
+ROWS = H.summarize_paired(DONE, PAIR_KEYS, ARMS, BASE_ARM, STEPS)
+H.export_results(
+    OUT_DIR,
+    "nb9c_dirb_core_ood12",
+    DONE,
+    ROWS,
+    BASE_ARM,
+    caption=r"Direction B Pure ML/Control Core on OOD-12 (14\\_dirb\\_core\\_clean, 0 Hygiene, 0 L3a, 0 CMA-ES).",
+    label="tab:nb9c_dirb_core_ood12",
+)
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell("nb9c_dirb_core_ood12_out", default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_nb10a_final_gates_p1() -> dict:
+    md = (
+        "# NB10a Part 1: Final Report Gates — 3-Seed Occupancy + Stress-6 First Half (15 Episodes, ~2.5h)\n\n"
+        "- **Block 1 (3-Seed Occupancy Precision Gate, 9 eps):** `{fairbanks_1, denver_2, singapore_7}` x "
+        "seeds `(17321, 2026, 99991)` on `15_dirb_full_clean` (`>= 99.8%` precision gate, paired against `nb5b`/`nb8b`).\n"
+        "- **Block 2 (Stress-6 First 3 Extreme-Scale Unseen Buildings, 6 eps):** `STRESS_SCENS[:3]` x "
+        "`{01_nmindui_orig, 15_dirb_full_clean}` (paired 1:1 with `nb10a_p2` on `dusk0068`)."
+    )
+    c3 = '''# ===================== CELL 3: SCENARIOS & JOBS =====================
+import hashlib as _hl
+
+SCEN_DIRS = {}
+SCEN_META = {}
+
+# Block 1: 3-Seed Occupancy Precision Gate on 15_dirb_full_clean
+OCC_SCENS = [
+    "building_train_1/fairbanks_1",
+    "building_train_4/denver_2",
+    "building_train_8/singapore_7",
+]
+if SMOKE:
+    OCC_SCENS = OCC_SCENS[:2]
+
+for s in OCC_SCENS:
+    SCEN_DIRS[s] = H.resolve_shipped_scenario_dir(ROOT, s)
+    b = s.split("/")[0]
+    byaml = Path(ROOT) / "smart_buildings" / "buildings" / f"{b}.yaml"
+    SCEN_META[s] = {
+        "nz": 54 if "train_4" in b else 35,
+        "yaml_sha256": _hl.sha256(byaml.read_bytes()).hexdigest()[:12] if byaml.exists() else "shipped",
+    }
+
+SEEDS = [17321, 2026, 99991] if not SMOKE else [17321]
+
+# Block 2: Deterministic Stress-6 (first 3 scenarios)
+STRESS_ALL, stress_dirs, stress_meta, STRESS6_MANIFEST = H.build_stress6_scenarios(ROOT, OUT_DIR)
+STRESS_P1 = STRESS_ALL[:3] if not SMOKE else STRESS_ALL[:1]
+for s in STRESS_P1:
+    SCEN_DIRS[s] = stress_dirs[s]
+    SCEN_META[s] = stress_meta[s]
+
+JOBS = []
+for s in OCC_SCENS:
+    for sd in SEEDS:
+        JOBS.append((s, "15_dirb_full_clean", sd, STEPS))
+for s in STRESS_P1:
+    for arm in ("01_nmindui_orig", "15_dirb_full_clean"):
+        JOBS.append((s, arm, 17321, STEPS))
+
+print(f"Block 1 (3-seed occ): {len(OCC_SCENS)*len(SEEDS)} jobs | Block 2 (Stress-6 P1): {len(STRESS_P1)*2} jobs | Total: {len(JOBS)}")
+print(f"Stress-6 All (6): {STRESS_ALL}")
+print(f"Stress-6 P1  ({len(STRESS_P1)}): {STRESS_P1}")
+'''
+    c4 = '''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "nb10a_p1_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant="01_nmindui_orig",
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+
+print("\\n--- BLOCK 1: 3-SEED OCCUPANCY PRECISION GATE (15_dirb_full_clean) ---")
+OCC_KEYS = [(s, sd) for s in OCC_SCENS for sd in SEEDS]
+ROWS_OCC = H.summarize_paired(DONE, OCC_KEYS, ["15_dirb_full_clean"], "15_dirb_full_clean", STEPS)
+for row in ROWS_OCC:
+    prec = row["gt_precision_pct"]
+    ok = (not np.isnan(prec)) and (prec >= 99.8)
+    print(
+        f"  [OCC GATE] {row['variant']:22s}: precision={prec:.3f}% "
+        f"(TP={row['gt_rel_tp']}, FP={row['gt_rel_fp']}, tot={row['gt_rel_tot']}) | PASS(>=99.8%)={ok}"
+    )
+H.export_results(
+    OUT_DIR,
+    "nb10a_p1_occ3seed",
+    DONE,
+    ROWS_OCC,
+    "15_dirb_full_clean",
+    caption="Direction B Final Clean Stack 3-Seed Occupancy Precision Gate (3 Scenarios x 3 Seeds).",
+    label="tab:nb10a_p1_occ3seed",
+)
+
+print("\\n--- BLOCK 2: STRESS-6 PART 1 (01_nmindui_orig vs 15_dirb_full_clean) ---")
+STRESS_KEYS_P1 = [(s, 17321) for s in STRESS_P1]
+ROWS_S1 = H.summarize_paired(DONE, STRESS_KEYS_P1, ["01_nmindui_orig", "15_dirb_full_clean"], "01_nmindui_orig", STEPS)
+H.export_results(
+    OUT_DIR,
+    "nb10a_p1_stress3",
+    DONE,
+    ROWS_S1,
+    "01_nmindui_orig",
+    caption="Direction B Stress-6 Part 1 (First 3 Extreme-Scale Unseen Buildings, 30d).",
+    label="tab:nb10a_p1_stress3",
+)
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell("nb10a_p1_out", default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_nb10a_final_gates_p2() -> dict:
+    md = (
+        "# NB10a Part 2: Final Report Gates — Stress-6 Second Half + alifeofavibecoder Baseline (12 Episodes, ~2.8h)\n\n"
+        "- **Block 1 (`04_alifeofavibecoder` on ALL 6 Stress-6 scenarios, 6 eps):** 1:1 identical `stress6_manifest.json` as Part 1.\n"
+        "- **Block 2 (Stress-6 Last 3 scenarios, 6 eps):** `STRESS_SCENS[3:]` x `{01_nmindui_orig, 15_dirb_full_clean}`.\n"
+        "- Combined with `nb10a_p1` gives full 18-episode Stress-6 (`01_nmindui_orig` vs `04_alifeofavibecoder` vs `15_dirb_full_clean`)."
+    )
+    c3 = '''# ===================== CELL 3: STRESS-6 SCENARIOS & JOBS =====================
+STRESS_ALL, SCEN_DIRS, SCEN_META, STRESS6_MANIFEST = H.build_stress6_scenarios(ROOT, OUT_DIR)
+if SMOKE:
+    STRESS_ALIFE = STRESS_ALL[:1]
+    STRESS_P2 = STRESS_ALL[:1]
+else:
+    STRESS_ALIFE = STRESS_ALL
+    STRESS_P2 = STRESS_ALL[3:]
+
+JOBS = []
+for s in STRESS_ALIFE:
+    JOBS.append((s, "04_alifeofavibecoder", 17321, STEPS))
+for s in STRESS_P2:
+    for arm in ("01_nmindui_orig", "15_dirb_full_clean"):
+        JOBS.append((s, arm, 17321, STEPS))
+
+print(f"Stress-6 All ({len(STRESS_ALL)}): {STRESS_ALL}")
+print(f"Block 1 (alife x {len(STRESS_ALIFE)}) + Block 2 (nmindui+dirb x {len(STRESS_P2)}) = {len(JOBS)} jobs")
+'''
+    c4 = '''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "nb10a_p2_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant="01_nmindui_orig",
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+
+print("\\n--- BLOCK 1: 04_alifeofavibecoder ON ALL 6 STRESS-6 BUILDINGS ---")
+KEYS_ALIFE = [(s, 17321) for s in STRESS_ALIFE]
+ROWS_ALIFE = H.summarize_paired(DONE, KEYS_ALIFE, ["04_alifeofavibecoder"], "04_alifeofavibecoder", STEPS)
+H.export_results(
+    OUT_DIR,
+    "nb10a_p2_stress_alife6",
+    DONE,
+    ROWS_ALIFE,
+    "04_alifeofavibecoder",
+    caption="alifeofavibecoder Baseline on Full Stress-6 Extreme-Scale Unseen Buildings (30d).",
+    label="tab:nb10a_p2_stress_alife6",
+)
+
+print("\\n--- BLOCK 2: STRESS-6 PART 2 PAIRED (01_nmindui_orig vs 04_alifeofavibecoder vs 15_dirb_full_clean) ---")
+KEYS_P2 = [(s, 17321) for s in STRESS_P2]
+ROWS_P2 = H.summarize_paired(
+    DONE, KEYS_P2, ["01_nmindui_orig", "04_alifeofavibecoder", "15_dirb_full_clean"], "01_nmindui_orig", STEPS
+)
+H.export_results(
+    OUT_DIR,
+    "nb10a_p2_stress3",
+    DONE,
+    ROWS_P2,
+    "01_nmindui_orig",
+    caption="Direction B Stress-6 Part 2 (Last 3 Extreme-Scale Unseen Buildings, 30d).",
+    label="tab:nb10a_p2_stress3",
+)
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell("nb10a_p2_out", default_steps=8640, default_budget_h="7.5")),
             make_code_cell(embed_cell()),
             make_code_cell(c3),
             make_code_cell(c4),
@@ -2321,6 +2808,27 @@ SPECS = [
         "dathoang2006/sb-nb9b-dirb-clean-ood12",
         "sb-nb9b-dirb-clean-ood12",
         build_nb9b_clean_ood12(),
+    ),
+    (
+        "nb9c_dirb_core_ood12.ipynb",
+        "dirb_core_ood12",
+        "dathoang2006/sb-nb9c-dirb-core-ood12",
+        "sb-nb9c-dirb-core-ood12",
+        build_nb9c_core_ood12(),
+    ),
+    (
+        "nb10a_dirb_final_gates_p1.ipynb",
+        "dirb_final_gates_p1",
+        "dathoang2006/sb-nb10a-dirb-final-gates-p1",
+        "sb-nb10a-dirb-final-gates-p1",
+        build_nb10a_final_gates_p1(),
+    ),
+    (
+        "nb10a_dirb_final_gates_p2.ipynb",
+        "dirb_final_gates_p2_dusk",
+        "dusk0068/sb-nb10a-dirb-final-gates-p2",
+        "sb-nb10a-dirb-final-gates-p2",
+        build_nb10a_final_gates_p2(),
     ),
     (
         "nb_sub_regime_bma_v2.ipynb",
