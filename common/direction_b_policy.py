@@ -76,8 +76,10 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
         aci_margin_enabled=False,
         aci_alpha=0.04,
         aci_eta=0.015,
+        aci_use_bma_floor=True,
         binomial_holiday_enabled=False,
         occ_release_cold_k=None,
+        occ_slow_disturbance_rate=None,
         late_start_v2_enabled=False,
         c0_comf_w_per_k=10000.0,
         late_start_post_window=24,
@@ -89,6 +91,7 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
         electric_weight_override=None,
         evening_trim_enabled=False,
         night_flush_enabled=False,
+        hot_water_oar_enabled=False,
     ):
         # L1a requires L1-Fix selective-channel Joseph RLS for safe steady-state freezing.
         self.l1_joseph_enabled = bool(l1_joseph_enabled or lag_heat_enabled)
@@ -96,8 +99,12 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
         self.aci_margin_enabled = bool(aci_margin_enabled)
         self.aci_alpha = float(aci_alpha)
         self.aci_eta = float(aci_eta)
+        self.aci_use_bma_floor = bool(aci_use_bma_floor)
         self.binomial_holiday_enabled = bool(binomial_holiday_enabled)
         self.occ_release_cold_k = None if occ_release_cold_k is None else float(occ_release_cold_k)
+        self.occ_slow_disturbance_rate = (
+            None if occ_slow_disturbance_rate is None else float(occ_slow_disturbance_rate)
+        )
         self.late_start_v2_enabled = bool(late_start_v2_enabled)
         self.c0_comf_w_per_k = float(c0_comf_w_per_k)
         self.late_start_post_window = int(late_start_post_window)
@@ -108,6 +115,7 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
         self.electric_weight_override = None if electric_weight_override is None else float(electric_weight_override)
         self.evening_trim_enabled = bool(evening_trim_enabled)
         self.night_flush_enabled = bool(night_flush_enabled)
+        self.hot_water_oar_enabled = bool(hot_water_oar_enabled)
 
         super().__init__(
             building_meta_data,
@@ -127,6 +135,8 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
             self.ELECTRIC_WEIGHT = self.electric_weight_override
         if self.occ_release_cold_k is not None:
             self.OCC_RELEASE_COLD = self.occ_release_cold_k
+        if self.occ_slow_disturbance_rate is not None:
+            self._SLOW_DISTURBANCE_RATE = self.occ_slow_disturbance_rate
 
     def reset(self):
         super().reset()
@@ -137,6 +147,8 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
             self.ELECTRIC_WEIGHT = self.electric_weight_override
         if self.occ_release_cold_k is not None:
             self.OCC_RELEASE_COLD = self.occ_release_cold_k
+        if self.occ_slow_disturbance_rate is not None:
+            self._SLOW_DISTURBANCE_RATE = self.occ_slow_disturbance_rate
 
         # Upgrade RLS dimension to d=6 when L1a lagged heat is enabled
         self._rls_dim = 6 if self.lag_heat_enabled else 5
@@ -473,8 +485,11 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
         else:
             k_lo, k_hi = 0.50, 0.25
 
-        m_lo = np.clip(np.maximum(self.aci_q_lo, sigma_bma) + k_lo * dt_occ, 0.02, 0.50)
-        m_hi = np.clip(np.maximum(self.aci_q_hi, sigma_bma) + k_hi * dt_occ, 0.02, 0.50)
+        use_floor = self.aci_use_bma_floor or (self._aci_updates < 288)
+        base_lo = np.maximum(self.aci_q_lo, sigma_bma) if use_floor else self.aci_q_lo
+        base_hi = np.maximum(self.aci_q_hi, sigma_bma) if use_floor else self.aci_q_hi
+        m_lo = np.clip(base_lo + k_lo * dt_occ, 0.02, 0.50)
+        m_hi = np.clip(base_hi + k_hi * dt_occ, 0.02, 0.50)
         return m_lo, m_hi
 
     # -------------------------------------------------------------- L3a_v2
@@ -851,27 +866,32 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
             gap_heat_a = float(np.max(comfort_low[group] - estimate[group]))
             gap_cool_a = float(np.max(estimate[group] - comfort_high[group]))
 
-            # Warm / cooling pre-morning fallback (standard nmindui lead)
+            # Warm / cooling pre-morning fallback: exact nmindui baseline pre-conditioning
             if gap_heat_a <= 0.25 or float(outside[a]) >= 288.15:
-                if gap_cool_a > 0.25:
-                    lead_c = float(
-                        np.clip(
-                            (self.LEAD_BASE_HOURS + self.LEAD_HOURS_PER_K * gap_cool_a) * self.lead_scale,
-                            self.LEAD_MIN_HOURS,
-                            self.LEAD_MAX_HOURS,
-                        )
+                gap_a = max(gap_heat_a, gap_cool_a, 0.0)
+                lead_c = float(
+                    np.clip(
+                        (self.LEAD_BASE_HOURS + self.LEAD_HOURS_PER_K * gap_a) * self.lead_scale,
+                        self.LEAD_MIN_HOURS,
+                        self.LEAD_MAX_HOURS,
                     )
-                    if wait <= lead_c:
-                        self.morning_checked = False
-                        engaged_ahu[a] = True
-                        steps_left = max(1.0, wait * 12.0 - 1.0)
-                        low[group] = comfort_low[group]
-                        ramp_hi = np.where(
-                            estimate[group] > comfort_high[group],
-                            estimate[group] - (estimate[group] - comfort_high[group]) / steps_left,
-                            comfort_high[group],
-                        )
-                        high[group] = np.maximum(ramp_hi, comfort_high[group])
+                )
+                if wait <= lead_c:
+                    self.morning_checked = False
+                    engaged_ahu[a] = True
+                    steps_left = max(1.0, wait * 12.0 - 3.0)
+                    ramp_lo = np.where(
+                        estimate[group] < comfort_low[group],
+                        estimate[group] + (comfort_low[group] - estimate[group]) / steps_left,
+                        comfort_low[group],
+                    )
+                    ramp_hi = np.where(
+                        estimate[group] > comfort_high[group],
+                        estimate[group] - (estimate[group] - comfort_high[group]) / steps_left,
+                        comfort_high[group],
+                    )
+                    low[group] = np.minimum(ramp_lo, comfort_low[group])
+                    high[group] = np.maximum(ramp_hi, comfort_high[group])
                 continue
 
             if not (0.0 < wait <= max_wait):
@@ -1180,7 +1200,13 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
                 self.boost_until = self.k + 36
             target = self.HOT_WATER_IDLE
             if self.heat_clock < 24:
-                target = self.HOT_WATER_BOOST if self.k < self.boost_until else self.HOT_WATER_ACTIVE
+                if self.k < self.boost_until:
+                    target = self.HOT_WATER_BOOST
+                elif self.hot_water_oar_enabled:
+                    oat_mean = float(np.mean(outside))
+                    target = float(np.clip(332.0 - 0.8 * (oat_mean - 270.0), 320.0, 336.0))
+                else:
+                    target = self.HOT_WATER_ACTIVE
             continuous[self.water_slot[0]] = self._encode("supply_water_temperature_setpoint", target, 310.0, 350.0)
         if len(self.pressure_slot) > self.na:
             continuous[self.pressure_slot[-1]] = self._encode("differential_pressure_setpoint", pressure, 0.0, 20.0)

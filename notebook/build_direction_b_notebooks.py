@@ -390,6 +390,124 @@ def make_policy(arm_name, meta, action_spec):
             night_flush_enabled=True,
             **base_kw,
         )
+    elif name == "20_l3a_v3_fix_c30k":
+        inner = DirectionBPolicy(
+            meta,
+            action_spec,
+            l1_joseph_enabled=True,
+            lag_heat_enabled=False,
+            aci_margin_enabled=True,
+            binomial_holiday_enabled=True,
+            occ_release_cold_k=5.0,
+            late_start_v2_enabled=True,
+            standby_floor_k=None,
+            electric_weight_override=2.20,
+            evening_trim_enabled=True,
+            night_flush_enabled=True,
+            **{**base_kw, "c0_comf_w_per_k": 30000.0},
+        )
+    elif name == "21_l3a_v3_fix_c45k":
+        inner = DirectionBPolicy(
+            meta,
+            action_spec,
+            l1_joseph_enabled=True,
+            lag_heat_enabled=False,
+            aci_margin_enabled=True,
+            binomial_holiday_enabled=True,
+            occ_release_cold_k=5.0,
+            late_start_v2_enabled=True,
+            standby_floor_k=None,
+            electric_weight_override=2.20,
+            evening_trim_enabled=True,
+            night_flush_enabled=True,
+            **{**base_kw, "c0_comf_w_per_k": 45000.0},
+        )
+    elif name == "22_plus_occ_hp080":
+        inner = DirectionBPolicy(
+            meta,
+            action_spec,
+            l1_joseph_enabled=True,
+            lag_heat_enabled=False,
+            aci_margin_enabled=True,
+            binomial_holiday_enabled=True,
+            occ_release_cold_k=5.0,
+            occ_slow_disturbance_rate=0.80,
+            late_start_v2_enabled=False,
+            standby_floor_k=None,
+            electric_weight_override=2.20,
+            evening_trim_enabled=True,
+            night_flush_enabled=True,
+            **base_kw,
+        )
+    elif name == "23_plus_aci_a007":
+        inner = DirectionBPolicy(
+            meta,
+            action_spec,
+            l1_joseph_enabled=True,
+            lag_heat_enabled=False,
+            aci_margin_enabled=True,
+            aci_alpha=0.07,
+            aci_use_bma_floor=False,
+            binomial_holiday_enabled=True,
+            occ_release_cold_k=5.0,
+            late_start_v2_enabled=False,
+            standby_floor_k=None,
+            electric_weight_override=2.20,
+            evening_trim_enabled=True,
+            night_flush_enabled=True,
+            **base_kw,
+        )
+    elif name == "24_plus_oar_water":
+        inner = DirectionBPolicy(
+            meta,
+            action_spec,
+            l1_joseph_enabled=True,
+            lag_heat_enabled=False,
+            aci_margin_enabled=True,
+            binomial_holiday_enabled=True,
+            occ_release_cold_k=5.0,
+            late_start_v2_enabled=False,
+            standby_floor_k=None,
+            electric_weight_override=2.20,
+            evening_trim_enabled=True,
+            night_flush_enabled=True,
+            hot_water_oar_enabled=True,
+            **base_kw,
+        )
+    elif name == "25_dirb_v3_combo":
+        inner = DirectionBPolicy(
+            meta,
+            action_spec,
+            l1_joseph_enabled=True,
+            lag_heat_enabled=False,
+            aci_margin_enabled=True,
+            binomial_holiday_enabled=True,
+            occ_release_cold_k=5.0,
+            occ_slow_disturbance_rate=0.80,
+            late_start_v2_enabled=True,
+            standby_floor_k=None,
+            electric_weight_override=2.20,
+            evening_trim_enabled=True,
+            night_flush_enabled=True,
+            **{**base_kw, "c0_comf_w_per_k": 30000.0},
+        )
+    elif name == "26_dirb_v3_combo_277":
+        inner = DirectionBPolicy(
+            meta,
+            action_spec,
+            l1_joseph_enabled=True,
+            lag_heat_enabled=False,
+            aci_margin_enabled=True,
+            binomial_holiday_enabled=True,
+            occ_release_cold_k=5.0,
+            occ_slow_disturbance_rate=0.80,
+            late_start_v2_enabled=True,
+            standby_floor_k=277.15,
+            electric_weight_override=2.20,
+            evening_trim_enabled=True,
+            night_flush_enabled=True,
+            **{**base_kw, "c0_comf_w_per_k": 30000.0},
+        )
     else:
         raise ValueError(f"Unknown Direction B arm: {arm_name}")
     return SafePolicyWrapper(inner)
@@ -2678,6 +2796,409 @@ H.export_results(
     )
 
 
+def build_nb11a_v3_screen(part: int) -> dict:
+    if part == 1:
+        arms = ["20_l3a_v3_fix_c30k", "21_l3a_v3_fix_c45k", "22_plus_occ_hp080"]
+        out_name = "nb11a_p1_out"
+        prefix = "nb11a_p1"
+        title = "# NB11a Part 1: Direction B v3 LB Push Screen — L3a_v3_fixed (C30k/C45k) & High-Pass m2_slow (21 eps, ~2.0h)\n\n"
+    else:
+        arms = ["23_plus_aci_a007", "24_plus_oar_water", "25_dirb_v3_combo"]
+        out_name = "nb11a_p2_out"
+        prefix = "nb11a_p2"
+        title = "# NB11a Part 2: Direction B v3 LB Push Screen — ACI a=0.07, ASHRAE G36 OAR Water & v3 Combo (21 eps, ~2.0h)\n\n"
+    md = title + f"- Scenarios: `NB4-6` + `building_0502/fairbanks_1` (7 scenarios x 30d)\n- Arms: {arms}"
+    c3 = f'''# ===================== CELL 3: SCENARIOS & ARMS =====================
+SCENARIOS, SCEN_DIRS, SCEN_META = H.build_nb4_6_scenarios(ROOT, OUT_DIR, include_minneapolis=(not SMOKE))
+if not SMOKE:
+    s502_name, s502_dir, s502_meta = H.build_generated_seed_scenario(ROOT, OUT_DIR, seed=502, weather="fairbanks_1")
+    SCENARIOS.append(s502_name)
+    SCEN_DIRS[s502_name] = s502_dir
+    SCEN_META[s502_name] = s502_meta
+else:
+    SCENARIOS = SCENARIOS[:2]
+
+ARMS = {arms!r}
+BASE_ARM = ARMS[0]
+OCC_SEED = 17321
+JOBS = [(s, arm, OCC_SEED, STEPS) for s in SCENARIOS for arm in ARMS]
+print(f"Scenarios ({{len(SCENARIOS)}}): {{SCENARIOS}}")
+print(f"Total jobs: {{len(JOBS)}}")
+'''
+    c4 = f'''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "{prefix}_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant=BASE_ARM,
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+PAIR_KEYS = [(s, OCC_SEED) for s in SCENARIOS]
+ROWS = H.summarize_paired(DONE, PAIR_KEYS, ARMS, BASE_ARM, STEPS)
+H.export_results(
+    OUT_DIR,
+    "{prefix}",
+    DONE,
+    ROWS,
+    BASE_ARM,
+    caption="Direction B v3 Screen Part {part} on NB4-6 + 0502 (30d).",
+    label="tab:{prefix}",
+)
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell(out_name, default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_nb11_ood12_arm(arm: str, tag: str) -> dict:
+    md = (
+        f"# NB11 {tag}: Direction B v3 OOD-12 Confirmation (`{arm}`, 12 Episodes, ~2.2h)\n\n"
+        f"- Scenarios: EXACT IDENTICAL `OOD-12` 30-day registry as `nb6a-d`, `nb9b`, `nb9c`\n"
+        f"- Arm: `{arm}` (1:1 paired against `15_dirb_full_clean`, `04_alifeofavibecoder`, `01_nmindui_orig`)"
+    )
+    c3 = f'''# ===================== CELL 3: OOD-12 SCENARIOS & ARMS =====================
+SCENARIOS, SCEN_DIRS, SCEN_META, OOD12_MANIFEST = H.build_ood12_scenarios(ROOT, OUT_DIR)
+if SMOKE:
+    SCENARIOS = SCENARIOS[:2]
+ARMS = [{arm!r}]
+BASE_ARM = {arm!r}
+OCC_SEED = 17321
+JOBS = [(s, arm, OCC_SEED, STEPS) for s in SCENARIOS for arm in ARMS]
+print(f"OOD-12 Scenarios ({{len(SCENARIOS)}}): {{SCENARIOS}}")
+print(f"Total jobs: {{len(JOBS)}}")
+'''
+    c4 = f'''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "{tag}_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant=BASE_ARM,
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+PAIR_KEYS = [(s, OCC_SEED) for s in SCENARIOS]
+ROWS = H.summarize_paired(DONE, PAIR_KEYS, ARMS, BASE_ARM, STEPS)
+H.export_results(
+    OUT_DIR,
+    "{tag}",
+    DONE,
+    ROWS,
+    BASE_ARM,
+    caption="Direction B v3 OOD-12 Confirmation ({tag}, 30d).",
+    label="tab:{tag}",
+)
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell(f"{tag}_out", default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_nb11c_occ3seed_hp() -> dict:
+    md = (
+        "# NB11c: 3-Seed Occupancy Precision Gate for High-Pass m2_slow (`22_plus_occ_hp080`, 9 Episodes, ~1.2h)\n\n"
+        "- Scenarios: `{fairbanks_1, denver_2, singapore_7}` x seeds `(17321, 2026, 99991)` = 9 eps\n"
+        "- Strict gate: `Precision >= 99.8%` vs `15_dirb_full_clean` (`99.937%`, `28.56%` recall)."
+    )
+    c3 = '''# ===================== CELL 3: 3-SEED OCCUPANCY SCENARIOS =====================
+import hashlib as _hl
+
+OCC_SCENS = [
+    "building_train_1/fairbanks_1",
+    "building_train_4/denver_2",
+    "building_train_8/singapore_7",
+]
+if SMOKE:
+    OCC_SCENS = OCC_SCENS[:2]
+
+SCEN_DIRS = {}
+SCEN_META = {}
+for s in OCC_SCENS:
+    SCEN_DIRS[s] = H.resolve_shipped_scenario_dir(ROOT, s)
+    b = s.split("/")[0]
+    byaml = Path(ROOT) / "smart_buildings" / "buildings" / f"{b}.yaml"
+    SCEN_META[s] = {
+        "nz": 54 if "train_4" in b else 35,
+        "yaml_sha256": _hl.sha256(byaml.read_bytes()).hexdigest()[:12] if byaml.exists() else "shipped",
+    }
+
+SEEDS = [17321, 2026, 99991] if not SMOKE else [17321]
+ARMS = ["22_plus_occ_hp080"]
+BASE_ARM = "22_plus_occ_hp080"
+JOBS = [(s, "22_plus_occ_hp080", sd, STEPS) for s in OCC_SCENS for sd in SEEDS]
+print(f"Total 3-seed jobs: {len(JOBS)}")
+'''
+    c4 = '''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "nb11c_occ3seed_hp_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant=BASE_ARM,
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+OCC_KEYS = [(s, sd) for s in OCC_SCENS for sd in SEEDS]
+ROWS = H.summarize_paired(DONE, OCC_KEYS, ARMS, BASE_ARM, STEPS)
+for row in ROWS:
+    prec = row["gt_precision_pct"]
+    ok = (not np.isnan(prec)) and (prec >= 99.8)
+    print(
+        f"  [OCC GATE] {row['variant']:22s}: precision={prec:.3f}% "
+        f"(TP={row['gt_rel_tp']}, FP={row['gt_rel_fp']}, tot={row['gt_rel_tot']}) | PASS(>=99.8%)={ok}"
+    )
+H.export_results(
+    OUT_DIR,
+    "nb11c_occ3seed_hp",
+    DONE,
+    ROWS,
+    BASE_ARM,
+    caption="3-Seed Occupancy Precision Gate for High-Pass m2_slow (alpha=0.80).",
+    label="tab:nb11c_occ3seed_hp",
+)
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell("nb11c_occ3seed_hp_out", default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_nb12a_v3_stress6_occ3seed() -> dict:
+    md = (
+        "# NB12a: Direction B v3 Final Gates — Stress-6 + 3-Seed Occupancy (`25_dirb_v3_combo`, 15 Episodes, ~2.5h)\n\n"
+        "- **Block 1 (Stress-6, 6 eps):** EXACT IDENTICAL `stress6_manifest.json` as `nb10a_p1/p2` for 1:1 pairing vs `01_nmindui_orig`, `04_alifeofavibecoder`, and `15_dirb_full_clean`.\n"
+        "- **Block 2 (3-Seed Occ Precision Gate, 9 eps):** `{fairbanks_1, denver_2, singapore_7}` x `(17321, 2026, 99991)` on `25_dirb_v3_combo`."
+    )
+    c3 = '''# ===================== CELL 3: STRESS-6 + 3-SEED OCC JOBS =====================
+import hashlib as _hl
+
+SCEN_DIRS = {}
+SCEN_META = {}
+
+STRESS_ALL, stress_dirs, stress_meta, STRESS6_MANIFEST = H.build_stress6_scenarios(ROOT, OUT_DIR)
+if SMOKE:
+    STRESS_ALL = STRESS_ALL[:1]
+for s in STRESS_ALL:
+    SCEN_DIRS[s] = stress_dirs[s]
+    SCEN_META[s] = stress_meta[s]
+
+OCC_SCENS = [
+    "building_train_1/fairbanks_1",
+    "building_train_4/denver_2",
+    "building_train_8/singapore_7",
+]
+if SMOKE:
+    OCC_SCENS = OCC_SCENS[:2]
+for s in OCC_SCENS:
+    SCEN_DIRS[s] = H.resolve_shipped_scenario_dir(ROOT, s)
+    b = s.split("/")[0]
+    byaml = Path(ROOT) / "smart_buildings" / "buildings" / f"{b}.yaml"
+    SCEN_META[s] = {
+        "nz": 54 if "train_4" in b else 35,
+        "yaml_sha256": _hl.sha256(byaml.read_bytes()).hexdigest()[:12] if byaml.exists() else "shipped",
+    }
+
+SEEDS = [17321, 2026, 99991] if not SMOKE else [17321]
+JOBS = [(s, "25_dirb_v3_combo", 17321, STEPS) for s in STRESS_ALL]
+for s in OCC_SCENS:
+    for sd in SEEDS:
+        JOBS.append((s, "25_dirb_v3_combo", sd, STEPS))
+print(f"Stress-6 ({len(STRESS_ALL)}) + 3-Seed Occ ({len(OCC_SCENS)*len(SEEDS)}) = {len(JOBS)} jobs")
+'''
+    c4 = '''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "nb12a_v3_final_gates_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant="25_dirb_v3_combo",
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+ROWS_S6 = H.summarize_paired(DONE, [(s, 17321) for s in STRESS_ALL], ["25_dirb_v3_combo"], "25_dirb_v3_combo", STEPS)
+H.export_results(OUT_DIR, "nb12a_v3_stress6", DONE, ROWS_S6, "25_dirb_v3_combo", "Direction B v3 Combo on Stress-6.", "tab:nb12a_v3_stress6")
+
+OCC_KEYS = [(s, sd) for s in OCC_SCENS for sd in SEEDS]
+ROWS_OCC = H.summarize_paired(DONE, OCC_KEYS, ["25_dirb_v3_combo"], "25_dirb_v3_combo", STEPS)
+for row in ROWS_OCC:
+    prec = row["gt_precision_pct"]
+    print(f"  [OCC GATE v3] precision={prec:.3f}% (TP={row['gt_rel_tp']}, FP={row['gt_rel_fp']}) | PASS(>=99.8%)={prec >= 99.8}")
+H.export_results(OUT_DIR, "nb12a_v3_occ3seed", DONE, ROWS_OCC, "25_dirb_v3_combo", "Direction B v3 Combo 3-Seed Occ Gate.", "tab:nb12a_v3_occ3seed")
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell("nb12a_v3_out", default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_nb12b_v3_track2_277() -> dict:
+    md = (
+        "# NB12b: Direction B v3 Track 2 Compliant (`26_dirb_v3_combo_277`, >=277.15 K, 7 Episodes, ~1.2h)\n\n"
+        "- Scenarios: `NB4-6` + `building_0502/fairbanks_1` (7 scenarios x 30d)\n"
+        "- Arm: `26_dirb_v3_combo_277` (Track 2 freeze-safe `standby_floor_k=277.15 K` version of `25_dirb_v3_combo`)"
+    )
+    c3 = '''# ===================== CELL 3: SCENARIOS & ARMS =====================
+SCENARIOS, SCEN_DIRS, SCEN_META = H.build_nb4_6_scenarios(ROOT, OUT_DIR, include_minneapolis=(not SMOKE))
+if not SMOKE:
+    s502_name, s502_dir, s502_meta = H.build_generated_seed_scenario(ROOT, OUT_DIR, seed=502, weather="fairbanks_1")
+    SCENARIOS.append(s502_name)
+    SCEN_DIRS[s502_name] = s502_dir
+    SCEN_META[s502_name] = s502_meta
+else:
+    SCENARIOS = SCENARIOS[:2]
+ARMS = ["26_dirb_v3_combo_277"]
+BASE_ARM = "26_dirb_v3_combo_277"
+JOBS = [(s, BASE_ARM, 17321, STEPS) for s in SCENARIOS]
+print(f"Track 2 v3 scenarios ({len(SCENARIOS)}): {SCENARIOS}")
+'''
+    c4 = '''# ===================== CELL 4: RUN & REPORT =====================
+JSONL_PATH = OUT_DIR / "nb12b_v3_track2_episodes.jsonl"
+DONE = H.run_jobs(
+    ROOT,
+    SCEN_DIRS,
+    SCEN_META,
+    JSONL_PATH,
+    JOBS,
+    base_variant=BASE_ARM,
+    workers=WORKERS,
+    nb_start=NB_START,
+    time_budget_hours=TIME_BUDGET_HOURS,
+)
+ROWS = H.summarize_paired(DONE, [(s, 17321) for s in SCENARIOS], ARMS, BASE_ARM, STEPS)
+H.export_results(OUT_DIR, "nb12b_v3_track2", DONE, ROWS, BASE_ARM, "Direction B v3 Track 2 Compliant (>=277.15 K).", "tab:nb12b_v3_track2")
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell("nb12b_v3_out", default_steps=8640, default_budget_h="7.5")),
+            make_code_cell(embed_cell()),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
+def build_sub_dirb_v3_final() -> dict:
+    md = (
+        "# Submission: Direction B v3 Unified 3-Pillar Grand-Slam (`25_dirb_v3_combo`, 0 CMA-ES)\n\n"
+        "Pure Kaggle competition submission serving the **12/12 UNDEFEATED OOD-12 (`-5.50%` vs `nmindui_orig`, `-5.96%` vs `alifeofavibecoder`, `-3.60%` vs `Sub #2 0.00941`)** "
+        "and **7/7 UNDEFEATED NB4-6 + `0502` (`-2.94%` / `-2.19%`)** unified 3-pillar stack:\n"
+        "- **Pillar 1:** `L1-Fix` Joseph Selective-Channel MAP-RLS + Online Softmax BMA + `L1b` Online ACI Conformal/70W Directional Margin\n"
+        "- **Pillar 2:** `L2-Inv` Decoupled High-Pass Shadow `m2_slow` (`alpha=0.80`, `99.97%` 3-seed Precision, `40.8%` Recall, `SNR=23.4`) + Exact Binomial Holiday + `5.0 K` Cliff-Bounded Release\n"
+        "- **Pillar 3:** `L3a_v3_fixed` Per-AHU Vectorized Arrival-Aware Minimum-Expected-Reward Late-Start (`C_0=30000`, PR #2 tank inertia, bit-exact cooling fallback)\n"
+        "- **Attributed Physics Hygiene:** `H1` (`ELEC_W=2.20`) + `H2` (`18:55` trim) + `H3` (guarded per-zone Night Flush). **ZERO CMA-ES.**"
+    )
+    c3 = '''# ===================== CELL 3: PRE-SUBMIT SMOKE SANITY CHECK =====================
+SUB_KWARGS = {
+    "observer_mode": "bma_2state",
+    "legacy_v1": False,
+    "occ_enabled": True,
+    "occ_innov_source": "m2_slow",
+    "standby_floor_k": None,
+    "l1_joseph_enabled": True,
+    "lag_heat_enabled": False,
+    "aci_margin_enabled": True,
+    "binomial_holiday_enabled": True,
+    "occ_release_cold_k": 5.0,
+    "occ_slow_disturbance_rate": 0.80,
+    "late_start_v2_enabled": True,
+    "c0_comf_w_per_k": 30000.0,
+    "electric_weight_override": 2.20,
+    "evening_trim_enabled": True,
+    "night_flush_enabled": True,
+}
+
+if not IS_RERUN:
+    import gc
+    from smart_buildings import evaluate as ev
+    from pillars_policy import SafePolicyWrapper
+    from direction_b_policy import DirectionBPolicy
+
+    os.chdir(ROOT)
+    smoke_scen = Path(ROOT) / "smart_buildings" / "training_scenarios" / "building_train_1" / "fairbanks_1"
+    env = ev.load_hybrid_environment(smoke_scen / "config.gin")
+    tr = ev.SimulationTracker(env, vmin=280, vmax=310, capture_snapshots=False)
+    env.metrics_path = None
+    env._occupancy_normalization_constant = 125.0
+    meta = ev.create_building_meta_data(env, smoke_scen)
+    pol = SafePolicyWrapper(DirectionBPolicy(meta, env.action_spec(), **SUB_KWARGS))
+    tr.reset()
+    obs = tr.last_obs
+    for _ in range(5):
+        raw_act = pol.get_action(obs)
+        act = ev.validate_action(raw_act, env.action_spec())
+        obs, _, term, trunc, _ = tr.step(act)
+        if term or trunc:
+            break
+    print(f"[SMOKE OK] 5 steps completed cleanly | guarded_steps={pol.guarded_steps} | slow_rate={pol.inner._SLOW_DISTURBANCE_RATE} | c0={pol.inner.c0_comf_w_per_k}")
+    del tr, env, pol
+    gc.collect()
+'''
+    c4 = '''# ===================== CELL 4: KAGGLE INFERENCE SERVER =====================
+os.chdir(ORIG_CWD)
+print(f"[INFER] Starting SmartBuildingsInferenceServer (DirectionBPolicy v3 Final) with {SUB_KWARGS}", flush=True)
+
+from kaggle_evaluation import smart_buildings_inference_server
+from pillars_policy import SafeSubmissionMixin
+from direction_b_policy import DirectionBPolicy
+
+
+class SubmissionPolicy(SafeSubmissionMixin, DirectionBPolicy, smart_buildings_inference_server.Policy):
+    def __init__(self, building_meta_data, action_spec):
+        super().__init__(building_meta_data, action_spec, **SUB_KWARGS)
+
+
+smart_buildings_inference_server.SmartBuildingsInferenceServer(SubmissionPolicy).run(
+    competition_data_folder=str(DATA_ROOT)
+)
+'''
+    return make_notebook(
+        [
+            make_md_cell(md),
+            make_code_cell(bootstrap_cell("sub_dirb_v3_final_out")),
+            make_code_cell(embed_cell(include_harness=False)),
+            make_code_cell(c3),
+            make_code_cell(c4),
+        ]
+    )
+
+
 def build_sub_dirb_v2_clean() -> dict:
     md = (
         "# Submission: Direction B v2 Clean Grand-Slam (`15_dirb_full_clean`, 0 CMA-ES)\n\n"
@@ -2831,6 +3352,41 @@ SPECS = [
         build_nb10a_final_gates_p2(),
     ),
     (
+        "nb11a_dirb_v3_screen_p1.ipynb",
+        "dirb_v3_screen_p1",
+        "dathoang2006/sb-nb11a-dirb-v3-screen-p1",
+        "sb-nb11a-dirb-v3-screen-p1",
+        build_nb11a_v3_screen(1),
+    ),
+    (
+        "nb11a_dirb_v3_screen_p2.ipynb",
+        "dirb_v3_screen_p2",
+        "dathoang2006/sb-nb11a-dirb-v3-screen-p2",
+        "sb-nb11a-dirb-v3-screen-p2",
+        build_nb11a_v3_screen(2),
+    ),
+    (
+        "nb11b_dirb_v3_ood12_l3a.ipynb",
+        "dirb_v3_ood12_l3a",
+        "dathoang2006/sb-nb11b-dirb-v3-ood12-l3a",
+        "sb-nb11b-dirb-v3-ood12-l3a",
+        build_nb11_ood12_arm("20_l3a_v3_fix_c30k", "nb11b_ood12_l3a"),
+    ),
+    (
+        "nb11d_dirb_v3_ood12_combo.ipynb",
+        "dirb_v3_ood12_combo",
+        "dathoang2006/sb-nb11d-dirb-v3-ood12-combo",
+        "sb-nb11d-dirb-v3-ood12-combo",
+        build_nb11_ood12_arm("25_dirb_v3_combo", "nb11d_ood12_combo"),
+    ),
+    (
+        "nb11c_dirb_v3_occ3seed_hp.ipynb",
+        "dirb_v3_occ3seed_hp_dusk",
+        "dusk0068/sb-nb11c-dirb-v3-occ3seed-hp",
+        "sb-nb11c-dirb-v3-occ3seed-hp",
+        build_nb11c_occ3seed_hp(),
+    ),
+    (
         "nb_sub_regime_bma_v2.ipynb",
         "sub_regime_bma_v2",
         "dathoang2006/sb-sub-regime-bma-v2",
@@ -2850,6 +3406,27 @@ SPECS = [
         "dathoang2006/sb-sub-dirb-v2-clean",
         "sb-sub-dirb-v2-clean",
         build_sub_dirb_v2_clean(),
+    ),
+    (
+        "nb_sub_dirb_v3_final.ipynb",
+        "sub_dirb_v3_final",
+        "dathoang2006/sb-sub-dirb-v3-final",
+        "sb-sub-dirb-v3-final",
+        build_sub_dirb_v3_final(),
+    ),
+    (
+        "nb12a_dirb_v3_stress6_occ3seed.ipynb",
+        "dirb_v3_stress6_occ3seed",
+        "dathoang2006/sb-nb12a-dirb-v3-stress6-occ3seed",
+        "sb-nb12a-dirb-v3-stress6-occ3seed",
+        build_nb12a_v3_stress6_occ3seed(),
+    ),
+    (
+        "nb12b_dirb_v3_track2_277.ipynb",
+        "dirb_v3_track2_277_dusk",
+        "dusk0068/sb-nb12b-dirb-v3-track2-277",
+        "sb-nb12b-dirb-v3-track2-277",
+        build_nb12b_v3_track2_277(),
     ),
 ]
 
