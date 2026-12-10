@@ -1,6 +1,6 @@
 # Appendices: Scale-Adaptive Decoupled Dual-Observer Control for Zero-Shot Multi-Building HVAC
 
-Companion technical appendices to the [Main Report](./NEURIPS2026_REPORT.md) (repository commit `ec68a62`).
+Companion technical appendices to the main report (repository commit `ec68a62`).
 
 ## Appendix A: Implementation Details, Action Mapping, Latency, and Hyperparameters
 
@@ -12,7 +12,7 @@ All policies interface with the SBSim environment through normalized continuous 
 - **AHU Static Pressure (`P`):** native $[0, 2000]\text{ Pa}$, clamped to $P \ge 200\text{ Pa}$ whenever the AHU is enabled, searched over $\{200, 260, 340, 450, 600, 800, 1100, 1500, 2000\}\text{ Pa}$.
 - **AHU Recirculation Fraction (`recirc`):** native $[0, 1]$, clamped to $\le 0.70$ to satisfy minimum outdoor-air ventilation requirements, searched over $\{0.70, 0.50, 0.25, 0.0\}$.
 - **Boiler Hot-Water Supply Temperature ($T_w$):** native $[310, 350]\text{ K}$ (idle $310\text{ K}$, active $332\text{ K}$, boost $350\text{ K}$).
-- **Hot-Water Differential Pressure ($\Delta P_w$):** native $[0, 20]\text{ Pa}$ (proportional to active reheat demand).
+- **Hot-Water Differential Pressure ($\Delta P_w$):** native $[0, 20]\text{ bar}$ (set for the coil with the largest demand).
 - **Zone VAV Damper (`damper`):** native $[0, 1]$, clamped to $\ge 0.10$ on active AHUs to prevent airflow starvation.
 - **Zone Reheat Valve (`reheat`):** native $[0, 1]$, continuous closed-form allocation subject to boiler capacity.
 
@@ -60,6 +60,42 @@ All architectural invariants are enforced by two automated pytest suites run on 
 
 - `tests/test_pillars_v2.py` (**12 unit tests**): verifies $M_2$-only bit-exact parity with `nmindui_orig`, scale-adaptive MAP-RLS prior scaling across small/large zones, $2\times 2$ Kalman PSD covariance preservation, Online BMA weight monotonicity under synthetic RMSE separation, and Decoupled Dual-Observer isolation (`occ_innov_source="m2_slow"`).
 - `tests/test_direction_b.py` (**9 invariant suites, (a)–(i)**): (a) bit-exact OFF parity verified by SHA-256 over full action trajectories; (b) 500-step zero idle drift ($0.0\text{ K}$) and strict positive semi-definiteness of Joseph selective-channel covariance; (c) exogenous lag regressor alignment math; (d) ACI quantile update and scope isolation (active occupied zones only); (e) `m2_slow` bit-invariance under regime switching to $< 10^{-14}$; (f)–(h) L2a holiday confirmation, L2b setback clamping, and H1–H3 guard logic; and (i) parallel worker pool `run_jobs` drain and deterministic manifest ordering.
+
+### A.5 Selective-Channel MAP-RLS Update (main text Section 4.2)
+
+Let $m_z \in \{0,1\}^5$ mark the regressors updated at step $t$, $\tilde x_z = m_z \odot x_z$ and $\hat\theta_z = \theta_z + K_z e^{(3)}_{z,t}$:
+
+$$
+\begin{aligned}
+m_{z,j} &= \mathbb{I}(\lvert x_{z,j}\rvert > 0.05)\ (j \le 2), \qquad m_{z,3} = 1\ (\rho_{z,3} = 0), \qquad m_{z,4} = \mathbb{I}(\Delta t_{\text{trans}} \le 6), \\
+\tilde p_z &= m_z \odot (P_z \tilde x_z), \qquad K_z = \frac{\tilde p_z}{1 + \tilde x_z^\top \tilde p_z}, \qquad \theta_z^{+} = \hat\theta_z - (m_z \odot \rho_z) \odot (\hat\theta_z - \theta_{0,z}).
+\end{aligned} \tag{A1}
+$$
+
+The covariance uses the symmetrized Joseph form with $L_z = I - K_z \tilde x_z^\top$ and $M_z = L_z P_z L_z^\top + K_z K_z^\top$, followed by capped forgetting on active diagonal entries only ($P^{+}_{z,ij} = P^{\text{post}}_{z,ij}$ for $i \ne j$):
+
+$$
+P^{\text{post}}_z = \tfrac{1}{2}\big(M_z + M_z^\top\big), \qquad P^{+}_{z,jj} = \min\Big(10,\ P^{\text{post}}_{z,jj} + m_{z,j}\,\tfrac{1-\lambda}{\lambda}\,P^{\text{post}}_{z,jj}\Big). \tag{A2}
+$$
+
+Inactive parameters and their variances are left unchanged ($\Delta\theta_{z,j} = 0$, $\Delta P_{z,jj} = 0$), and $P_z$ stays exactly symmetric and positive semi-definite.
+
+### A.6 Per-Step Algorithm
+
+**Algorithm 1** (per step). *Input:* observation $o_t$, last applied $(G, Q)$, eligibility $\mathcal{E}_{t-1}$. *Output:* action $a_t$.
+
+```text
+1: Compute innovations of M2, M3, BMA and of the shadow observer
+2: Update the M2 mass filter and the shadow M2 observer independently
+3: Form channel mask m_z; update M3 by selective-channel MAP-RLS (Eqs. A1-A2)
+4: Kalman predict/update of (T_a, T_m) for M3
+5: Update prequential MSEs, BMA weights (main Eq. 3) and blended (g, tie, pull) (main Eq. 4)
+6: If E_{t-1,z} = 1 (occupied, not released, not holiday, not preheat): update ACI quantiles (main Eq. 6)
+7: Update holiday test (main Eq. 5) and departure crediting from shadow innovations only
+8: Compute margins (main Eq. 6) and target bands, with the 5 K setback cap and H1-H3
+9: For each AHU: closed-form dispatch over the 360-point grid + off
+10: Store eligibility E_t and the applied (G_t, Q_t) for step t+1
+```
 
 ## Appendix B: Audit of 23 CMA-ES Constants (`RegimeHBD`) and Proof of Mild-Regime Lock
 
@@ -161,12 +197,12 @@ Table A4 documents all 17 rejected hypotheses across both the linear-regression 
 | :--- | :--- | :--- | :--- |
 | `E0` Passive Occ. | Infer occupied zones from passive temp/airflow signatures | AUC $0.479$–$0.587$; top-1 $3.1\%$–$3.4\%$ | Unexcited thermal drift indistinguishable from ambient/solar disturbance |
 | `V7–V9` Sweeps | Univariate/grid sweeps of `v6` constants | `water_target=315`: $+20.08\%$; `rec_max=1.0`: $+127.6\%$ | Starves reheat capacity or triggers ventilation/comfort violations |
-| `V16/V20/V24 ES` | Evolution Strategies on 3-scenario train subset | LB $0.00998$ ($+0.4\%$ OOD loss) | Severe climate overfitting to training subset |
+| `V16/V20/V24 ES` | Evolution Strategies on 3-scenario train subset | Train $-0.28\%$, held-out $+0.62\%$ (worst $+3.84\%$); LB $0.00998$ | Severe climate overfitting to training subset |
 | `PPO / Res. RL` | Direct or residual RL over continuous+discrete HVAC | `v6` wins by $+10.6\%$–$34.8\%$ | High gradient variance from 24 h thermal lag & hybrid actions |
-| `V25` Soft Release | Probabilistic comfort relaxation by occupancy prob. | $+3.31\%$ local; LB $0.01036$ ($15$–$20\times$ comfort spikes) | Quadratic $>5\text{ K}$ comfort cliff penalizes any false partial release |
+| `V25` Soft Release | Probabilistic comfort relaxation by occupancy prob. | $+3.31\%$ local; LB $0.01036$ | Quadratic $>5\text{ K}$ comfort cliff penalizes any false partial release |
 | `Plackett-Burman` | 12-run linear screening of 8 controller knobs | No climate-consistent winner | Strong nonlinear climate-by-parameter interactions |
 | `ret_flow` | Add return-air flow feature to `v6` RLS | Higher OOD prediction RMSE | Multicollinearity with supply flow inflates early variance |
-| `rls_ff` | Sweep RLS forgetting factor in $[0.990, 0.999]$ | $-0.1\%$ to $-0.2\%$ (n.s.) | Within discrete switching noise floor |
+| `rls_ff` | Longer RLS memory (forgetting factor $0.998$ / $0.999$) | $+0.62\%$ / $+0.12\%$ (3 windows) | Slower tracking of load changes; no gain |
 | `bias_res_clip` | Widen residual clipping on RLS bias update | Morning overshoot oscillations | Transient sensor spikes corrupt baseline thermal bias |
 | `V21` $H=2$ | 2-step lookahead grid planner on `v6` | No gain over $H=1$; higher CPU | 10-min horizon still shorter than slab time constant |
 | `05_large_bldg` | Zone-level policy tuned on large buildings | $-7.31\%$ train $\to +4.65\%$ OOD | Overfits to building-specific duct/zone geometry |
@@ -204,7 +240,7 @@ The `OOD-12` benchmark comprises 12 newly synthesized buildings (`building_0702`
 
 ### E.2 6-Climate Bias–Variance & Area-Scaled Ridge Regularization Ladder (`NB5a`)
 
-Table A6 provides the complete 11-arm Phase A ablation ladder on the 6-climate development suite referenced in Section 6.1 of the [Main Report](./NEURIPS2026_REPORT.md) (exact verified outputs from `nb5a_phase_a_summary.csv`, fair `occ=True` baseline `01_nmindui_orig` $= 0.015545$). Area-scaled ridge $\rho_{\text{base}} = 0.0003$ (`10_bma_v2_ridge_0003`) achieves the best zero-shot online trade-off ($-0.43\%$, 5/0/1, 95% CI $[-0.52\%, -0.08\%]$, RMSE $0.0234\text{ K}$, $99.97\%$ precision, zero comfort/energy/carbon regressions), outperforming heavier ridge shrinkage (`04_bma_v2_fixed` at $0.0010$: $-0.10\%$; `11_bma_v2_ridge_0030` at $0.0030$: $-0.21\%$) and all static weighting heuristics (`07_static_50_50`, `08_static_scaleprior`, `09_hard_size_switch`: $-0.23\%$ to $-0.27\%$). Although offline `02_alifeofavibecoder` attains $-0.72\%$ in-distribution (already degrading comfort by $+1.05\%$), it collapses to $+0.49\%$ on OOD-12 (Table A5).
+Table A6 provides the complete 11-arm Phase A ablation ladder on the 6-climate development suite referenced in Section 6.1 of the main report (exact verified outputs from `nb5a_phase_a_summary.csv`, fair `occ=True` baseline `01_nmindui_orig` $= 0.015545$). Area-scaled ridge $\rho_{\text{base}} = 0.0003$ (`10_bma_v2_ridge_0003`) achieves the best zero-shot online trade-off ($-0.43\%$, 5/0/1, 95% CI $[-0.52\%, -0.08\%]$, RMSE $0.0234\text{ K}$, $99.97\%$ precision, zero comfort/energy/carbon regressions), outperforming heavier ridge shrinkage (`04_bma_v2_fixed` at $0.0010$: $-0.10\%$; `11_bma_v2_ridge_0030` at $0.0030$: $-0.21\%$) and all static weighting heuristics (`07_static_50_50`, `08_static_scaleprior`, `09_hard_size_switch`: $-0.23\%$ to $-0.27\%$). Although offline `02_alifeofavibecoder` attains $-0.72\%$ in-distribution (already degrading comfort by $+1.05\%$), it collapses to $+0.49\%$ on OOD-12 (Table A5).
 
 **Table A6:** Complete 11-row 6-climate bias–variance & ridge regularization ablation ladder (`NB5a`, $n=6$ stations, deltas vs. `01_nmindui_orig` $0.015545$). Best zero-shot online arm in **bold**.
 
@@ -233,5 +269,3 @@ On the full Direction B stack (`15_dirb_full_clean`: Joseph Selective-Channel MA
 Verified Round 2 Public LB scores follow the monotonic local-to-LB ranking: `v6` ($0.00994$) $\to$ `v6+H2` ($0.00983$) $\to$ `V27a` ($0.00975$) $\to$ `nmindui_orig` ($0.00953$) $\approx$ `bma_v2_fixed` ($0.00953$, 0 CMA-ES) $\to$ `alifeofavibecoder` ($0.00946$, 23 CMA-ES constants; degrades $+0.49\%$ on `OOD-12`).
 
 **Transparency note on legacy `NB4` discrepancy.** In an earlier exploratory notebook (`NB4`), the baseline arm `05_nmindui_base` was inadvertently evaluated with occupancy sensing disabled (`occ=False`), yielding a 6-scenario mean loss of $0.015597$, and Cell 7 contained a CSV-export column-alignment bug. All results reported in the [Main Report](./NEURIPS2026_REPORT.md) and Tables A5–A6 come exclusively from the corrected, fair Phase A and Direction B harnesses where `nmindui_orig` runs with `occ=True` ($0.015545$ on the same 6 scenarios) and all outputs are cross-checked against raw episode logs.
-
-Back to [Main Report](./NEURIPS2026_REPORT.md).
