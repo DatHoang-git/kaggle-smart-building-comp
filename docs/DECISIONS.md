@@ -103,3 +103,26 @@ Tài liệu này ghi nhận các quyết định kỹ thuật, kiến trúc và 
   3. **Quy chuẩn Minh bạch Đóng góp (Anti-Overclaim):** Mọi báo cáo/slide bắt buộc ghi rõ `v6`, `nmindui` (`0.00953`), `alifeofavibecoder` (`0.00946`), `StrictSense` (`V27a`) và `OptStart` (`V30`, ~85% `ApexCrown`) là nền/port công khai; 4 đóng góp gốc cần nhấn mạnh là: (i) Scale-Adaptive MAP-RLS 2-state + Online Prequential BMA giải Bias-Variance theo quy mô phòng; (ii) State-Absorption Trade-off + Thang 4 tầng Occupancy + Decoupled Dual-Observer đa seed; (iii) Saturation Metric Trap + Pareto Comfort/Reward Misalignment; (iv) Bảng ablation OOD `Spearman rho=1.0000` + sổ kết quả âm bit-exact.
   4. **Chuẩn hóa cách viết độ trễ `num_occupants`:** Dùng thống nhất "1 bước trễ simulator + 1 bước đệm khớp pha phần mềm = 2 bước tổng từ sự kiện rời phòng đến bước quy gán".
 - **Phương án bị từ chối:** Tách rời hai báo cáo cho hai nhánh code, nhận vơ điểm LB của `alifeofavibecoder`/`nmindui` làm thuật toán mới, hoặc nộp trực tiếp `submit_nb4_best_aggressive.py`.
+
+---
+
+## ADR-009: Chốt Kiến trúc Direction B v3 (`0.00920` Public LB, 0 CMA-ES) & Khóa cứng Mã nguồn (Dừng tuning v4)
+- **Trạng thái:** Đã chốt & KHÓA CỨNG (2026-12-11)
+- **Bối cảnh:**
+  - `FACT` (Kiểm toán & Phase A): Phát hiện 2 lỗi nền tảng ảnh hưởng lớn đến hiệu năng vòng kín: (i) `ridge_cond` ở Phase A là dead no-op 100% do kênh hằng số `x[:, 3] = 1.0` làm `theta[0]` bị trôi mỗi đêm và `x3/x4` cộng tuyến ban ngày; (ii) `SETBACK_COLD/WARM` là 100% dead code (`nmindui_orig` đã thả trôi ban đêm dưới `277 K`), bắt buộc đánh giá song song Nhánh 1 (tự do ban đêm) và Nhánh 2 (`>= 277.15 K`).
+  - `FACT` (Direction B Wave 0 - Wave 3, toàn bộ lưu tại `research_plan/results/direction_b/`):
+    - Các giả thuyết bị loại sạch theo cổng định lượng: `L1a` nhiệt cấp trễ ngoại sinh (`u_{t-1}` trượt cổng RMSE Wave 0 trên `0502 +1.14%` và vòng kín `-0.01%`), `L2b 7.0 K` (hòa `5.0 K` ở `-0.009%`), `L3a_v2` lỗi `L=0` (`+7.89%`, LB `0.00994`), và `23_aci_a007` (`-0.03%`, nhiễu).
+    - **Mốc trung gian sạch `Sub #2 Clean` (`15_dirb_full_clean`: `L1-Fix` Joseph Selective-Channel MAP-RLS + Softmax BMA + `L1b` Online ACI/70W + `L2` `m2_slow`/Binomial/5K + Hygiene `H1/H2/H3`, 0 `L3a`, 0 CMA-ES):** đạt **`0.00941` Public LB** (dự báo `0.00935 - 0.00942`), `NB4-6` `-1.58%` (`6/6`), `OOD-12` `-1.97%` (`12/12`, `-2.45%` vs CMA-ES), `Stress-6` `-2.30%` (`6/6` vs CMA-ES `-4.16%`), `3-Seed` `-1.44%` (`9/9`, `99.937%` P).
+    - **Mốc chốt cuối `Sub #3 v3` (`25_dirb_v3_combo`: thêm bộ lọc thông cao tách rời `occ_slow_disturbance_rate=0.80` + `L3a_v3_fixed` `C_0=30000` có quán tính bồn PR #2 & vá lỗi 2 dòng fallback làm mát bit-exact, 0 CMA-ES):**
+      - **Public LB:** **`0.00920`** (dự báo đăng ký trước `0.00912 - 0.00926`, giảm **`-3.46%`** vs `nmindui_orig 0.00953`, vượt **`-2.75%`** vs `alifeofavibecoder 0.00946` - gấp `4.7x` mức cải thiện LB của CMA-ES).
+      - **`OOD-12` (12/12 SHA-256):** **`0.02476`** (**`-5.50%`** vs gốc, **`-5.96%`** vs CMA-ES, **`-3.60%`** vs `Sub #2 Clean`, **toàn thắng `12W/0T/0L` trên cả 3 mốc**, `p = 0.0005`, `dComf -5.30%`, `|z| = 16.92 sigma_A0`, `6.44 ms/step`, Recall `6.5% -> 18.7%` tại `99.6%` P).
+      - **`Stress-6` (6/6 SHA-256, `nz=21..78`):** **`0.01530`** (**`-2.96%`** vs gốc, **`6W/0T/0L` vs CMA-ES `-4.81%`**, `|z| = 14.79`, `P = 99.5%`, Recall `4.1% -> 17.5%`).
+      - **`3-Seed Occ` (9 tập):** **`0.01683`** (**`-3.19%`**, **`9W/0T/0L`**, `p = 0.0039`, **`Precision = 99.942%`**, **`AftRecall = 40.18%`**, `SNR = 21.97`).
+      - **`NB4-6` & `0502` Canary:** **`0.01509`** (**`-2.94%`**, `6/6`, `dComf +0.00%`) và **`0.05430`** (**`-2.19%`**, `dComf -4.52%`).
+      - **Nhánh 2 tuân thủ sàn $\ge 277.15\text{ K}$ (`26_dirb_v3_combo_277`):** **`0.01540`** (**`-0.92%`** ngay cả khi so với `nmindui_orig` chạy tự do ban đêm, vượt luôn `alifeofavibecoder 0.01543` tự do!).
+- **Quyết định:**
+  1. **KHÓA CỨNG mã nguồn (`common/direction_b_policy.py`) và bộ số liệu tại mốc `0.00920` (`Sub #3 v3`) + `0.00941` (`Sub #2 Clean`).**
+  2. **KHÔNG chạy thêm vòng tuning `v4`** (`L3a` chế độ làm mát, quy gán đa người `|change|=2`, đường cong OAR nước nóng) vì lợi ích biên nhỏ (`~0.00010`), tăng độ phức tạp kỹ thuật và bề mặt bị hỏi vặn khi bảo vệ, đồng thời làm mất thời gian chạy lại toàn bộ hệ thống bảng kiểm định. Đẩy hai khe vật lý này thành nội dung **Limitations & Future Work** có bằng chứng giải phẫu định lượng.
+  3. **Bảng chính bài báo không cần fill các ô `---` của nhánh lịch sử (`v6`, `V27a`, `Phase A Sub #2`):** 4 mốc chính (`nmindui_orig`, `alifeofavibecoder`, `Sub #2 Clean`, `Sub #3 v3`) đã đủ 100% số liệu trên toàn bộ `Public LB + NB4-6 + OOD-12 + Stress-6 + 3-Seed`.
+  4. **Chuyển 100% nguồn lực sang viết báo cáo chuẩn [`PAPER_WRITING_RULES.md`](PAPER_WRITING_RULES.md), vẽ 4 hình vector IEEE và luyện Q&A bảo vệ.**
+- **Phương án bị từ chối:** Tiếp tục mở rộng `v4` (`L3a_cooling`, `|change|=2`, Nonlinear MPC) hoặc chạy lại `OOD-12`/`Stress-6` cho các nhánh lịch sử `v6`/`V27a`.
