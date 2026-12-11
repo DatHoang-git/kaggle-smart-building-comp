@@ -1,0 +1,45 @@
+[{"stream_name":"stderr","time":11.439188581,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.439286734,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.439292419,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.439295753,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.540694009,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.540746111,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.540751772,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.540756199,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.873018904,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":15.873089171,"data":"OUT_DIR=/kaggle/working/nb12b_v3_out\n"}
+,{"stream_name":"stdout","time":16.043811386,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb12b_v3_out/src\n"}
+,{"stream_name":"stdout","time":23.899839621,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":23.899896218,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":23.899901879,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":23.899930855,"data":"\n"}
+,{"stream_name":"stdout","time":23.899933633,"data":"Generating 1 building(s) with shape='composite': seeds [502]\n"}
+,{"stream_name":"stdout","time":23.899936605,"data":"  building_0502: shape=composite 658x393 ft, floors=2, AHUs\u003e=4, facade U=1.81 W/m2K, envelope C=0.72 MJ/m3K\n"}
+,{"stream_name":"stdout","time":25.652775288,"data":"    saved /kaggle/working/nb12b_v3_out/gen_buildings/building_0502.yaml\n"}
+,{"stream_name":"stdout","time":25.65283261,"data":"\n"}
+,{"stream_name":"stdout","time":25.652838594,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb12b_v3_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":51.669790681,"data":"Track 2 v3 scenarios (7): ['building_train_1/fairbanks_1', 'building_train_4/denver_2', 'building_train_1/atlanta_2', 'building_train_1/phoenix_5', 'building_train_8/singapore_7', 'building_train_1/minneapolis_1', 'building_0502/fairbanks_1']\n"}
+,{"stream_name":"stdout","time":51.692656964,"data":"\n"}
+,{"stream_name":"stdout","time":51.692719384,"data":"=== RUN BATCH: cached=0/7, todo=7 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":1340.70823513,"data":"  [1/7] building_train_1/atlanta_2 sd=17321 26_dirb_v3_combo_277       loss=0.00252 (5.80ms/st, max=36.89ms, nz=39) | ETA ~32.2m\n"}
+,{"stream_name":"stdout","time":1361.649308396,"data":"  [2/7] building_train_1/fairbanks_1 sd=17321 26_dirb_v3_combo_277       loss=0.04245 (7.38ms/st, max=54.09ms, nz=39) | ETA ~27.0m\n"}
+,{"stream_name":"stdout","time":1811.805857712,"data":"  [3/7] building_train_4/denver_2  sd=17321 26_dirb_v3_combo_277       loss=0.00440 (8.35ms/st, max=58.19ms, nz=54) | ETA ~24.2m\n"}
+,{"stream_name":"stdout","time":2131.687961151,"data":"  [4/7] building_train_8/singapore_7 sd=17321 26_dirb_v3_combo_277       loss=0.00508 (4.42ms/st, max=16.84ms, nz=30) | ETA ~16.0m\n"}
+,{"stream_name":"stdout","time":2540.429765592,"data":"  [5/7] building_train_1/phoenix_5 sd=17321 26_dirb_v3_combo_277       loss=0.01389 (4.86ms/st, max=20.27ms, nz=39) | ETA ~10.5m\n"}
+,{"stream_name":"stdout","time":2928.253612407,"data":"  [6/7] building_train_1/minneapolis_1 sd=17321 26_dirb_v3_combo_277       loss=0.02407 (5.56ms/st, max=54.23ms, nz=39) | ETA ~5.2m\n"}
+,{"stream_name":"stdout","time":3019.735503156,"data":"  [7/7] building_0502/fairbanks_1  sd=17321 26_dirb_v3_combo_277       loss=0.05688 (7.23ms/st, max=76.86ms, nz=45) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":3021.529074018,"data":"Batch finished in 49.5m; failed=0\n"}
+,{"stream_name":"stdout","time":3021.577227743,"data":"\n"}
+,{"stream_name":"stdout","time":3021.577282636,"data":"================ PAIRED REPORT vs 26_dirb_v3_combo_277 (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":3021.577301697,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":3021.577307009,"data":"26_dirb_v3_combo_277        7  0/7/ 0  0.02133    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   6.23  76.86  0.020 99.7/30.0 22.03\n"}
+,{"stream_name":"stdout","time":3021.577311857,"data":"Exported: nb12b_v3_track2_episodes.csv, nb12b_v3_track2_summary.csv, nb12b_v3_track2_summary.json, nb12b_v3_track2_table.tex\n"}
+,{"stream_name":"stderr","time":3028.035380296,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3028.035442375,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3028.288266248,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3028.288315273,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3029.613392538,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3029.720027532,"data":"[NbConvertApp] Writing 251617 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3033.735748992,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3034.568014983,"data":"[NbConvertApp] Writing 759747 bytes to __results__.html\n"}
+]

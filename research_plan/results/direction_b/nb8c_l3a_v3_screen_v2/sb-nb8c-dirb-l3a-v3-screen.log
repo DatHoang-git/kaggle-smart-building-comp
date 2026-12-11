@@ -1,0 +1,78 @@
+[{"stream_name":"stderr","time":9.795560642,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.795615654,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.795620529,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.795623504,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.590239286,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.590279081,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.59028471,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.590288776,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.322800662,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":13.322836288,"data":"OUT_DIR=/kaggle/working/nb8c_dirb_l3a_v3_out\n"}
+,{"stream_name":"stdout","time":13.466977183000001,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb8c_dirb_l3a_v3_out/src\n"}
+,{"stream_name":"stdout","time":20.566149219,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":20.566188627,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":20.566196704,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":20.566205138,"data":"\n"}
+,{"stream_name":"stdout","time":20.566208743,"data":"Generating 1 building(s) with shape='composite': seeds [502]\n"}
+,{"stream_name":"stdout","time":20.566212725,"data":"  building_0502: shape=composite 658x393 ft, floors=2, AHUs\u003e=4, facade U=1.81 W/m2K, envelope C=0.72 MJ/m3K\n"}
+,{"stream_name":"stdout","time":22.263231917,"data":"    saved /kaggle/working/nb8c_dirb_l3a_v3_out/gen_buildings/building_0502.yaml\n"}
+,{"stream_name":"stdout","time":22.263272924,"data":"\n"}
+,{"stream_name":"stdout","time":22.263277263,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb8c_dirb_l3a_v3_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":45.64397008,"data":"Scenarios (7): ['building_train_1/fairbanks_1', 'building_train_4/denver_2', 'building_train_1/atlanta_2', 'building_train_1/phoenix_5', 'building_train_8/singapore_7', 'building_train_1/minneapolis_1', 'building_0502/fairbanks_1']\n"}
+,{"stream_name":"stdout","time":45.644010057,"data":"Total jobs: 35\n"}
+,{"stream_name":"stdout","time":45.661148004,"data":"\n"}
+,{"stream_name":"stdout","time":45.661186908,"data":"=== RUN BATCH: cached=0/35, todo=35 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":3050.788087204,"data":"  [1/35] building_0502/fairbanks_1  sd=17321 15_dirb_full_clean         loss=0.05509 (5.61ms/st, max=21.90ms, nz=45) | ETA ~425.5m\n"}
+,{"stream_name":"stdout","time":3058.567698885,"data":"  [2/35] building_0502/fairbanks_1  sd=17321 16_dirb_l3a_v3_c10k        loss=0.05846 (+6.12%) (7.52ms/st, max=61.24ms, nz=45) | ETA ~413.6m\n"}
+,{"stream_name":"stdout","time":3063.727999281,"data":"  [3/35] building_0502/fairbanks_1  sd=17321 17_dirb_l3a_v3_c18k        loss=0.05471 (-0.69%) (7.26ms/st, max=50.81ms, nz=45) | ETA ~401.4m\n"}
+,{"stream_name":"stdout","time":3081.835872421,"data":"  [4/35] building_0502/fairbanks_1  sd=17321 18_dirb_l3a_v3_c30k        loss=0.05420 (-1.61%) (6.69ms/st, max=54.66ms, nz=45) | ETA ~389.7m\n"}
+,{"stream_name":"stdout","time":4274.215746318,"data":"  [5/35] building_train_1/fairbanks_1 sd=17321 15_dirb_full_clean         loss=0.04180 (5.06ms/st, max=21.41ms, nz=39) | ETA ~332.1m\n"}
+,{"stream_name":"stdout","time":4297.497893429,"data":"  [6/35] building_train_1/fairbanks_1 sd=17321 16_dirb_l3a_v3_c10k        loss=0.04191 (+0.24%) (6.75ms/st, max=53.64ms, nz=39) | ETA ~292.3m\n"}
+,{"stream_name":"stdout","time":4312.093328125,"data":"  [7/35] building_train_1/fairbanks_1 sd=17321 17_dirb_l3a_v3_c18k        loss=0.04128 (-1.25%) (6.57ms/st, max=60.55ms, nz=39) | ETA ~262.4m\n"}
+,{"stream_name":"stdout","time":5516.642968121,"data":"  [8/35] building_train_1/fairbanks_1 sd=17321 18_dirb_l3a_v3_c30k        loss=0.04105 (-1.81%) (6.57ms/st, max=54.18ms, nz=39) | ETA ~238.9m\n"}
+,{"stream_name":"stdout","time":5536.974621076,"data":"  [9/35] building_train_1/fairbanks_1 sd=17321 19_dirb_full_clean_277     loss=0.04301 (+2.87%) (5.89ms/st, max=22.83ms, nz=39) | ETA ~219.4m\n"}
+,{"stream_name":"stdout","time":5996.785936196,"data":"  [10/35] building_train_4/denver_2  sd=17321 15_dirb_full_clean         loss=0.00455 (6.11ms/st, max=22.03ms, nz=54) | ETA ~207.4m\n"}
+,{"stream_name":"stdout","time":6030.14778557,"data":"  [11/35] building_0502/fairbanks_1  sd=17321 19_dirb_full_clean_277     loss=0.05680 (+3.11%) (6.85ms/st, max=26.10ms, nz=45) | ETA ~208.1m\n"}
+,{"stream_name":"stdout","time":7267.759822211,"data":"  [12/35] building_train_4/denver_2  sd=17321 16_dirb_l3a_v3_c10k        loss=0.00443 (-2.71%) (8.44ms/st, max=49.46ms, nz=54) | ETA ~196.8m\n"}
+,{"stream_name":"stdout","time":7284.114329589,"data":"  [13/35] building_train_4/denver_2  sd=17321 17_dirb_l3a_v3_c18k        loss=0.00442 (-2.95%) (8.57ms/st, max=48.31ms, nz=54) | ETA ~186.1m\n"}
+,{"stream_name":"stdout","time":7747.471659863,"data":"  [14/35] building_train_4/denver_2  sd=17321 18_dirb_l3a_v3_c30k        loss=0.00442 (-2.86%) (8.41ms/st, max=44.04ms, nz=54) | ETA ~175.9m\n"}
+,{"stream_name":"stdout","time":7782.178077476,"data":"  [15/35] building_train_4/denver_2  sd=17321 19_dirb_full_clean_277     loss=0.00458 (+0.72%) (6.44ms/st, max=21.74ms, nz=54) | ETA ~166.1m\n"}
+,{"stream_name":"stdout","time":8573.241952947,"data":"  [16/35] building_train_1/atlanta_2 sd=17321 15_dirb_full_clean         loss=0.00257 (5.27ms/st, max=21.66ms, nz=39) | ETA ~154.3m\n"}
+,{"stream_name":"stdout","time":8610.825388575,"data":"  [17/35] building_train_1/atlanta_2 sd=17321 16_dirb_l3a_v3_c10k        loss=0.00256 (-0.57%) (6.08ms/st, max=58.60ms, nz=39) | ETA ~143.5m\n"}
+,{"stream_name":"stdout","time":9063.360936566,"data":"  [18/35] building_train_1/atlanta_2 sd=17321 17_dirb_l3a_v3_c18k        loss=0.00256 (-0.57%) (5.93ms/st, max=39.23ms, nz=39) | ETA ~133.2m\n"}
+,{"stream_name":"stdout","time":9092.530867437,"data":"  [19/35] building_train_1/atlanta_2 sd=17321 18_dirb_l3a_v3_c30k        loss=0.00256 (-0.57%) (5.98ms/st, max=42.24ms, nz=39) | ETA ~123.3m\n"}
+,{"stream_name":"stdout","time":9885.549278544,"data":"  [20/35] building_train_1/atlanta_2 sd=17321 19_dirb_full_clean_277     loss=0.00257 (+0.00%) (5.33ms/st, max=26.38ms, nz=39) | ETA ~113.9m\n"}
+,{"stream_name":"stdout","time":9926.165035511,"data":"  [21/35] building_train_1/phoenix_5 sd=17321 15_dirb_full_clean         loss=0.01394 (5.36ms/st, max=22.26ms, nz=39) | ETA ~104.9m\n"}
+,{"stream_name":"stdout","time":10373.38766202,"data":"  [22/35] building_train_1/phoenix_5 sd=17321 16_dirb_l3a_v3_c10k        loss=0.01419 (+1.85%) (5.54ms/st, max=29.54ms, nz=39) | ETA ~96.2m\n"}
+,{"stream_name":"stdout","time":10390.122326784,"data":"  [23/35] building_train_1/phoenix_5 sd=17321 17_dirb_l3a_v3_c18k        loss=0.01419 (+1.85%) (5.61ms/st, max=22.30ms, nz=39) | ETA ~87.8m\n"}
+,{"stream_name":"stdout","time":11198.710394519,"data":"  [24/35] building_train_8/singapore_7 sd=17321 15_dirb_full_clean         loss=0.00509 (4.65ms/st, max=39.96ms, nz=30) | ETA ~78.7m\n"}
+,{"stream_name":"stdout","time":11202.954255677,"data":"  [25/35] building_train_1/phoenix_5 sd=17321 18_dirb_l3a_v3_c30k        loss=0.01419 (+1.85%) (5.66ms/st, max=23.29ms, nz=39) | ETA ~70.9m\n"}
+,{"stream_name":"stdout","time":11220.326776199,"data":"  [26/35] building_train_8/singapore_7 sd=17321 16_dirb_l3a_v3_c10k        loss=0.00522 (+2.42%) (4.90ms/st, max=25.18ms, nz=30) | ETA ~62.5m\n"}
+,{"stream_name":"stdout","time":11256.278912293,"data":"  [27/35] building_train_1/phoenix_5 sd=17321 19_dirb_full_clean_277     loss=0.01394 (+0.00%) (5.49ms/st, max=20.70ms, nz=39) | ETA ~55.2m\n"}
+,{"stream_name":"stdout","time":12015.419619058,"data":"  [28/35] building_train_8/singapore_7 sd=17321 17_dirb_l3a_v3_c18k        loss=0.00522 (+2.42%) (4.75ms/st, max=21.87ms, nz=30) | ETA ~47.4m\n"}
+,{"stream_name":"stdout","time":12023.696393687,"data":"  [29/35] building_train_8/singapore_7 sd=17321 18_dirb_l3a_v3_c30k        loss=0.00522 (+2.42%) (4.82ms/st, max=24.96ms, nz=30) | ETA ~39.9m\n"}
+,{"stream_name":"stdout","time":12040.757400886,"data":"  [30/35] building_train_8/singapore_7 sd=17321 19_dirb_full_clean_277     loss=0.00509 (+0.00%) (4.71ms/st, max=18.84ms, nz=30) | ETA ~32.7m\n"}
+,{"stream_name":"stdout","time":12571.873008606,"data":"  [31/35] building_train_1/minneapolis_1 sd=17321 15_dirb_full_clean         loss=0.02384 (5.45ms/st, max=21.73ms, nz=39) | ETA ~26.1m\n"}
+,{"stream_name":"stdout","time":13288.849334539,"data":"  [32/35] building_train_1/minneapolis_1 sd=17321 17_dirb_l3a_v3_c18k        loss=0.02357 (-1.11%) (6.64ms/st, max=51.62ms, nz=39) | ETA ~19.4m\n"}
+,{"stream_name":"stdout","time":13289.464020519,"data":"  [33/35] building_train_1/minneapolis_1 sd=17321 16_dirb_l3a_v3_c10k        loss=0.02385 (+0.05%) (6.66ms/st, max=50.59ms, nz=39) | ETA ~12.9m\n"}
+,{"stream_name":"stdout","time":13295.68121423,"data":"  [34/35] building_train_1/minneapolis_1 sd=17321 18_dirb_l3a_v3_c30k        loss=0.02353 (-1.31%) (6.62ms/st, max=48.17ms, nz=39) | ETA ~6.4m\n"}
+,{"stream_name":"stdout","time":13612.720202182,"data":"  [35/35] building_train_1/minneapolis_1 sd=17321 19_dirb_full_clean_277     loss=0.02434 (+2.10%) (4.63ms/st, max=17.64ms, nz=39) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":13613.977768275,"data":"Batch finished in 226.1m; failed=0\n"}
+,{"stream_name":"stdout","time":13614.034779771,"data":"\n"}
+,{"stream_name":"stdout","time":13614.034812182,"data":"================ PAIRED REPORT vs 15_dirb_full_clean (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":13614.034818521,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":13614.034823383,"data":"15_dirb_full_clean          7  0/7/ 0  0.02098    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   5.36  39.96  0.019 99.8/20.9 15.20\n"}
+,{"stream_name":"stdout","time":13614.03482859,"data":"16_dirb_l3a_v3_c10k         7  2/0/ 5  0.02152    +2.54 [ -0.74, +3.04] 0.4531   +6.12   +5.19   6.55  61.24  0.022 99.9/20.5 14.98\n"}
+,{"stream_name":"stdout","time":13614.034851278,"data":"17_dirb_l3a_v3_c18k         7  5/0/ 2  0.02085    -0.64 [ -1.54, +0.97] 0.4531   +2.42   +0.41   6.48  60.55  0.021 100.0/20.4 14.85\n"}
+,{"stream_name":"stdout","time":13614.034856172,"data":"18_dirb_l3a_v3_c30k         7  5/0/ 2  0.02074    -1.17 [ -1.83, +0.84] 0.4531   +2.42   -1.68   6.39  54.66  0.020 99.9/20.2 15.16\n"}
+,{"stream_name":"stdout","time":13614.03485971,"data":"19_dirb_full_clean_277      7  0/3/ 4  0.02148    +2.35 [ +0.31, +2.20] 0.1250   +3.11   -1.88   5.62  26.38  0.019 99.8/20.8 15.47\n"}
+,{"stream_name":"stdout","time":13614.034863255,"data":"Exported: nb8c_dirb_l3a_v3_episodes.csv, nb8c_dirb_l3a_v3_summary.csv, nb8c_dirb_l3a_v3_summary.json, nb8c_dirb_l3a_v3_table.tex\n"}
+,{"stream_name":"stderr","time":13619.892735537,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":13619.892771501,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":13620.117325563,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":13620.117356569,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13621.170817726,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13621.272085048,"data":"[NbConvertApp] Writing 240447 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":13624.492352372,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13625.222282274,"data":"[NbConvertApp] Writing 730480 bytes to __results__.html\n"}
+]

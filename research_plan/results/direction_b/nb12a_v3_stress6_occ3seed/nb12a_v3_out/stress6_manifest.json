@@ -1,0 +1,74 @@
+[
+  {
+    "index": 0,
+    "seed": 814,
+    "building": "building_0814",
+    "weather": "fairbanks_1",
+    "scenario": "building_0814/fairbanks_1",
+    "nz": 25,
+    "n_ahu": 4,
+    "bucket": "small",
+    "yaml_sha256": "f6829887bc81",
+    "scen_dir": "/kaggle/working/nb12a_v3_out/gen_stress6_scenarios/building_0814/fairbanks_1"
+  },
+  {
+    "index": 1,
+    "seed": 818,
+    "building": "building_0818",
+    "weather": "minneapolis_1",
+    "scenario": "building_0818/minneapolis_1",
+    "nz": 65,
+    "n_ahu": 7,
+    "bucket": "large",
+    "yaml_sha256": "14bdb34b19f8",
+    "scen_dir": "/kaggle/working/nb12a_v3_out/gen_stress6_scenarios/building_0818/minneapolis_1"
+  },
+  {
+    "index": 2,
+    "seed": 815,
+    "building": "building_0815",
+    "weather": "denver_2",
+    "scenario": "building_0815/denver_2",
+    "nz": 21,
+    "n_ahu": 7,
+    "bucket": "small",
+    "yaml_sha256": "933a75ad703d",
+    "scen_dir": "/kaggle/working/nb12a_v3_out/gen_stress6_scenarios/building_0815/denver_2"
+  },
+  {
+    "index": 3,
+    "seed": 819,
+    "building": "building_0819",
+    "weather": "atlanta_2",
+    "scenario": "building_0819/atlanta_2",
+    "nz": 65,
+    "n_ahu": 7,
+    "bucket": "large",
+    "yaml_sha256": "e9ba31f73848",
+    "scen_dir": "/kaggle/working/nb12a_v3_out/gen_stress6_scenarios/building_0819/atlanta_2"
+  },
+  {
+    "index": 4,
+    "seed": 816,
+    "building": "building_0816",
+    "weather": "phoenix_5",
+    "scenario": "building_0816/phoenix_5",
+    "nz": 23,
+    "n_ahu": 5,
+    "bucket": "small",
+    "yaml_sha256": "78fce602fcc2",
+    "scen_dir": "/kaggle/working/nb12a_v3_out/gen_stress6_scenarios/building_0816/phoenix_5"
+  },
+  {
+    "index": 5,
+    "seed": 820,
+    "building": "building_0820",
+    "weather": "singapore_7",
+    "scenario": "building_0820/singapore_7",
+    "nz": 78,
+    "n_ahu": 8,
+    "bucket": "large",
+    "yaml_sha256": "85dd0794292f",
+    "scen_dir": "/kaggle/working/nb12a_v3_out/gen_stress6_scenarios/building_0820/singapore_7"
+  }
+]

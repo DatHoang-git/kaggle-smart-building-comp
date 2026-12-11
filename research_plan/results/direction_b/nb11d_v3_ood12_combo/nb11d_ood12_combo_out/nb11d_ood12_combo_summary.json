@@ -1,0 +1,37 @@
+[
+  {
+    "variant": "25_dirb_v3_combo",
+    "n": 12,
+    "W": 0,
+    "T": 12,
+    "L": 0,
+    "base_score": 0.024758905907237606,
+    "score": 0.024758905907237606,
+    "d_score_pct": 0.0,
+    "mean_rel_pct": 0.0,
+    "ci_lo_pct": 0.0,
+    "ci_hi_pct": 0.0,
+    "p_sign": 1.0,
+    "worst_pct": 0.0,
+    "d_comfort_pct": 0.0,
+    "d_energy_pct": 0.0,
+    "d_carbon_pct": 0.0,
+    "ms_per_step": 6.436437389098644,
+    "ms_max": 53.93549299969891,
+    "p1_rmse1_eff": 0.023958961415042692,
+    "gt_rel_tot": 77603,
+    "gt_rel_tp": 77267,
+    "gt_rel_fp": 336,
+    "gt_precision_pct": 99.5670270479234,
+    "gt_aft_recall_pct": 18.672817875561268,
+    "occ_mean_snr_ratio": 11.856692444334834,
+    "station_deltas_pct": {
+      "atlanta": 0.0,
+      "denver": 0.0,
+      "fairbanks": 0.0,
+      "minneapolis": 0.0,
+      "phoenix": 0.0,
+      "singapore": 0.0
+    }
+  }
+]

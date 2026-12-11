@@ -1,0 +1,39 @@
+[{"stream_name":"stderr","time":11.34881796,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.348871601,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.348876808,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.348880145,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.370528781,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.370567702,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.370573709,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.370578212,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.323538228,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":15.323577565,"data":"OUT_DIR=/kaggle/working/nb11c_occ3seed_hp_out\n"}
+,{"stream_name":"stdout","time":15.497612972,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb11c_occ3seed_hp_out/src\n"}
+,{"stream_name":"stdout","time":15.575242214,"data":"Total 3-seed jobs: 9\n"}
+,{"stream_name":"stdout","time":15.595921738,"data":"\n"}
+,{"stream_name":"stdout","time":15.595960767,"data":"=== RUN BATCH: cached=0/9, todo=9 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":1456.799001124,"data":"  [1/9] building_train_1/fairbanks_1 sd=17321 22_plus_occ_hp080          loss=0.04185 (6.57ms/st, max=104.21ms, nz=39) | ETA ~48.0m\n"}
+,{"stream_name":"stdout","time":1925.655046111,"data":"  [2/9] building_train_4/denver_2  sd=2026 22_plus_occ_hp080          loss=0.00451 (7.72ms/st, max=118.67ms, nz=54) | ETA ~48.8m\n"}
+,{"stream_name":"stdout","time":1927.479524752,"data":"  [3/9] building_train_4/denver_2  sd=99991 22_plus_occ_hp080          loss=0.00451 (7.70ms/st, max=114.35ms, nz=54) | ETA ~43.8m\n"}
+,{"stream_name":"stdout","time":1939.383561567,"data":"  [4/9] building_train_4/denver_2  sd=17321 22_plus_occ_hp080          loss=0.00451 (7.73ms/st, max=113.22ms, nz=54) | ETA ~37.4m\n"}
+,{"stream_name":"stdout","time":2822.696141101,"data":"  [5/9] building_train_8/singapore_7 sd=17321 22_plus_occ_hp080          loss=0.00508 (5.55ms/st, max=103.86ms, nz=30) | ETA ~26.9m\n"}
+,{"stream_name":"stdout","time":2832.646377662,"data":"  [6/9] building_train_8/singapore_7 sd=2026 22_plus_occ_hp080          loss=0.00508 (5.61ms/st, max=109.65ms, nz=30) | ETA ~18.7m\n"}
+,{"stream_name":"stdout","time":2861.349602508,"data":"  [7/9] building_train_1/fairbanks_1 sd=2026 22_plus_occ_hp080          loss=0.04171 (6.51ms/st, max=111.06ms, nz=39) | ETA ~12.3m\n"}
+,{"stream_name":"stdout","time":3156.075167703,"data":"  [8/9] building_train_1/fairbanks_1 sd=99991 22_plus_occ_hp080          loss=0.04185 (5.71ms/st, max=104.76ms, nz=39) | ETA ~6.0m\n"}
+,{"stream_name":"stdout","time":3376.179284761,"data":"  [9/9] building_train_8/singapore_7 sd=99991 22_plus_occ_hp080          loss=0.00507 (3.34ms/st, max=10.16ms, nz=30) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":3377.3570126,"data":"Batch finished in 56.0m; failed=0\n"}
+,{"stream_name":"stdout","time":3377.397290829,"data":"\n"}
+,{"stream_name":"stdout","time":3377.397328322,"data":"================ PAIRED REPORT vs 22_plus_occ_hp080 (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":3377.397356757,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":3377.397363264,"data":"22_plus_occ_hp080           9  0/9/ 0  0.01713    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   6.27 118.67  0.019 100.0/40.8 23.38\n"}
+,{"stream_name":"stdout","time":3377.397366769,"data":"  [OCC GATE] 22_plus_occ_hp080     : precision=99.970% (TP=113501, FP=34, tot=113535) | PASS(\u003e=99.8%)=True\n"}
+,{"stream_name":"stdout","time":3377.397370449,"data":"Exported: nb11c_occ3seed_hp_episodes.csv, nb11c_occ3seed_hp_summary.csv, nb11c_occ3seed_hp_summary.json, nb11c_occ3seed_hp_table.tex\n"}
+,{"stream_name":"stderr","time":3383.454471923,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3383.454516424,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3383.712336391,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3383.71237369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3384.847942462,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3384.966014239,"data":"[NbConvertApp] Writing 250806 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3388.877274546,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3389.690305856,"data":"[NbConvertApp] Writing 760839 bytes to __results__.html\n"}
+]

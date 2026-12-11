@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":9.507545755,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.507670541,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.507689992,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.507695371,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.325090177,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.32512921,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.325135829,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.325140376,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.02665282,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":13.026694515,"data":"OUT_DIR=/kaggle/working/nb11a_p2_out\n"}
+,{"stream_name":"stdout","time":13.187727278,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb11a_p2_out/src\n"}
+,{"stream_name":"stdout","time":19.811920863,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":19.811960327,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":20.019214773,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":20.019277424,"data":"\n"}
+,{"stream_name":"stdout","time":20.01928391,"data":"Generating 1 building(s) with shape='composite': seeds [502]\n"}
+,{"stream_name":"stdout","time":20.019288999,"data":"  building_0502: shape=composite 658x393 ft, floors=2, AHUs\u003e=4, facade U=1.81 W/m2K, envelope C=0.72 MJ/m3K\n"}
+,{"stream_name":"stdout","time":21.661371881,"data":"    saved /kaggle/working/nb11a_p2_out/gen_buildings/building_0502.yaml\n"}
+,{"stream_name":"stdout","time":21.66141744,"data":"\n"}
+,{"stream_name":"stdout","time":21.661422055,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11a_p2_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":45.97061747,"data":"Scenarios (7): ['building_train_1/fairbanks_1', 'building_train_4/denver_2', 'building_train_1/atlanta_2', 'building_train_1/phoenix_5', 'building_train_8/singapore_7', 'building_train_1/minneapolis_1', 'building_0502/fairbanks_1']\n"}
+,{"stream_name":"stdout","time":45.970660683,"data":"Total jobs: 21\n"}
+,{"stream_name":"stdout","time":45.991441677,"data":"\n"}
+,{"stream_name":"stdout","time":45.991486485,"data":"=== RUN BATCH: cached=0/21, todo=21 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":1458.394277549,"data":"  [1/21] building_train_1/fairbanks_1 sd=17321 23_plus_aci_a007           loss=0.04179 (5.74ms/st, max=30.22ms, nz=39) | ETA ~117.6m\n"}
+,{"stream_name":"stdout","time":2895.430241295,"data":"  [2/21] building_train_1/fairbanks_1 sd=17321 24_plus_oar_water          loss=0.04180 (+0.01%) (5.89ms/st, max=23.61ms, nz=39) | ETA ~112.7m\n"}
+,{"stream_name":"stdout","time":3536.005627265,"data":"  [3/21] building_0502/fairbanks_1  sd=17321 23_plus_aci_a007           loss=0.05512 (6.55ms/st, max=25.90ms, nz=45) | ETA ~158.4m\n"}
+,{"stream_name":"stdout","time":3536.610844803,"data":"  [4/21] building_0502/fairbanks_1  sd=17321 25_dirb_v3_combo           loss=0.05430 (-1.50%) (8.00ms/st, max=64.02ms, nz=45) | ETA ~174.0m\n"}
+,{"stream_name":"stdout","time":3564.161559636,"data":"  [5/21] building_0502/fairbanks_1  sd=17321 24_plus_oar_water          loss=0.05509 (-0.06%) (6.57ms/st, max=25.61ms, nz=45) | ETA ~177.9m\n"}
+,{"stream_name":"stdout","time":4376.612371369,"data":"  [6/21] building_train_1/fairbanks_1 sd=17321 25_dirb_v3_combo           loss=0.04111 (-1.63%) (7.91ms/st, max=90.05ms, nz=39) | ETA ~154.4m\n"}
+,{"stream_name":"stdout","time":5477.154652228,"data":"  [7/21] building_train_4/denver_2  sd=17321 23_plus_aci_a007           loss=0.00454 (7.18ms/st, max=29.27ms, nz=54) | ETA ~139.7m\n"}
+,{"stream_name":"stdout","time":5484.808403036,"data":"  [8/21] building_train_4/denver_2  sd=17321 24_plus_oar_water          loss=0.00455 (+0.15%) (7.26ms/st, max=32.40ms, nz=54) | ETA ~126.7m\n"}
+,{"stream_name":"stdout","time":5527.098914751,"data":"  [9/21] building_train_4/denver_2  sd=17321 25_dirb_v3_combo           loss=0.00438 (-3.64%) (9.75ms/st, max=68.08ms, nz=54) | ETA ~114.9m\n"}
+,{"stream_name":"stdout","time":5806.972933027,"data":"  [10/21] building_train_1/atlanta_2 sd=17321 23_plus_aci_a007           loss=0.00258 (5.84ms/st, max=22.35ms, nz=39) | ETA ~101.3m\n"}
+,{"stream_name":"stdout","time":6907.107071024,"data":"  [11/21] building_train_1/atlanta_2 sd=17321 24_plus_oar_water          loss=0.00255 (-0.88%) (5.80ms/st, max=23.40ms, nz=39) | ETA ~89.1m\n"}
+,{"stream_name":"stdout","time":6922.890728408,"data":"  [12/21] building_train_1/atlanta_2 sd=17321 25_dirb_v3_combo           loss=0.00252 (-2.21%) (6.65ms/st, max=51.83ms, nz=39) | ETA ~78.0m\n"}
+,{"stream_name":"stdout","time":6950.812737882,"data":"  [13/21] building_train_1/phoenix_5 sd=17321 23_plus_aci_a007           loss=0.01393 (5.82ms/st, max=20.58ms, nz=39) | ETA ~67.7m\n"}
+,{"stream_name":"stdout","time":7243.694677158,"data":"  [14/21] building_train_1/phoenix_5 sd=17321 24_plus_oar_water          loss=0.01394 (+0.02%) (5.94ms/st, max=25.96ms, nz=39) | ETA ~58.0m\n"}
+,{"stream_name":"stdout","time":7823.519978497,"data":"  [15/21] building_train_8/singapore_7 sd=17321 23_plus_aci_a007           loss=0.00510 (5.16ms/st, max=24.01ms, nz=30) | ETA ~47.9m\n"}
+,{"stream_name":"stdout","time":7851.189123063,"data":"  [16/21] building_train_8/singapore_7 sd=17321 24_plus_oar_water          loss=0.00509 (-0.03%) (5.13ms/st, max=20.79ms, nz=30) | ETA ~38.6m\n"}
+,{"stream_name":"stdout","time":8140.892952953,"data":"  [17/21] building_train_8/singapore_7 sd=17321 25_dirb_v3_combo           loss=0.00508 (-0.36%) (5.23ms/st, max=26.48ms, nz=30) | ETA ~29.9m\n"}
+,{"stream_name":"stdout","time":8350.591115175,"data":"  [18/21] building_train_1/phoenix_5 sd=17321 25_dirb_v3_combo           loss=0.01389 (-0.28%) (6.03ms/st, max=27.26ms, nz=39) | ETA ~22.2m\n"}
+,{"stream_name":"stdout","time":9129.721490792,"data":"  [19/21] building_train_1/minneapolis_1 sd=17321 24_plus_oar_water          loss=0.02383 (5.26ms/st, max=20.68ms, nz=39) | ETA ~14.6m\n"}
+,{"stream_name":"stdout","time":9139.557877274,"data":"  [20/21] building_train_1/minneapolis_1 sd=17321 23_plus_aci_a007           loss=0.02383 (5.49ms/st, max=22.14ms, nz=39) | ETA ~7.2m\n"}
+,{"stream_name":"stdout","time":9326.764943839,"data":"  [21/21] building_train_1/minneapolis_1 sd=17321 25_dirb_v3_combo           loss=0.02355 (-1.15%) (6.15ms/st, max=55.74ms, nz=39) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":9328.271134506,"data":"Batch finished in 154.7m; failed=0\n"}
+,{"stream_name":"stdout","time":9328.32138451,"data":"\n"}
+,{"stream_name":"stdout","time":9328.321434199,"data":"================ PAIRED REPORT vs 23_plus_aci_a007 (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":9328.321441268,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":9328.321447208,"data":"23_plus_aci_a007            7  0/7/ 0  0.02098    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   5.97  30.22  0.019 99.8/20.7 15.47\n"}
+,{"stream_name":"stdout","time":9328.321476113,"data":"24_plus_oar_water           7  3/0/ 4  0.02098    -0.02 [ -0.38, +0.06] 1.0000   +0.15   -0.05   5.98  32.40  0.019 99.8/20.8 15.32\n"}
+,{"stream_name":"stdout","time":9328.321483052,"data":"25_dirb_v3_combo            7  7/0/ 0  0.02069    -1.40 [ -2.37, -0.80] 0.0156   -0.28   -1.87   7.10  90.05  0.021 99.8/30.1 21.74\n"}
+,{"stream_name":"stdout","time":9328.321489894,"data":"Exported: nb11a_p2_episodes.csv, nb11a_p2_summary.csv, nb11a_p2_summary.json, nb11a_p2_table.tex\n"}
+,{"stream_name":"stderr","time":9335.33712491,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9335.337190595,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9335.682564306,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9335.682646263,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9337.313861083,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9337.450434956,"data":"[NbConvertApp] Writing 253583 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9341.48119601,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9342.364922044,"data":"[NbConvertApp] Writing 761444 bytes to __results__.html\n"}
+]

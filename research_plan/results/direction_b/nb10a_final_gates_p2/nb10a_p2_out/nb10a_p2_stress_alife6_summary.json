@@ -1,0 +1,37 @@
+[
+  {
+    "variant": "04_alifeofavibecoder",
+    "n": 6,
+    "W": 0,
+    "T": 6,
+    "L": 0,
+    "base_score": 0.016072893591168712,
+    "score": 0.016072893591168712,
+    "d_score_pct": 0.0,
+    "mean_rel_pct": 0.0,
+    "ci_lo_pct": 0.0,
+    "ci_hi_pct": 0.0,
+    "p_sign": 1.0,
+    "worst_pct": 0.0,
+    "d_comfort_pct": 0.0,
+    "d_energy_pct": 0.0,
+    "d_carbon_pct": 0.0,
+    "ms_per_step": 4.057524627022849,
+    "ms_max": 33.9286139997057,
+    "p1_rmse1_eff": 0.0,
+    "gt_rel_tot": 15440,
+    "gt_rel_tp": 15315,
+    "gt_rel_fp": 125,
+    "gt_precision_pct": 99.19041450777202,
+    "gt_aft_recall_pct": 8.235138209406854,
+    "occ_mean_snr_ratio": 14.811921287491705,
+    "station_deltas_pct": {
+      "atlanta": 0.0,
+      "denver": 0.0,
+      "fairbanks": 0.0,
+      "minneapolis": 0.0,
+      "phoenix": 0.0,
+      "singapore": 0.0
+    }
+  }
+]

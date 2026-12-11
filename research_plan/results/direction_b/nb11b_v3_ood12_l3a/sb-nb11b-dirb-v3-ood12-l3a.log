@@ -1,0 +1,286 @@
+[{"stream_name":"stderr","time":10.137601354,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.137670194,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.137677417999999,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.137681901,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.009623562,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.00968809,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.00969543,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.0096999,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.82854617,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":13.82858999,"data":"OUT_DIR=/kaggle/working/nb11b_ood12_l3a_out\n"}
+,{"stream_name":"stdout","time":13.988063237,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb11b_ood12_l3a_out/src\n"}
+,{"stream_name":"stdout","time":20.269252045,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":20.269303962,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":20.26931347,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":20.269321697,"data":"\n"}
+,{"stream_name":"stdout","time":20.269325385,"data":"Generating 1 building(s) with shape='composite': seeds [701]\n"}
+,{"stream_name":"stdout","time":20.269329291,"data":"  building_0701: shape=composite 543x427 ft, floors=2, AHUs\u003e=4, facade U=1.72 W/m2K, envelope C=0.51 MJ/m3K\n"}
+,{"stream_name":"stdout","time":21.70688634,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0701.yaml\n"}
+,{"stream_name":"stdout","time":21.70692834,"data":"\n"}
+,{"stream_name":"stdout","time":21.706933734,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":46.540866739,"data":"  [OOD-12 skip] seed=701 nz=106 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":46.737615408,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":46.737694361,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":46.737709639,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":46.737750214,"data":"\n"}
+,{"stream_name":"stdout","time":46.737753772,"data":"Generating 1 building(s) with shape='composite': seeds [702]\n"}
+,{"stream_name":"stdout","time":46.737756747,"data":"  building_0702: shape=composite 455x334 ft, floors=2, AHUs\u003e=5, facade U=1.84 W/m2K, envelope C=0.81 MJ/m3K\n"}
+,{"stream_name":"stdout","time":47.703025741,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0702.yaml\n"}
+,{"stream_name":"stdout","time":47.703064434,"data":"\n"}
+,{"stream_name":"stdout","time":47.70307122,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":62.046590775,"data":"  [OOD-12  1/12] building_0702/fairbanks_1    nz=22 na= 5 sha=f8a47e025777\n"}
+,{"stream_name":"stdout","time":62.257462053,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":62.257501794,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":62.257514778,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":62.25755027,"data":"\n"}
+,{"stream_name":"stdout","time":62.257554501,"data":"Generating 1 building(s) with shape='composite': seeds [703]\n"}
+,{"stream_name":"stdout","time":62.257558894,"data":"  building_0703: shape=composite 425x381 ft, floors=2, AHUs\u003e=3, facade U=1.60 W/m2K, envelope C=1.07 MJ/m3K\n"}
+,{"stream_name":"stdout","time":63.048983295,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0703.yaml\n"}
+,{"stream_name":"stdout","time":63.049020473,"data":"\n"}
+,{"stream_name":"stdout","time":63.049025452,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":76.77024222,"data":"  [OOD-12  2/12] building_0703/minneapolis_1  nz=38 na= 4 sha=87563693b5e1\n"}
+,{"stream_name":"stdout","time":76.966159801,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":76.966200754,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":76.966205969,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":76.96623339,"data":"\n"}
+,{"stream_name":"stdout","time":76.966237377,"data":"Generating 1 building(s) with shape='composite': seeds [704]\n"}
+,{"stream_name":"stdout","time":76.966414049,"data":"  building_0704: shape=composite 590x483 ft, floors=4, AHUs\u003e=4, facade U=1.18 W/m2K, envelope C=0.39 MJ/m3K\n"}
+,{"stream_name":"stdout","time":83.416942133,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0704.yaml\n"}
+,{"stream_name":"stdout","time":83.416992102,"data":"\n"}
+,{"stream_name":"stdout","time":83.416998394,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":132.857888166,"data":"  [OOD-12 skip] seed=704 nz=99 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":133.054300507,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":133.05434679,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":133.054353176,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":133.054361153,"data":"\n"}
+,{"stream_name":"stdout","time":133.054366092,"data":"Generating 1 building(s) with shape='composite': seeds [705]\n"}
+,{"stream_name":"stdout","time":133.054371607,"data":"  building_0705: shape=composite 532x302 ft, floors=3, AHUs\u003e=7, facade U=1.99 W/m2K, envelope C=0.38 MJ/m3K\n"}
+,{"stream_name":"stdout","time":137.253880949,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0705.yaml\n"}
+,{"stream_name":"stdout","time":137.253929716,"data":"\n"}
+,{"stream_name":"stdout","time":137.253935053,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":163.988932601,"data":"  [OOD-12  3/12] building_0705/denver_2       nz=60 na= 7 sha=fc073e4a0dff\n"}
+,{"stream_name":"stdout","time":164.183408115,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":164.183452338,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":164.183459288,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":164.183498511,"data":"\n"}
+,{"stream_name":"stdout","time":164.183502945,"data":"Generating 1 building(s) with shape='composite': seeds [706]\n"}
+,{"stream_name":"stdout","time":164.183507275,"data":"  building_0706: shape=composite 535x469 ft, floors=4, AHUs\u003e=7, facade U=1.19 W/m2K, envelope C=0.49 MJ/m3K\n"}
+,{"stream_name":"stdout","time":166.503029857,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0706.yaml\n"}
+,{"stream_name":"stdout","time":166.503111932,"data":"\n"}
+,{"stream_name":"stdout","time":166.503118791,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":210.871014516,"data":"  [OOD-12  4/12] building_0706/atlanta_2      nz=64 na= 7 sha=f15337d23bde\n"}
+,{"stream_name":"stdout","time":211.066887661,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":211.066930157,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":211.066936452,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":211.066944553,"data":"\n"}
+,{"stream_name":"stdout","time":211.066949724,"data":"Generating 1 building(s) with shape='composite': seeds [707]\n"}
+,{"stream_name":"stdout","time":211.066954933,"data":"  building_0707: shape=composite 409x455 ft, floors=4, AHUs\u003e=3, facade U=1.39 W/m2K, envelope C=1.90 MJ/m3K\n"}
+,{"stream_name":"stdout","time":212.838596901,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0707.yaml\n"}
+,{"stream_name":"stdout","time":212.838643357,"data":"\n"}
+,{"stream_name":"stdout","time":212.83865653,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":245.098058587,"data":"  [OOD-12  5/12] building_0707/phoenix_5      nz=42 na= 5 sha=fee029755487\n"}
+,{"stream_name":"stdout","time":245.295264955,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":245.29531252,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":245.295318978,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":245.295351309,"data":"\n"}
+,{"stream_name":"stdout","time":245.295355305,"data":"Generating 1 building(s) with shape='composite': seeds [708]\n"}
+,{"stream_name":"stdout","time":245.295359305,"data":"  building_0708: shape=composite 463x489 ft, floors=4, AHUs\u003e=7, facade U=1.04 W/m2K, envelope C=1.23 MJ/m3K\n"}
+,{"stream_name":"stdout","time":247.238429615,"data":"    skipped seed 708: seed 708 produces 2 zone(s) below the 20.0 m2 minimum floor area (smallest 4.68 m2): room_112 4.68 m2, room_81 10.92 m2. A zone this small is a floor plan artifact, not a room, and it diverges in simulation. min_room_size does not control the realised minimum, so change the seed and measure again rather than raising min_room_size.\n"}
+,{"stream_name":"stdout","time":247.238485004,"data":"\n"}
+,{"stream_name":"stdout","time":247.238491499,"data":"Done. Wrote 0 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":247.238496646,"data":"Skipped 1 seed(s) whose floor plan has a zone below the minimum floor area: [708]. Pick other seeds to replace them.\n"}
+,{"stream_name":"stdout","time":247.238500947,"data":"  [OOD-12 skip-gen] seed=708 exited with code=1\n"}
+,{"stream_name":"stdout","time":247.43886958,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":247.438910322,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":247.438914452,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":247.438918921,"data":"\n"}
+,{"stream_name":"stdout","time":247.438921546,"data":"Generating 1 building(s) with shape='composite': seeds [709]\n"}
+,{"stream_name":"stdout","time":247.438924311,"data":"  building_0709: shape=composite 673x477 ft, floors=3, AHUs\u003e=6, facade U=1.52 W/m2K, envelope C=1.49 MJ/m3K\n"}
+,{"stream_name":"stdout","time":252.083630447,"data":"    skipped seed 709: seed 709 produces 1 zone(s) below the 20.0 m2 minimum floor area (smallest 4.00 m2): room_1 4.00 m2. A zone this small is a floor plan artifact, not a room, and it diverges in simulation. min_room_size does not control the realised minimum, so change the seed and measure again rather than raising min_room_size.\n"}
+,{"stream_name":"stdout","time":252.083716275,"data":"\n"}
+,{"stream_name":"stdout","time":252.083723945,"data":"Done. Wrote 0 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":252.083729167,"data":"Skipped 1 seed(s) whose floor plan has a zone below the minimum floor area: [709]. Pick other seeds to replace them.\n"}
+,{"stream_name":"stdout","time":252.083751102,"data":"  [OOD-12 skip-gen] seed=709 exited with code=1\n"}
+,{"stream_name":"stdout","time":252.284181961,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":252.284234743,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":252.284241131,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":252.284245811,"data":"\n"}
+,{"stream_name":"stdout","time":252.284248476,"data":"Generating 1 building(s) with shape='composite': seeds [710]\n"}
+,{"stream_name":"stdout","time":252.284251447,"data":"  building_0710: shape=composite 594x475 ft, floors=4, AHUs\u003e=3, facade U=1.30 W/m2K, envelope C=0.49 MJ/m3K\n"}
+,{"stream_name":"stdout","time":256.400581104,"data":"    skipped seed 710: seed 710 produces 1 zone(s) below the 20.0 m2 minimum floor area (smallest 16.00 m2): room_51 16.00 m2. A zone this small is a floor plan artifact, not a room, and it diverges in simulation. min_room_size does not control the realised minimum, so change the seed and measure again rather than raising min_room_size.\n"}
+,{"stream_name":"stdout","time":256.400617655,"data":"\n"}
+,{"stream_name":"stdout","time":256.400623588,"data":"Done. Wrote 0 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":256.400629577,"data":"Skipped 1 seed(s) whose floor plan has a zone below the minimum floor area: [710]. Pick other seeds to replace them.\n"}
+,{"stream_name":"stdout","time":256.400635145,"data":"  [OOD-12 skip-gen] seed=710 exited with code=1\n"}
+,{"stream_name":"stdout","time":256.601084428,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":256.601199052,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":256.60125833,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":256.601266274,"data":"\n"}
+,{"stream_name":"stdout","time":256.601271006,"data":"Generating 1 building(s) with shape='composite': seeds [711]\n"}
+,{"stream_name":"stdout","time":256.601275787,"data":"  building_0711: shape=composite 648x400 ft, floors=4, AHUs\u003e=4, facade U=1.67 W/m2K, envelope C=0.56 MJ/m3K\n"}
+,{"stream_name":"stdout","time":258.890139507,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0711.yaml\n"}
+,{"stream_name":"stdout","time":258.890183269,"data":"\n"}
+,{"stream_name":"stdout","time":258.890188206,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":306.286591381,"data":"  [OOD-12 skip] seed=711 nz=144 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":306.480141393,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":306.480182201,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":306.480188493,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":306.48019652,"data":"\n"}
+,{"stream_name":"stdout","time":306.480201402,"data":"Generating 1 building(s) with shape='composite': seeds [712]\n"}
+,{"stream_name":"stdout","time":306.480206543,"data":"  building_0712: shape=composite 549x459 ft, floors=3, AHUs\u003e=5, facade U=2.06 W/m2K, envelope C=1.75 MJ/m3K\n"}
+,{"stream_name":"stdout","time":310.885588042,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0712.yaml\n"}
+,{"stream_name":"stdout","time":310.885627962,"data":"\n"}
+,{"stream_name":"stdout","time":310.885633913,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":342.694202061,"data":"  [OOD-12 skip] seed=712 nz=69 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":342.889032644,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":342.88907434,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":342.889080942,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":342.889088687,"data":"\n"}
+,{"stream_name":"stdout","time":342.889093581,"data":"Generating 1 building(s) with shape='composite': seeds [713]\n"}
+,{"stream_name":"stdout","time":342.889098576,"data":"  building_0713: shape=composite 599x463 ft, floors=3, AHUs\u003e=5, facade U=1.04 W/m2K, envelope C=0.36 MJ/m3K\n"}
+,{"stream_name":"stdout","time":344.896909526,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0713.yaml\n"}
+,{"stream_name":"stdout","time":344.89698957,"data":"\n"}
+,{"stream_name":"stdout","time":344.896997971,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":379.06883602,"data":"  [OOD-12 skip] seed=713 nz=115 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":379.264576231,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":379.264621909,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":379.264632878,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":379.264642794,"data":"\n"}
+,{"stream_name":"stdout","time":379.264653323,"data":"Generating 1 building(s) with shape='composite': seeds [714]\n"}
+,{"stream_name":"stdout","time":379.264657801,"data":"  building_0714: shape=composite 459x317 ft, floors=3, AHUs\u003e=3, facade U=1.34 W/m2K, envelope C=0.44 MJ/m3K\n"}
+,{"stream_name":"stdout","time":380.38274721,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0714.yaml\n"}
+,{"stream_name":"stdout","time":380.382792659,"data":"\n"}
+,{"stream_name":"stdout","time":380.382799811,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":400.566607563,"data":"  [OOD-12 skip] seed=714 nz=106 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":400.767702176,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":400.767748999,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":400.767756358,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":400.767764904,"data":"\n"}
+,{"stream_name":"stdout","time":400.76777044,"data":"Generating 1 building(s) with shape='composite': seeds [715]\n"}
+,{"stream_name":"stdout","time":400.767776397,"data":"  building_0715: shape=composite 662x319 ft, floors=2, AHUs\u003e=5, facade U=1.87 W/m2K, envelope C=1.64 MJ/m3K\n"}
+,{"stream_name":"stdout","time":402.151771341,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0715.yaml\n"}
+,{"stream_name":"stdout","time":402.15181483,"data":"\n"}
+,{"stream_name":"stdout","time":402.151851679,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":420.603806867,"data":"  [OOD-12  6/12] building_0715/singapore_7    nz=31 na= 5 sha=86dc00227296\n"}
+,{"stream_name":"stdout","time":420.798782462,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":420.798819387,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":420.798825874,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":420.798833572,"data":"\n"}
+,{"stream_name":"stdout","time":420.798838773,"data":"Generating 1 building(s) with shape='composite': seeds [716]\n"}
+,{"stream_name":"stdout","time":420.79884415,"data":"  building_0716: shape=composite 483x419 ft, floors=4, AHUs\u003e=6, facade U=1.75 W/m2K, envelope C=1.11 MJ/m3K\n"}
+,{"stream_name":"stdout","time":422.536744753,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0716.yaml\n"}
+,{"stream_name":"stdout","time":422.536791563,"data":"\n"}
+,{"stream_name":"stdout","time":422.536798348,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":453.433724693,"data":"  [OOD-12  7/12] building_0716/fairbanks_1    nz=60 na= 6 sha=d1e1076b0c7d\n"}
+,{"stream_name":"stdout","time":453.626938589,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":453.626991206,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":453.626997838,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":453.627003147,"data":"\n"}
+,{"stream_name":"stdout","time":453.627006567,"data":"Generating 1 building(s) with shape='composite': seeds [717]\n"}
+,{"stream_name":"stdout","time":453.627010306,"data":"  building_0717: shape=composite 521x473 ft, floors=2, AHUs\u003e=4, facade U=1.79 W/m2K, envelope C=1.24 MJ/m3K\n"}
+,{"stream_name":"stdout","time":455.649793539,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0717.yaml\n"}
+,{"stream_name":"stdout","time":455.649844506,"data":"\n"}
+,{"stream_name":"stdout","time":455.649888201,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":478.004137427,"data":"  [OOD-12  8/12] building_0717/minneapolis_1  nz=30 na= 4 sha=b55fdf6a6f10\n"}
+,{"stream_name":"stdout","time":478.204688565,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":478.204732288,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":478.204738442,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":478.20474646,"data":"\n"}
+,{"stream_name":"stdout","time":478.204750932,"data":"Generating 1 building(s) with shape='composite': seeds [718]\n"}
+,{"stream_name":"stdout","time":478.20475532,"data":"  building_0718: shape=composite 533x492 ft, floors=4, AHUs\u003e=6, facade U=1.82 W/m2K, envelope C=1.58 MJ/m3K\n"}
+,{"stream_name":"stdout","time":480.613367344,"data":"    skipped seed 718: seed 718 produces 5 zone(s) below the 20.0 m2 minimum floor area (smallest 3.20 m2): room_43 3.20 m2, room_59 4.00 m2, room_58 4.64 m2, room_146 10.04 m2, room_145 11.68 m2. A zone this small is a floor plan artifact, not a room, and it diverges in simulation. min_room_size does not control the realised minimum, so change the seed and measure again rather than raising min_room_size.\n"}
+,{"stream_name":"stdout","time":480.613411416,"data":"\n"}
+,{"stream_name":"stdout","time":480.613416094,"data":"Done. Wrote 0 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":480.613419277,"data":"Skipped 1 seed(s) whose floor plan has a zone below the minimum floor area: [718]. Pick other seeds to replace them.\n"}
+,{"stream_name":"stdout","time":480.613422649,"data":"  [OOD-12 skip-gen] seed=718 exited with code=1\n"}
+,{"stream_name":"stdout","time":480.815344625,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":480.815416772,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":480.815423613,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":480.81543057,"data":"\n"}
+,{"stream_name":"stdout","time":480.815434561,"data":"Generating 1 building(s) with shape='composite': seeds [719]\n"}
+,{"stream_name":"stdout","time":480.815461006,"data":"  building_0719: shape=composite 541x478 ft, floors=2, AHUs\u003e=7, facade U=1.57 W/m2K, envelope C=0.76 MJ/m3K\n"}
+,{"stream_name":"stdout","time":482.198822425,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0719.yaml\n"}
+,{"stream_name":"stdout","time":482.198863568,"data":"\n"}
+,{"stream_name":"stdout","time":482.198868392,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":507.704680192,"data":"  [OOD-12  9/12] building_0719/denver_2       nz=51 na= 7 sha=be1bdde59a54\n"}
+,{"stream_name":"stdout","time":507.898689887,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":507.898729323,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":507.898735432,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":507.898743372,"data":"\n"}
+,{"stream_name":"stdout","time":507.898748231,"data":"Generating 1 building(s) with shape='composite': seeds [720]\n"}
+,{"stream_name":"stdout","time":507.898753342,"data":"  building_0720: shape=composite 479x303 ft, floors=4, AHUs\u003e=7, facade U=1.18 W/m2K, envelope C=1.59 MJ/m3K\n"}
+,{"stream_name":"stdout","time":510.537009065,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0720.yaml\n"}
+,{"stream_name":"stdout","time":510.537050499,"data":"\n"}
+,{"stream_name":"stdout","time":510.537056588,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":534.30261326,"data":"  [OOD-12 skip] seed=720 nz=81 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":534.503670172,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":534.503712731,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":534.503719847,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":534.503728328,"data":"\n"}
+,{"stream_name":"stdout","time":534.503733522,"data":"Generating 1 building(s) with shape='composite': seeds [721]\n"}
+,{"stream_name":"stdout","time":534.503738941,"data":"  building_0721: shape=composite 478x486 ft, floors=3, AHUs\u003e=6, facade U=1.12 W/m2K, envelope C=0.67 MJ/m3K\n"}
+,{"stream_name":"stdout","time":536.195880608,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0721.yaml\n"}
+,{"stream_name":"stdout","time":536.196019918,"data":"\n"}
+,{"stream_name":"stdout","time":536.196026871,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":568.294507872,"data":"  [OOD-12 skip] seed=721 nz=152 outside [20, 65]\n"}
+,{"stream_name":"stdout","time":568.488862185,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":568.488906255,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":568.48891218,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":568.488933755,"data":"\n"}
+,{"stream_name":"stdout","time":568.488939424,"data":"Generating 1 building(s) with shape='composite': seeds [722]\n"}
+,{"stream_name":"stdout","time":568.488945172,"data":"  building_0722: shape=composite 477x346 ft, floors=3, AHUs\u003e=4, facade U=1.91 W/m2K, envelope C=0.48 MJ/m3K\n"}
+,{"stream_name":"stdout","time":569.959333385,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0722.yaml\n"}
+,{"stream_name":"stdout","time":569.959372739,"data":"\n"}
+,{"stream_name":"stdout","time":569.959378544,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":591.577146242,"data":"  [OOD-12 10/12] building_0722/atlanta_2      nz=33 na= 4 sha=a86a8a31a4e0\n"}
+,{"stream_name":"stdout","time":591.777375403,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":591.777418081,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":591.777424394,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":591.77743233,"data":"\n"}
+,{"stream_name":"stdout","time":591.777437154,"data":"Generating 1 building(s) with shape='composite': seeds [723]\n"}
+,{"stream_name":"stdout","time":591.777442547,"data":"  building_0723: shape=composite 677x344 ft, floors=2, AHUs\u003e=7, facade U=1.64 W/m2K, envelope C=1.08 MJ/m3K\n"}
+,{"stream_name":"stdout","time":596.672576109,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0723.yaml\n"}
+,{"stream_name":"stdout","time":596.672618438,"data":"\n"}
+,{"stream_name":"stdout","time":596.67262379,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":623.999015541,"data":"  [OOD-12 11/12] building_0723/phoenix_5      nz=64 na= 7 sha=23bb6cea685a\n"}
+,{"stream_name":"stdout","time":624.193151584,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":624.193195909,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":624.193202854,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":624.193210375,"data":"\n"}
+,{"stream_name":"stdout","time":624.193220405,"data":"Generating 1 building(s) with shape='composite': seeds [724]\n"}
+,{"stream_name":"stdout","time":624.193224056,"data":"  building_0724: shape=composite 548x493 ft, floors=2, AHUs\u003e=5, facade U=1.56 W/m2K, envelope C=1.51 MJ/m3K\n"}
+,{"stream_name":"stdout","time":630.968352989,"data":"    saved /kaggle/working/nb11b_ood12_l3a_out/gen_buildings/building_0724.yaml\n"}
+,{"stream_name":"stdout","time":630.968400074,"data":"\n"}
+,{"stream_name":"stdout","time":630.968406095,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb11b_ood12_l3a_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":665.317901847,"data":"  [OOD-12 12/12] building_0724/singapore_7    nz=37 na= 5 sha=43593c30b6f9\n"}
+,{"stream_name":"stdout","time":665.319166892,"data":"OOD-12 Scenarios (12): ['building_0702/fairbanks_1', 'building_0703/minneapolis_1', 'building_0705/denver_2', 'building_0706/atlanta_2', 'building_0707/phoenix_5', 'building_0715/singapore_7', 'building_0716/fairbanks_1', 'building_0717/minneapolis_1', 'building_0719/denver_2', 'building_0722/atlanta_2', 'building_0723/phoenix_5', 'building_0724/singapore_7']\n"}
+,{"stream_name":"stdout","time":665.319194054,"data":"Total jobs: 12\n"}
+,{"stream_name":"stdout","time":665.344200174,"data":"\n"}
+,{"stream_name":"stdout","time":665.344264367,"data":"=== RUN BATCH: cached=0/12, todo=12 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":3564.649480779,"data":"  [1/12] building_0723/phoenix_5    sd=17321 20_l3a_v3_fix_c30k         loss=0.01458 (7.86ms/st, max=26.09ms, nz=64) | ETA ~132.8m\n"}
+,{"stream_name":"stdout","time":3673.023453726,"data":"  [2/12] building_0705/denver_2     sd=17321 20_l3a_v3_fix_c30k         loss=0.01223 (10.09ms/st, max=57.06ms, nz=60) | ETA ~123.0m\n"}
+,{"stream_name":"stdout","time":4811.093447725,"data":"  [3/12] building_0716/fairbanks_1  sd=17321 20_l3a_v3_fix_c30k         loss=0.07908 (8.62ms/st, max=92.06ms, nz=60) | ETA ~125.6m\n"}
+,{"stream_name":"stdout","time":6559.746553289,"data":"  [4/12] building_0706/atlanta_2    sd=17321 20_l3a_v3_fix_c30k         loss=0.00544 (8.40ms/st, max=58.67ms, nz=64) | ETA ~132.8m\n"}
+,{"stream_name":"stdout","time":6640.483987475,"data":"  [5/12] building_0703/minneapolis_1 sd=17321 20_l3a_v3_fix_c30k         loss=0.03135 (7.43ms/st, max=55.48ms, nz=38) | ETA ~103.7m\n"}
+,{"stream_name":"stdout","time":7754.02088117,"data":"  [6/12] building_0719/denver_2     sd=17321 20_l3a_v3_fix_c30k         loss=0.00356 (9.09ms/st, max=58.22ms, nz=51) | ETA ~91.5m\n"}
+,{"stream_name":"stdout","time":7772.878064859,"data":"  [7/12] building_0707/phoenix_5    sd=17321 20_l3a_v3_fix_c30k         loss=0.03400 (6.51ms/st, max=23.24ms, nz=42) | ETA ~77.6m\n"}
+,{"stream_name":"stdout","time":9270.852839344,"data":"  [8/12] building_0722/atlanta_2    sd=17321 20_l3a_v3_fix_c30k         loss=0.00845 (6.74ms/st, max=55.52ms, nz=33) | ETA ~59.8m\n"}
+,{"stream_name":"stdout","time":9598.76377329,"data":"  [9/12] building_0724/singapore_7  sd=17321 20_l3a_v3_fix_c30k         loss=0.01340 (6.06ms/st, max=23.20ms, nz=37) | ETA ~44.1m\n"}
+,{"stream_name":"stdout","time":10198.084758693,"data":"  [10/12] building_0715/singapore_7  sd=17321 20_l3a_v3_fix_c30k         loss=0.01088 (5.64ms/st, max=21.93ms, nz=31) | ETA ~28.5m\n"}
+,{"stream_name":"stdout","time":10390.647821747,"data":"  [11/12] building_0717/minneapolis_1 sd=17321 20_l3a_v3_fix_c30k         loss=0.03755 (6.17ms/st, max=60.79ms, nz=30) | ETA ~13.9m\n"}
+,{"stream_name":"stdout","time":10718.601925682,"data":"  [12/12] building_0702/fairbanks_1  sd=17321 20_l3a_v3_fix_c30k         loss=0.04779 (5.05ms/st, max=58.43ms, nz=22) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":10719.86521281,"data":"Batch finished in 167.6m; failed=0\n"}
+,{"stream_name":"stdout","time":10719.907750872,"data":"\n"}
+,{"stream_name":"stdout","time":10719.90780782,"data":"================ PAIRED REPORT vs 20_l3a_v3_fix_c30k (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":10719.907816051,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":10719.907823147,"data":"20_l3a_v3_fix_c30k         12  0/12/ 0  0.02486    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   7.31  92.06  0.024 99.4/ 7.9  9.17\n"}
+,{"stream_name":"stdout","time":10719.907829148,"data":"Exported: nb11b_ood12_l3a_episodes.csv, nb11b_ood12_l3a_summary.csv, nb11b_ood12_l3a_summary.json, nb11b_ood12_l3a_table.tex\n"}
+,{"stream_name":"stderr","time":10725.93937474,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10725.939417429,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10726.177042086,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10726.177077026,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10727.263973614,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":10727.379043542,"data":"[NbConvertApp] Writing 286100 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":10730.882872822,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10731.68653023,"data":"[NbConvertApp] Writing 801846 bytes to __results__.html\n"}
+]

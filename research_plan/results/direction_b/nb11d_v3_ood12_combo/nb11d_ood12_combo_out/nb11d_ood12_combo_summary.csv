@@ -1,0 +1,2 @@
+variant,n,W,T,L,base_score,score,d_score_pct,mean_rel_pct,ci_lo_pct,ci_hi_pct,p_sign,worst_pct,d_comfort_pct,d_energy_pct,d_carbon_pct,ms_per_step,ms_max,p1_rmse1_eff,gt_rel_tot,gt_rel_tp,gt_rel_fp,gt_precision_pct,gt_aft_recall_pct,occ_mean_snr_ratio
+25_dirb_v3_combo,12,0,12,0,0.024758905907237606,0.024758905907237606,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,6.436437389098644,53.93549299969891,0.023958961415042692,77603,77267,336,99.5670270479234,18.672817875561268,11.856692444334834
