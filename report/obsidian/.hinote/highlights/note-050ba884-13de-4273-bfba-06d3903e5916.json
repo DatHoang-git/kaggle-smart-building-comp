@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "lastModified": 1796979500419,
+  "highlights": {
+    "highlight-214b122b-a4a7-4dbe-b2b8-dbbcec1deedb": {
+      "text": "The continuous vector $a_t^{\\text{cont}} \\in [-1, 1]^{3K + 2 + 2V}$ controls each AHU (supply temperature, duct pressure, recirculation) and boiler plant (water temperature, pump pressure). It also sets each zone's variable-air-volume box commands (airflow damper opening and local reheat valve). The simulator enforces several hard physical limits [3]: active AHUs provide cooling only (with a cooling efficiency of $3.5$) and recirculate at most $70\\%$ of return air. All heating therefore comes from zone reheat coils warming an airstream with at least $30\\%$ outdoor air. A central boiler tank feeds these coils, and its supply water warms gradually once heating begins. Active fans require at least $200\\text{ Pa}$ of static pressure (up to $2{,}000\\text{ Pa}$, with fan power scaling as pressure$^{1.5}$ at fixed damper opening). Active zone dampers stay at or above $0.10$, zone discharge air cannot exceed $308.15\\text{ K}$, and each present occupant adds $70\\text{ W}$ of heat. In addition, the building schedule omits public holidays, so scheduled comfort hours remain active even when the building is empty.",
+      "position": 1878,
+      "created": 1796979466955,
+      "updated": 1796979500419,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "ext{disc}} \\in \\{0, 1\\}^{K+1}$ turns each AHU and the hot-water pump on or off.",
+      "contextAfter": "Let $\\delta_{z,t} = \\max(0,\\, T^{\\text{lo}} - T_{z,t},\\, T_{z,t} - T^{\\text{hi",
+      "textFingerprint": "The continuous vector $a_t^{\\text{cont}} \\in [-1, 1]^{3K + 2 + 2V}$ controls each AHU (supply temperature, duct pressure, recirculation) and boiler plant (water temperature, pump pressure). It also sets each zone's variable-air-volume box commands (airflow damper opening and local reheat valve). The simulator enforces several hard physical limits [3]: active AHUs provide cooling only (with a cooling efficiency of $3.5$) and recirculate at most $70\\%$ of return air. All heating therefore comes from zone reheat coils warming an airstream with at least $30\\%$ outdoor air. A central boiler tank feeds these coils, and its supply water warms gradually once heating begins. Active fans require at least $200\\text{ Pa}$ of static pressure (up to $2{,}000\\text{ Pa}$, with fan power scaling as pressure$^{1.5}$ at fixed damper opening). Active zone dampers stay at or above $0.10$, zone discharge air cannot exceed $308.15\\text{ K}$, and each present occupant adds $70\\text{ W}$ of heat. In addition, the building schedule omits public holidays, so scheduled comfort hours remain active even when the building is empty.",
+      "comments": [
+        {
+          "id": "comment-1796979466955-n5vx8q6c6",
+          "content": "Với lại cái phần problem definition hơi dài, không biết là bạn có thể rút ngắn nó không? Để rút gọn nó như kiểu một cái phần nhỏ ở trong phần methodology, ở trước cái phần trước khi đi vào cái phần mô hình chính thì sẽ nói qua về định nghĩa của bài toán và formulation của nó. Không thể viết dài quá như thế này được, nó sẽ chiếm hết dung lượng của các phần khác mất. Những cái thảo luận ở đây thì mình sẽ bàn ở trong phần nào cần nói đến đó thì mình sẽ nói đến, chứ không phải là nói luôn ở trong cái phần problem formulation này cả.",
+          "created": 1796979466955,
+          "updated": 1796979500419
+        }
+      ]
+    }
+  }
+}

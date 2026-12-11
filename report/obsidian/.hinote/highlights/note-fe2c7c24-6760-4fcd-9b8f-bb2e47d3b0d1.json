@@ -1,0 +1,44 @@
+{
+  "version": "2.0",
+  "lastModified": 1796979765147,
+  "highlights": {
+    "highlight-16389905-6990-42b3-bf77-72d34ab5dc9e": {
+      "text": "![Figure 1 placeholder](figures/fig1_architecture.png)",
+      "position": 874,
+      "created": 1796979554284,
+      "updated": 1796979554284,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "-AHU recovery scheduler selects preheat start times and fan pressure ceilings.",
+      "contextAfter": "**Figure 1:** Closed-loop architecture of our controller. Observations $o_t$ f",
+      "textFingerprint": "![Figure 1 placeholder](figures/fig1_architecture.png)",
+      "comments": [
+        {
+          "id": "comment-1796979554284-cq2ijqk5c",
+          "content": "Nếu mà chưa vẽ được hình thì paste hộ tôi cái hình vẽ mô tả AC vào đây cho tôi xem phát để tôi còn xem và duyệt chứ.",
+          "created": 1796979554284,
+          "updated": 1796979554284
+        }
+      ]
+    },
+    "highlight-c6a793df-921e-4ca7-8bc2-062e9f8f2ffd": {
+      "text": "Method",
+      "position": 206,
+      "created": 1796979765147,
+      "updated": 1796979765147,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "gs Competition]]\" status: draft tags: - report - smart_buildings --- ## 4.",
+      "contextAfter": "### 4.1 Overview and Base Controller Our controller augments the open-source",
+      "textFingerprint": "Method",
+      "comments": [
+        {
+          "id": "comment-1796979765147-1t0ggvjir",
+          "content": "Riêng phần này là phần và tôi chưa biết đến, cho nên là bạn hãy soạn cho tôi một cái quyển giáo trình đi, nằm chứa các khái niệm, các cái mục liên quan, các cái chủ đề lớn đến các cái chủ đề nhỏ và các cái nó liên quan đến cái bài báo cáo này để tôi nắm bắt được và các công thức toán học tôi phải hiểu nó xuất phát từ đâu, tại sao lại có công thức đấy và giải quyết cái vấn đề gì. Sử dụng các mô hình OpenAI, cụ thể là 6.2 Astra, để tạo cái tài liệu cho tôi đọc. Viết hẳn vào trong cái thư mục 1-notes ở trong Obsidian của tôi. Đây đóng vai trò như là một cái nguồn kiến thức chung. Nó sẽ viết theo kiểu là vấn đề là gì này, rồi có những cái cách nào để xử lý cái vấn đề đấy này. Xong rồi cái vấn đề của bài toán đưa ra, những cái phương pháp xử lý đưa ra là như thế nào, cần biết những cái gì để suy ra được cái công thức hoặc là phương pháp đấy này. Các phương pháp tối ưu hóa là gì, kiểu kiểu vậy. Xong rồi giải thích từng cái công thức, từng khái niệm liên quan đến công thức đấy và các cái điều mà cần phải xem xét đến.",
+          "created": 1796979765147,
+          "updated": 1796979765147
+        }
+      ]
+    }
+  }
+}

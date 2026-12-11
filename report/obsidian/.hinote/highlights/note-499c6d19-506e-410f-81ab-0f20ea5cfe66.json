@@ -1,0 +1,119 @@
+{
+  "version": "2.0",
+  "lastModified": 1796978955816,
+  "highlights": {
+    "highlight-a848185a-fc67-41bb-b5b8-5fa045f2ca07": {
+      "text": "but they follow fixed operating rules that ignore heat stored in building structures and cannot adapt when rooms empty early.",
+      "position": 476,
+      "created": 1796912125580,
+      "updated": 1796912125580,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "ine 36 [4]. These controllers run quickly on CPU and transfer without training,",
+      "contextAfter": "Model predictive control (MPC) directly accounts for thermal inertia by optimiz",
+      "textFingerprint": "but they follow fixed operating rules that ignore heat stored in building structures and cannot adapt when rooms empty early.",
+      "comments": [
+        {
+          "id": "comment-1796912125580-uqaa5r7rm",
+          "content": "Hà cái đoạn này là như thế nào? Tại sao chạy trên CPU và transfer về training xong rồi lại follow fix operating rules, ignore historical building structure là sao? Đang nói về CPU và training mà. Xong rồi cái này tôi linh cảm là nó có liên quan đến cái khái niệm là inertia, thermal inertia thì phải đặt cái khái niệm đấy lên đầu chứ đến tận đoạn sau thì mới có MPC đề cập đến inertia. Xong rồi có các vấn đề về inertia thì sao? Kiểu cái đọc đoạn này rất là khó hiểu. Ý là tôi muốn check lại xem là những cái đoạn trước đã có đề cập đến cái vấn đề inertia này chưa và nó đang gặp phải cái gap ở đâu. Gap nó phải state ở trước. Nghĩa là phải có một cái đoạn giải thích mô tả về những cái cái paradigm đấy nó làm việc như thế nào một tí rồi sau đấy mới nói về cái gap của nó. Thì thường là nó hay ở cuối câu, cuối đoạn. Cái câu này đặt ở đây tôi không thấy hợp lý tí nào. Và bạn cũng check lại ở các cái đoạn khác nữa nhé.",
+          "created": 1796912125580,
+          "updated": 1796912125580
+        }
+      ]
+    },
+    "highlight-2a4b70d6-c865-4e35-b6b0-63edbca05dc8": {
+      "text": "model-free",
+      "position": 1575,
+      "created": 1796912181278,
+      "updated": 1796912181278,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "dentification with model-based RL. On multi-zone commercial buildings, however,",
+      "contextAfter": "and residual RL must implicitly learn both varying building layouts and unobser",
+      "textFingerprint": "model-free",
+      "comments": [
+        {
+          "id": "comment-1796912181278-atl9xumbf",
+          "content": "Hả? Tại sao lại có cái model free này là là sao vậy? Không hiểu.",
+          "created": 1796912181278,
+          "updated": 1796912181278
+        }
+      ]
+    },
+    "highlight-3027f60d-5c4a-4ada-9454-add5654dc7de": {
+      "text": "offline constant tuning",
+      "position": 2114,
+      "created": 1796912269143,
+      "updated": 1796912269143,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "forks that switch tuned constant sets by weather regime [12]. Like offline RL,",
+      "contextAfter": "remains exposed to distribution shift: constants fitted to a small training set",
+      "textFingerprint": "offline constant tuning",
+      "comments": [
+        {
+          "id": "comment-1796912269143-oq1w54ebo",
+          "content": "Lại là một khái niệm mồ côi nữa rồi. Tôi đã bảo bao nhiêu lần rồi, vẫn quên check lại trước khi gửi cho tôi để review. Bạn phải check lại trước khi gửi cho tôi review. Viết xong phải check lại, sử dụng một con agent nào khác để đi check lại xem nó đạt các cái tiêu chuẩn của tôi chưa. Ghi nhớ cái điều đấy.",
+          "created": 1796912269143,
+          "updated": 1796912269143
+        }
+      ]
+    },
+    "highlight-f969ce83-f8eb-4033-9d8c-2f1e5423f733": {
+      "text": "**Online grey-box identification and physics-inversion control.** Resistance-capacitance (RC) grey-box thermal models [15], which represent room air and building structure as coupled heat-storage nodes updated online from sensor streams via recursive least squares [16], avoid offline policy overfitting by adapting directly to each unseen building during operation. Recent challenge work by Shieh and Fu [9] showed that online identification can replace manual floor-plan priors on unseen buildings, and strong open-source controllers pair online thermal identification with closed-form physics inversion to dispatch fast one-step actions [10, 11]. In this work, we build directly on the open-source heat-balance physics-inversion controller of [10]. That controller models each zone with a single fixed one-state heat balance (combining an area-scaled physical prior, a slow moving average for structural heat, and an online disturbance estimate), selects air-handling operating points over a compact search grid with closed-form per-zone allocation, and detects room departures by attributing sudden drops in one-step temperature residuals whenever building-wide occupancy decreases. While fast and physically grounded, this base design leaves two structural gaps. First, applying one fixed zone model across all room sizes forces a bias-variance trade-off between small and large zones, whereas simply replacing it with a richer two-state Kalman filter [17] and recursive estimator introduces parameter drift during inactive nights. Second, sharing a single thermal observer between control and occupancy sensing causes an adaptive filter to absorb weak departure signals into its latent thermal state, a conflict known in fault diagnosis as residual masking [20]. Our modular design addresses both gaps by combining selective-channel two-state estimation with online Bayesian model averaging [18, 19] for control, while isolating departure detection onto an independent rigid shadow observer.",
+      "position": 2349,
+      "created": 1796912421907,
+      "updated": 1796912421907,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "eating behavior, causing comfort violations when deployed on unseen buildings.",
+      "textFingerprint": "**Online grey-box identification and physics-inversion control.** Resistance-capacitance (RC) grey-box thermal models [15], which represent room air and building structure as coupled heat-storage nodes updated online from sensor streams via recursive least squares [16], avoid offline policy overfitting by adapting directly to each unseen building during operation. Recent challenge work by Shieh and Fu [9] showed that online identification can replace manual floor-plan priors on unseen buildings, and strong open-source controllers pair online thermal identification with closed-form physics inversion to dispatch fast one-step actions [10, 11]. In this work, we build directly on the open-source heat-balance physics-inversion controller of [10]. That controller models each zone with a single fixed one-state heat balance (combining an area-scaled physical prior, a slow moving average for structural heat, and an online disturbance estimate), selects air-handling operating points over a compact search grid with closed-form per-zone allocation, and detects room departures by attributing sudden drops in one-step temperature residuals whenever building-wide occupancy decreases. While fast and physically grounded, this base design leaves two structural gaps. First, applying one fixed zone model across all room sizes forces a bias-variance trade-off between small and large zones, whereas simply replacing it with a richer two-state Kalman filter [17] and recursive estimator introduces parameter drift during inactive nights. Second, sharing a single thermal observer between control and occupancy sensing causes an adaptive filter to absorb weak departure signals into its latent thermal state, a conflict known in fault diagnosis as residual masking [20]. Our modular design addresses both gaps by combining selective-channel two-state estimation with online Bayesian model averaging [18, 19] for control, while isolating departure detection onto an independent rigid shadow observer.",
+      "comments": [
+        {
+          "id": "comment-1796912421907-vfa1zkw62",
+          "content": "Trời đất ơi, đọc cái đoạn này siêu khó hiểu.",
+          "created": 1796912421907,
+          "updated": 1796912421907
+        }
+      ]
+    },
+    "highlight-14443c32-c9fc-4a2b-b1d8-70f49bd031a4": {
+      "text": "These controllers adjust equipment directly from current temperature readings and preset timetables, so they need little computation and no building-specific training. However, reacting only to current measurements and fixed schedules ignores thermal inertia (the slow release of stored structural heat) and cannot adapt when rooms empty early. Standardized schedules also include optimal-start preheating rules that warm zones before opening using preset warm-up curves [4]. Such rules work reliably under steady weather, yet they fail when structural lag or central boiler warm-up varies across unseen buildings.",
+      "position": 423,
+      "created": 1796978762940,
+      "updated": 1796978762940,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "ortional-integral (PI) feedback loops and standardized operating schedules [4].",
+      "contextAfter": "Model predictive control (MPC) accounts for these coupled lags by using a mathe",
+      "textFingerprint": "These controllers adjust equipment directly from current temperature readings and preset timetables, so they need little computation and no building-specific training. However, reacting only to current measurements and fixed schedules ignores thermal inertia (the slow release of stored structural heat) and cannot adapt when rooms empty early. Standardized schedules also include optimal-start preheating rules that warm zones before opening using preset warm-up curves [4]. Such rules work reliably under steady weather, yet they fail when structural lag or central boiler warm-up varies across unseen buildings.",
+      "comments": [
+        {
+          "id": "comment-1796978762940-dip06oah5",
+          "content": "Cái đoạn này lặp ý hai lần. Xem lại. Cũng không hẳn lặp ý mà là cả hai cái này nó rất là cùng chung một ý tưởng thì Diễn đạt lại cho nó dễ hiểu. Tôi đọc tôi cảm thấy là tất nhiên là không trùng hẳn nhưng mà trùng rất nhiều.",
+          "created": 1796978762940,
+          "updated": 1796978762940
+        }
+      ]
+    },
+    "highlight-5b68b171-e58d-473c-98ce-27676c2dbdcb": {
+      "text": "offline overfitting,",
+      "position": 3181,
+      "created": 1796978955816,
+      "updated": 1796978955816,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "x identification and physics-based control.** To avoid both manual modeling and",
+      "contextAfter": "grey-box thermal models combine simple physical heat-balance equations with par",
+      "textFingerprint": "offline overfitting,",
+      "comments": [
+        {
+          "id": "comment-1796978955816-rjx0wkt2h",
+          "content": "Cái đoạn offline overfitting là hướng của cái đoạn trên là offline parameter tuning à? Nó không hẳn là offline parameter tuning. Nó đều là evolutionary black-box search mà. Tức là nó có thực sự offline không? Xem kỹ lại chỗ này, nếu mà đúng thì giữ lại, nếu mà sai thì phải xem lại nhé. Xem tôi sai hay tôi đúng.",
+          "created": 1796978955816,
+          "updated": 1796978955816
+        }
+      ]
+    }
+  }
+}

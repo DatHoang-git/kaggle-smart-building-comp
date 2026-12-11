@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "mapping": {
+    "1_Notes/01_introduction.md": "note-1076873a-09d6-48d7-83d2-c083ac93826a.json",
+    "1_Notes/02_related_work.md": "note-499c6d19-506e-410f-81ab-0f20ea5cfe66.json",
+    "1_Notes/03_problem_formulation.md": "note-050ba884-13de-4273-bfba-06d3903e5916.json",
+    "1_Notes/04_method.md": "note-fe2c7c24-6760-4fcd-9b8f-bb2e47d3b0d1.json"
+  },
+  "lastUpdated": 1796979554288
+}

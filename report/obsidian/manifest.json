@@ -1,0 +1,187 @@
+{
+  "snapshot_date": "2026-12-12",
+  "files": [
+    {
+      "source": "Obsidian/1_Notes/00_title_abstract.md",
+      "snapshot": "1_Notes/00_title_abstract.md",
+      "sha256": "650e60a1624d3f2ec73e5ea5ec6d578672a16ada84780787948c8d587994ab59"
+    },
+    {
+      "source": "Obsidian/1_Notes/01_introduction.md",
+      "snapshot": "1_Notes/01_introduction.md",
+      "sha256": "4f4348e5fdeed64a183b5544c1334e0c7a3aacdc858f8d999fe6a00bdb3e2fdc"
+    },
+    {
+      "source": "Obsidian/1_Notes/02_related_work.md",
+      "snapshot": "1_Notes/02_related_work.md",
+      "sha256": "dc98778e69c5d6c8d765d593a25b65d34c80eb5b6e58fd5fd7a2bde2b078199d"
+    },
+    {
+      "source": "Obsidian/1_Notes/03_problem_formulation.md",
+      "snapshot": "1_Notes/03_problem_formulation.md",
+      "sha256": "fa7ae0e772aa1156d907756885a5af5f8e031e4a5180ba6ecabbc2a7ae3f08ef"
+    },
+    {
+      "source": "Obsidian/1_Notes/04_method.md",
+      "snapshot": "1_Notes/04_method.md",
+      "sha256": "c879f0b13184003f70958403a6128afc188537856638f8579f77c3899b016f86"
+    },
+    {
+      "source": "Obsidian/1_Notes/05_experimental_setup.md",
+      "snapshot": "1_Notes/05_experimental_setup.md",
+      "sha256": "6ef8013aec82c82497e0053a19c1e7a00dc0372bef4035a7155dc46152864385"
+    },
+    {
+      "source": "Obsidian/1_Notes/06_results.md",
+      "snapshot": "1_Notes/06_results.md",
+      "sha256": "49061039cecfb9826c99ab5c68faf0537888fc1cf5ae79f656a1b51df2c0451b"
+    },
+    {
+      "source": "Obsidian/1_Notes/07_error_analysis_limitations.md",
+      "snapshot": "1_Notes/07_error_analysis_limitations.md",
+      "sha256": "b8aac9d7713d6905b6e51cc45a2250f8eaa2dfd61c0731bed593509d0dad9ec7"
+    },
+    {
+      "source": "Obsidian/1_Notes/08_conclusion.md",
+      "snapshot": "1_Notes/08_conclusion.md",
+      "sha256": "887ff59fdd154c73e1bf21e3f69e2e4021d7327227e1dc89b315d7f90940cf9e"
+    },
+    {
+      "source": "Obsidian/1_Notes/09_references.md",
+      "snapshot": "1_Notes/09_references.md",
+      "sha256": "848d7a274f09814f8216c774da5904e98a7601f1a7d0cb364f1dd2976613d341"
+    },
+    {
+      "source": "Obsidian/1_Notes/Giáo trình nền tảng - Online Structured Adaptation cho Zero-Shot HVAC Control.md",
+      "snapshot": "1_Notes/Giáo trình nền tảng - Online Structured Adaptation cho Zero-Shot HVAC Control.md",
+      "sha256": "cb8b490bf469058a02e2dbdfe65aeff3f05673283b8147b881490a7f24569193"
+    },
+    {
+      "source": "Obsidian/1_Notes/Mạch báo cáo.md",
+      "snapshot": "1_Notes/Mạch báo cáo.md",
+      "sha256": "05d9d080579fe671ce81d14fb41ce3b6dcb5bd4f88c38b8d3407cc33b89c75e0"
+    },
+    {
+      "source": "Obsidian/1_Notes/POMDP - Partially Observed Markov Decision Process.md",
+      "snapshot": "1_Notes/POMDP - Partially Observed Markov Decision Process.md",
+      "sha256": "80f28433e02194dc66dc8fefd10633f5f9de768f54532c03ed30f86b9ec36abf"
+    },
+    {
+      "source": "Obsidian/1_Notes/Problem space navigation.md",
+      "snapshot": "1_Notes/Problem space navigation.md",
+      "sha256": "2e7dff537094a30cf68c437d755cec2c241888502bf74c57427cb23eec6d35a6"
+    },
+    {
+      "source": "Obsidian/1_Notes/Understanding the problem.md",
+      "snapshot": "1_Notes/Understanding the problem.md",
+      "sha256": "c31fd2be9d6e4663b3b55a218bfb9f1832c987f70bb1738abeda8f06143e7595"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261127203058.png",
+      "snapshot": "3_Assets/Pasted image 20261127203058.png",
+      "sha256": "922d44c6a267ad9e4f3a11b2183bd3aa6ea1a71b23028ded7ebc57c5738e45e7"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261127205242.png",
+      "snapshot": "3_Assets/Pasted image 20261127205242.png",
+      "sha256": "4ea384ebf6218d92251f304adcc40437db7749d36214fc39815ca143572cd444"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261207201651.png",
+      "snapshot": "3_Assets/Pasted image 20261207201651.png",
+      "sha256": "d1ea98d026fa19bfce3dfc2bf0931dd23428bcf2f21bddfb1dce3dc74dbc64cd"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261207202533.png",
+      "snapshot": "3_Assets/Pasted image 20261207202533.png",
+      "sha256": "7476c4180132261d1d05bdc1ff8eccd2e3d56f7122b2ec729c9309c51db317c2"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261207203451.png",
+      "snapshot": "3_Assets/Pasted image 20261207203451.png",
+      "sha256": "ce37eda98e2a6550ab6cbde3411eaa27cc4aae3f48a99857a45dacffc3b5a7db"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261207204016.png",
+      "snapshot": "3_Assets/Pasted image 20261207204016.png",
+      "sha256": "4ae1831d01f22c7969e696591065eccab4f1734478e497fe349fe7c09fb66b32"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261207205123.png",
+      "snapshot": "3_Assets/Pasted image 20261207205123.png",
+      "sha256": "e27ed693a179b511144a90b5f8a8bf5953cf1afdd5fc706be3db9e41e364f2e2"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261210085548.png",
+      "snapshot": "3_Assets/Pasted image 20261210085548.png",
+      "sha256": "5131563d596fdd62e321c5a68bdeef0187a9d01b586945953fe43fc2dbc6ac5b"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261210085627.png",
+      "snapshot": "3_Assets/Pasted image 20261210085627.png",
+      "sha256": "0d1aac7ca6d116cc469c33e5d57b2b309eb92339b90b1cf55fe72e5584865de3"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261210092550.png",
+      "snapshot": "3_Assets/Pasted image 20261210092550.png",
+      "sha256": "1459130cab93a24391fa19019635f8e5fe97ff2c792c61ffc9ab234411aa7765"
+    },
+    {
+      "source": "Obsidian/3_Assets/Pasted image 20261210092614.png",
+      "snapshot": "3_Assets/Pasted image 20261210092614.png",
+      "sha256": "7414e95ce6940b1c4f9197b9ea5280cf71cbf6969145c0d26101d3503cdf7050"
+    },
+    {
+      "source": "Obsidian/3_Assets/Problem space navigation .excalidraw.md",
+      "snapshot": "3_Assets/Problem space navigation .excalidraw.md",
+      "sha256": "2c83f70247b368ed627166b8383b0e3c8aea9ee0335bc8828760ca02426fb391"
+    },
+    {
+      "source": "Obsidian/3_Assets/Problem space navigation _0.excalidraw.md",
+      "snapshot": "3_Assets/Problem space navigation _0.excalidraw.md",
+      "sha256": "c2afda7d1daece7e4814a8bc58c2a970e6db36ecebf0c47da87ef88b6f127174"
+    },
+    {
+      "source": "Obsidian/9_Projects/Kaggle Contest - Smart Buildings Competition.md",
+      "snapshot": "9_Projects/Kaggle Contest - Smart Buildings Competition.md",
+      "sha256": "039cda80b4bf2d3d4fa74702bbd4632823e880062e65e3c07ecf171b108765f2"
+    },
+    {
+      "source": "Obsidian/.hinote/highlights/note-1076873a-09d6-48d7-83d2-c083ac93826a.json",
+      "snapshot": ".hinote/highlights/note-1076873a-09d6-48d7-83d2-c083ac93826a.json",
+      "sha256": "7cf6558935d9cec0c1a80aa9e93826cb48bc5f6e2badfe6c701bbff9097c92a1"
+    },
+    {
+      "source": "Obsidian/.hinote/highlights/note-499c6d19-506e-410f-81ab-0f20ea5cfe66.json",
+      "snapshot": ".hinote/highlights/note-499c6d19-506e-410f-81ab-0f20ea5cfe66.json",
+      "sha256": "6b5ba0f8ab1c75b30d9938ccec36b3581149c6ecb1e588b5f30b42bfba5d5314"
+    },
+    {
+      "source": "Obsidian/.hinote/highlights/note-050ba884-13de-4273-bfba-06d3903e5916.json",
+      "snapshot": ".hinote/highlights/note-050ba884-13de-4273-bfba-06d3903e5916.json",
+      "sha256": "49d3b4abf5bc5ba3889eef018f3f8c836f86ee839cbaae99611823cf7c5f46da"
+    },
+    {
+      "source": "Obsidian/.hinote/highlights/note-fe2c7c24-6760-4fcd-9b8f-bb2e47d3b0d1.json",
+      "snapshot": ".hinote/highlights/note-fe2c7c24-6760-4fcd-9b8f-bb2e47d3b0d1.json",
+      "sha256": "620ba603373b7e7c076837c19ee337d9476fc0498d3b59277f155af657b49b75"
+    },
+    {
+      "source": "MY_CONTEXT/projects/neurips-2026-smart-buildings/overview.md",
+      "snapshot": "project_context/overview.md",
+      "sha256": "9ae52ae3b69078ea4c880bc017d2e33e44bf1c10c2a51963a29480d4f5815be6"
+    },
+    {
+      "source": "MY_CONTEXT/projects/neurips-2026-smart-buildings/decisions.md",
+      "snapshot": "project_context/decisions.md",
+      "sha256": "cfe33870be9e3a687af52e8e38b1e2a84f35bc1290cbb038f8863ffeee1c699f"
+    }
+  ],
+  "unresolved_references": [
+    "1_Notes/04_method.md: figures/fig1_architecture.png",
+    "1_Notes/04_method.md: figures/fig2a_thermal_id.png",
+    "1_Notes/04_method.md: figures/fig2b_decoupled_sensing.png",
+    "1_Notes/04_method.md: figures/fig2c_morning_recovery.png",
+    "1_Notes/06_results.md: figures/fig3_diagnostics.png"
+  ]
+}

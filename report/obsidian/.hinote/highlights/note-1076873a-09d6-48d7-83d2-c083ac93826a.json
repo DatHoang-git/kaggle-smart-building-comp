@@ -1,0 +1,428 @@
+{
+  "version": "2.0",
+  "lastModified": 1796978455352,
+  "highlights": {
+    "highlight-36a813ab-59a8-42f0-beef-9fcbe1793e81": {
+      "text": "Despite decades of control research, most commercial buildings still rely on rule-based sequences, because high-performing model-based controllers require a calibrated thermal model for every building, and building that model manually is expensive.",
+      "position": 339,
+      "created": 1796907300784,
+      "updated": 1796907300784,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "ing (HVAC) systems account for roughly $31\\%$ of global energy consumption [1].",
+      "contextAfter": "The NeurIPS 2026 Smart Buildings Challenge [2] formalizes this gap as a zero-sh",
+      "textFingerprint": "Despite decades of control research, most commercial buildings still rely on rule-based sequences, because high-performing model-based controllers require a calibrated thermal model for every building, and building that model manually is expensive.",
+      "comments": [
+        {
+          "id": "comment-1796907300784-nu1x6i2b7",
+          "content": "Cái này có nguồn không? Nếu mà không có nguồn thì đừng có ghi vào hoặc là nói ngắn gọn thôi. Thầy tôi không thích dài dòng đâu. Hãy nhớ cái điều đấy. Đi thẳng vào vấn đề. Những cái nào cần dài thì dài, những cái nào cần ngắn thì ngắn. Cái phần introduction thì không cần dài dòng như thế này.",
+          "created": 1796907300784,
+          "updated": 1796907300784
+        }
+      ]
+    },
+    "highlight-b3ba930e-60b7-4b9c-9f28-a61a9bcc4d42": {
+      "text": "**C1, zero-shot multi-building shift.**",
+      "position": 998,
+      "created": 1796907375833,
+      "updated": 1796907375833,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "sensor observations. Four structural challenges make this problem difficult: -",
+      "contextAfter": "Target buildings vary substantially in floor area, zone count, air-handling uni",
+      "textFingerprint": "**C1, zero-shot multi-building shift.**",
+      "comments": [
+        {
+          "id": "comment-1796907375833-s5r6miwvx",
+          "content": "Trong văn phong học thuật không có kiểu gạch đầu dòng với lại bullet list như thế này đâu nhé. Xem lại xem là các quy chuẩn viết trên Neural IPS nó như thế nào thì mình áp dụng thế và ghi nhớ cái điều đấy, ghi nhớ trong cái file context dự án ấy. Và các cái về sau tôi bảo bạn chỉnh sửa về cái văn phong các thứ ấy, lưu hết vào trong context dự án đi. Những cái gì mà tôi bảo chỉnh đốn bạn ấy.",
+          "created": 1796907375833,
+          "updated": 1796907375833
+        }
+      ]
+    },
+    "highlight-704b5c3c-6646-4e67-8916-26c003c769a7": {
+      "text": "Zone thermal mass temperatures and per-zone occupancy are unobserved; only building-wide occupant counts are reported, and sensor telemetry lags control actions.",
+      "position": 1263,
+      "created": 1796907499738,
+      "updated": 1796907499738,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "-building offline calibration allowed. - **C2, delayed partial observability.**",
+      "contextAfter": "- ==**C3, highly asymmetric cost.** Violating the thermal comfort band by $1\\te",
+      "textFingerprint": "Zone thermal mass temperatures and per-zone occupancy are unobserved; only building-wide occupant counts are reported, and sensor telemetry lags control actions.",
+      "comments": [
+        {
+          "id": "comment-1796907499738-3tu1qn2wo",
+          "content": "Câu này kiểu \"ừ thì sao?\". Bạn nêu ra vấn đề rồi thì \"ừ thì sao?\". Câu vấn đề có khó khăn gì ở chỗ đấy? Thì tại sao nó khó khăn? Phải áp dụng cái tư duy so what trong toàn bộ cái báo cáo này. Nhớ đấy! Những cái gì mà tôi đã chỉnh đốn bạn, bạn phải nhớ để không mắc lỗi về phía sau nữa.",
+          "created": 1796907499738,
+          "updated": 1796907499738
+        }
+      ]
+    },
+    "highlight-68448742-5a9b-4ff8-b624-a7ad2c8b49e8": {
+      "text": "**C3, highly asymmetric cost.** Violating the thermal comfort band by $1\\text{ K}$ for present occupants incurs more than ten times the typical per-step energy and carbon loss, and the comfort penalty turns quadratic beyond $5\\text{ K}$.",
+      "position": 1431,
+      "created": 1796907606668,
+      "updated": 1796907606668,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "de occupant counts are reported, and sensor telemetry lags control actions.== -",
+      "contextAfter": "- **C4, strict CPU latency.** Control decisions must execute on CPU within roug",
+      "textFingerprint": "**C3, highly asymmetric cost.** Violating the thermal comfort band by $1\\text{ K}$ for present occupants incurs more than ten times the typical per-step energy and carbon loss, and the comfort penalty turns quadratic beyond $5\\text{ K}$.",
+      "comments": [
+        {
+          "id": "comment-1796907606668-l26dnwkwa",
+          "content": "Cái C3 này có thực sự là một cái khó khăn vậy? Có thực sự là một cái khó khăn không? Bởi vì tôi ưu tiên sự thoải mái hơn là một thứ khác thì đấy có vẻ khó khăn không? Đấy là ràng buộc của bài toán mà. Thì nếu mà không không bị ràng buộc, không bị trọng số hơn ở các phần kia thì nó có khó khăn không? Và cái này có trọng số thì có khó khăn không? Bạn nghĩ xem thế nào thì hợp lý?",
+          "created": 1796907606668,
+          "updated": 1796907606668
+        }
+      ]
+    },
+    "highlight-968a13ae-3640-4077-ad2e-e61ac6dbc6af": {
+      "text": "Existing control paradigms struggle to satisfy C1-C4 simultaneously. Rule-based sequences [4] meet the latency constraint but ignore building thermal inertia and afternoon occupant departures. Reinforcement learning (RL) and residual RL [5, 6] must infer both building dynamics and latent occupancy implicitly from simulation, which is sample-inefficient on a CPU-bound simulator and brittle under topology shifts. Multi-step model predictive control (MPC) [8, 14] relies on an accurate multi-zone model whose prior errors compound over the horizon, especially in large zones [14]. Offline black-box optimization of controller constants, such as CMA-ES [7, 12], improves performance on familiar buildings but risks overfitting the tuning distribution. By contrast, online grey-box system identification paired with closed-form physics inversion [9] satisfies all four constraints, and the strongest public controllers in this challenge belong to this family [10, 11].",
+      "position": 1816,
+      "created": 1796907704885,
+      "updated": 1796907809776,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "CPU within roughly $10\\text{ ms}$ per step across buildings of varying scale.",
+      "contextAfter": "We build directly on a strong public heat-balance physics-inversion controller",
+      "textFingerprint": "Existing control paradigms struggle to satisfy C1-C4 simultaneously. Rule-based sequences [4] meet the latency constraint but ignore building thermal inertia and afternoon occupant departures. Reinforcement learning (RL) and residual RL [5, 6] must infer both building dynamics and latent occupancy implicitly from simulation, which is sample-inefficient on a CPU-bound simulator and brittle under topology shifts. Multi-step model predictive control (MPC) [8, 14] relies on an accurate multi-zone model whose prior errors compound over the horizon, especially in large zones [14]. Offline black-box optimization of controller constants, such as CMA-ES [7, 12], improves performance on familiar buildings but risks overfitting the tuning distribution. By contrast, online grey-box system identification paired with closed-form physics inversion [9] satisfies all four constraints, and the strongest public controllers in this challenge belong to this family [10, 11].",
+      "comments": [
+        {
+          "id": "comment-1796907704885-tnci58fgt",
+          "content": "Cái đoạn này dự là thầy sẽ hỏi như kiểu là em đánh giá về các cái hướng đi khác nhau như thế nào thì tôi cần bạn check lại về câu cú hay là các cái văn phong hay là các cái thứ liên quan ở cái chỗ này nhé. Rồi để xem là như thế nào.",
+          "created": 1796907704885,
+          "updated": 1796907704885
+        },
+        {
+          "id": "comment-1796907809776-0uzv5hf93",
+          "content": "Với lại có một cái điều nữa là offline black-box optimization thì bị overfitting distribution nhưng mà cả những cái khác thì cũng đều mắc phải cái lỗi này mà. RL nói chung là đều bị mắc phải vấn đề về lệch cái distribution mà. Cho nên là như tôi đã nói thì bạn phải xem lại, xem lại kỹ phần này. Viết sao cho chính xác, không nhất thiết là phải dài hơn đâu, viết làm sao cho nó chính xác là được.",
+          "created": 1796907809776,
+          "updated": 1796907809776
+        }
+      ]
+    },
+    "highlight-eb995828-58d6-4f90-b6f6-861e307f16a5": {
+      "text": "our analysis",
+      "position": 2924,
+      "created": 1796907863208,
+      "updated": 1796907863208,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "cs-inversion controller [10] and address two structural limitations revealed by",
+      "contextAfter": "of its closed-loop behavior. ==First, its rigid one-state zone model applies a",
+      "textFingerprint": "our analysis",
+      "comments": [
+        {
+          "id": "comment-1796907863208-fc4v50g49",
+          "content": "Thực sự là có cái analysis này hả? Analysis là để sau chứ. Phải nói khúc chết ra. Analysis là đoạn sau mà. Như chúng ta đã bàn luận ấy.",
+          "created": 1796907863208,
+          "updated": 1796907863208
+        }
+      ]
+    },
+    "highlight-7543facf-87d8-4b2d-8925-75990a997590": {
+      "text": "First, its rigid one-state zone model applies a single fixed thermal structure across all room sizes, creating a bias-variance trade-off between small and large zones; meanwhile, naively fitting a richer two-state model online causes parameter drift during idle nights. Second, its departure detector relies on one-step temperature residuals, and coupling that detector to a more flexible adaptive observer causes the observer to absorb the small $70\\text{ W}$ heat drop of a departing occupant into its latent state (*state absorption*), severely degrading detection precision on unseen buildings.",
+      "position": 2970,
+      "created": 1796907935185,
+      "updated": 1796907935185,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "tructural limitations revealed by ==our analysis== of its closed-loop behavior.",
+      "contextAfter": "==Rather than replacing the physical dispatcher, we introduce two targeted, dr",
+      "textFingerprint": "First, its rigid one-state zone model applies a single fixed thermal structure across all room sizes, creating a bias-variance trade-off between small and large zones; meanwhile, naively fitting a richer two-state model online causes parameter drift during idle nights. Second, its departure detector relies on one-step temperature residuals, and coupling that detector to a more flexible adaptive observer causes the observer to absorb the small $70\\text{ W}$ heat drop of a departing occupant into its latent state (*state absorption*), severely degrading detection precision on unseen buildings.",
+      "comments": [
+        {
+          "id": "comment-1796907935185-w1r1r1x1f",
+          "content": "Sao tôi chả thấy nó nói gì về cái cách mà nó khắc phục những cái gap trên vậy? Ở cái nói về existing control paradigm là nói về các gap được để ra rồi nhá. Xong rồi đến đoạn dưới là chúng chúng tôi giải quyết những cái gap đấy như thế nào thì nó phải có gì đấy liên hệ với cái đoạn mà nêu ra về cái gap ở trên và chúng tôi giải quyết cái gap đấy như thế nào thì kiểu kiểu vậy. Bạn xem các cái paper họ viết như thế nào mà xem lại đi chứ.",
+          "created": 1796907935185,
+          "updated": 1796907935185
+        }
+      ]
+    },
+    "highlight-dfc709c3-53fb-4ed5-b46f-15366f9519f5": {
+      "text": "Rather than replacing the physical dispatcher, we introduce two targeted, drop-in modules on top of the base controller (overview in Figure 1):",
+      "position": 3574,
+      "created": 1796908062899,
+      "updated": 1796908062899,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "te absorption*), severely degrading detection precision on unseen buildings.==",
+      "contextAfter": "1. **Scale-Adaptive Thermal Identification Module (Sections 4.2-4.3).** We aug",
+      "textFingerprint": "Rather than replacing the physical dispatcher, we introduce two targeted, drop-in modules on top of the base controller (overview in Figure 1):",
+      "comments": [
+        {
+          "id": "comment-1796908062899-asp93b0jg",
+          "content": "Trời đất ơi, văn phong học thuật phải như thế này hả? Tại sao lại có cả mở ngoặc kia? Còn không vậy? Chúng tôi đóng góp cái gì chứ? Đóng góp chung chung thôi, còn về phần method thì sẽ nói về cái phần chúng ta build nó on top cái mô hình nào. Sau thì lúc đấy thì mới nói về cái câu chuyện là mình build từ cái nhánh nào lên. Còn lại thì mình sẽ nêu cái contribution của mình chính thôi ở đây thôi. Lại không có kiểu là giọng văn AI stop gạch đầu dòng bullet list như thế này đâu nhá. Xem lại xem, check các cái paper neural IPS xem là họ trình bày như thế nào, văn phong của họ như thế nào, xong rồi cập nhật vào context của bạn ấy. Tôi thấy cần một lượt để xem định dạng xong rồi đưa ra các quy định, các cái rule để các cái threat sau và các agent sau họ đọc được và đảm bảo được những cái cần thiết về cái văn phong và các cái quy tắc quy chuẩn trong việc viết paper.",
+          "created": 1796908062899,
+          "updated": 1796908062899
+        }
+      ]
+    },
+    "highlight-88d67a3d-74e3-4b04-8023-f58eaa0a5c48": {
+      "text": "Evaluating on a held-out analysis suite of 12 newly generated buildings calibrated against a measured switching-noise floor, our modular controller lowers total loss by $0.77\\%$ (improving 9 of 12 buildings) and cuts one-step temperature forecast error by $20.5\\%$ relative to the base controller. In contrast, a public offline CMA-ES-tuned variant [12] that leads on the public leaderboard regresses by $+0.49\\%$ on the same unseen buildings due to widespread comfort violations, and attaching our modules to it recovers $0.84\\%$ of that loss (10 of 12 buildings, sign test $p = 0.039$). We also investigate an uncertainty-aware online conformal margin extension (Section 4.5) that reduces development-suite loss further but remains subject to unseen-building verification; broader exploratory findings and rejected hypotheses from our development process are documented in Appendices A and B.",
+      "position": 4541,
+      "created": 1796908123733,
+      "updated": 1796908123733,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "dow observer whose states are never updated by the two-state estimator or BMA.",
+      "textFingerprint": "Evaluating on a held-out analysis suite of 12 newly generated buildings calibrated against a measured switching-noise floor, our modular controller lowers total loss by $0.77\\%$ (improving 9 of 12 buildings) and cuts one-step temperature forecast error by $20.5\\%$ relative to the base controller. In contrast, a public offline CMA-ES-tuned variant [12] that leads on the public leaderboard regresses by $+0.49\\%$ on the same unseen buildings due to widespread comfort violations, and attaching our modules to it recovers $0.84\\%$ of that loss (10 of 12 buildings, sign test $p = 0.039$). We also investigate an uncertainty-aware online conformal margin extension (Section 4.5) that reduces development-suite loss further but remains subject to unseen-building verification; broader exploratory findings and rejected hypotheses from our development process are documented in Appendices A and B.",
+      "comments": [
+        {
+          "id": "comment-1796908123733-5o52lljcu",
+          "content": "Cái này phần result chưa có kết quả cho nên là cứ để trống ở đấy thôi hoặc là viết ra một cái khung khung nào đấy thôi. Chứ bạn cho vào đây luôn rồi kết luận các thứ luôn thì thế này không được. Bạn có thể để nó thành một cái placeholder rồi để điền vào sau.",
+          "created": 1796908123733,
+          "updated": 1796908123733
+        }
+      ]
+    },
+    "highlight-8d3c9861-4b5d-46da-b711-bfb766b4b71b": {
+      "text": "CPU budget of roughly $10\\text{ ms}$ per step.",
+      "position": 1690,
+      "created": 1796908609262,
+      "updated": 1796908609262,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "nder-predicted room dynamics or false occupancy releases, all under a real-time",
+      "contextAfter": "Existing control paradigms struggle to handle these coupled demands simultaneo",
+      "textFingerprint": "CPU budget of roughly $10\\text{ ms}$ per step.",
+      "comments": [
+        {
+          "id": "comment-1796908609262-scufh885h",
+          "content": "Cái này bạn lấy nguồn ở đâu vậy? Cái này nếu mà không có số liệu cụ thể thì thôi đừng có cho vào, không thì chỉ cần nói là under real-time difficulty gì gì đấy thôi, kiểu giới hạn phần cứng thời gian thực gì đấy thôi. Có nhất thiết là phải đưa con số 10 mili giây mỗi cái không? Nếu mà nó có trong cái mô tả của cuộc thi thì ok nhưng mà cái này bạn phải xem lại nhé.",
+          "created": 1796908609262,
+          "updated": 1796908609262
+        }
+      ]
+    },
+    "highlight-55a4cf73-ad30-4ab2-aba7-eb305859228d": {
+      "text": "low-inertia zones and large high-inertia",
+      "position": 3206,
+      "created": 1796908753769,
+      "updated": 1796908753769,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "one model across all room sizes induces a bias-variance trade-off between small",
+      "contextAfter": "zones, whereas naively fitting a richer two-state model online causes parameter",
+      "textFingerprint": "low-inertia zones and large high-inertia",
+      "comments": [
+        {
+          "id": "comment-1796908753769-u9ns3qfrf",
+          "content": "Cái low inertia và high inertia ở đây nó chưa được định nghĩa, người đọc sẽ rất là khó hiểu. Cho nên là phải có một cái gì đấy giải thích ở đây.",
+          "created": 1796908753769,
+          "updated": 1796908753769
+        }
+      ]
+    },
+    "highlight-6ba95f02-4893-4a4a-b69e-1037bac5ddfe": {
+      "text": "Second, coupling residual-based occupancy detection to an adaptive thermal observer creates an estimation-detection conflict: a filter flexible enough to track thermal dynamics also absorbs the weak $70\\text{ W}$ heat drop of a departing occupant into its latent state, masking departures and risking costly false releases.",
+      "position": 3367,
+      "created": 1796908879501,
+      "updated": 1796908879501,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "her two-state model online causes parameter drift during unexcited idle nights.",
+      "contextAfter": "In this work, we address both tensions within an online physics-inversion cont",
+      "textFingerprint": "Second, coupling residual-based occupancy detection to an adaptive thermal observer creates an estimation-detection conflict: a filter flexible enough to track thermal dynamics also absorbs the weak $70\\text{ W}$ heat drop of a departing occupant into its latent state, masking departures and risking costly false releases.",
+      "comments": [
+        {
+          "id": "comment-1796908879500-ijf1cy5k3",
+          "content": "Cái gì đây? Có con số 70 tại sao lại ở đây vậy? À một cái điều nữa, đó chính là về những cái khái niệm mồ côi. Những khái niệm mồ côi là những cái khái niệm mà tự nhiên từ trên trời rơi xuống, nó không có những cái gì xung quanh để support nó, nó không được giải thích kỹ hoặc là gì gì đấy thì bạn tuyệt đối phải keep in mind, phải khắc phục được những cái kiểu nó như thế này. Nếu mà mình đưa một cái khái niệm gì đấy vào, khái niệm gì đấy mới vào thì nó phải liên quan đến cái context mình đang nói nó là gì, xong đặt nó ở đâu, xong nó giải thích nó là như thế nào, liên kết với cái context hiện tại nó như thế nào trong cái mạch đoạn văn ấy. Siêu siêu lưu ý cho tôi cái điều này nhé.",
+          "created": 1796908879500,
+          "updated": 1796908879500
+        }
+      ]
+    },
+    "highlight-0215fb89-6e53-487c-baf2-2678ac9176c7": {
+      "text": "First, thermal identification faces a scale-dependent bias-variance trade-off across rooms with widely varying thermal capacity and excitation, where no single fixed zone model dominates uniformly. Updating richer dynamics online",
+      "position": 2129,
+      "created": 1796971906648,
+      "updated": 1796971906648,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "ever, existing controllers in this family still face three structural tensions.",
+      "contextAfter": "also ==invites parameter drift during idle nights, while heavy-tailed predictio",
+      "textFingerprint": "First, thermal identification faces a scale-dependent bias-variance trade-off across rooms with widely varying thermal capacity and excitation, where no single fixed zone model dominates uniformly. Updating richer dynamics online",
+      "comments": [
+        {
+          "id": "comment-1796971906647-3emb1ol02",
+          "content": "Tại sao cái đoạn này cái thermal identification nó lại liên quan gì đến updating Richard Dynamic online? Hai cái câu này nó chả liên quan gì đến nhau luôn ấy.",
+          "created": 1796971906647,
+          "updated": 1796971906647
+        }
+      ]
+    },
+    "highlight-dc28e6f0-b4f9-41a8-86f3-bcc455e856c6": {
+      "text": "invites parameter drift during idle nights, while heavy-tailed prediction errors leave heuristic or Gaussian safety margins too narrow.",
+      "position": 2368,
+      "created": 1796971923529,
+      "updated": 1796971923529,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "le fixed zone model dominates uniformly. Updating richer dynamics online== also",
+      "contextAfter": "Second, sharing one adaptive thermal estimator for both ==control and departure",
+      "textFingerprint": "invites parameter drift during idle nights, while heavy-tailed prediction errors leave heuristic or Gaussian safety margins too narrow.",
+      "comments": [
+        {
+          "id": "comment-1796971923528-m7k5mti9g",
+          "content": "Cả cái này cũng thế luôn đấy.",
+          "created": 1796971923528,
+          "updated": 1796971923528
+        }
+      ]
+    },
+    "highlight-bacf2074-ea98-4fbe-8cfe-891eeed115fb": {
+      "text": ". A flexible filter",
+      "position": 2638,
+      "created": 1796972154508,
+      "updated": 1796972154508,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "both ==control and departure sensing== creates an estimation-detection conflict",
+      "contextAfter": "absorbs subtle drops in occupant body heat into its latent thermal state (*stat",
+      "textFingerprint": ". A flexible filter",
+      "comments": [
+        {
+          "id": "comment-1796972154508-krb67icx2",
+          "content": "Tự nhiên ở đâu ra có cái filter này đây? À sao tôi không hiểu?",
+          "created": 1796972154508,
+          "updated": 1796972154508
+        }
+      ]
+    },
+    "highlight-48870a3c-56f2-4566-b0a2-8fc5801a32fc": {
+      "text": "control and departure sensing",
+      "position": 2564,
+      "created": 1796972189325,
+      "updated": 1796972189325,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "y margins too narrow.== Second, sharing one adaptive thermal estimator for both",
+      "contextAfter": "creates an estimation-detection conflict. A flexible filter absorbs subtle drop",
+      "textFingerprint": "control and departure sensing",
+      "comments": [
+        {
+          "id": "comment-1796972189324-xv2x527uc",
+          "content": "Control and departure sensing là sao nhỉ?",
+          "created": 1796972189324,
+          "updated": 1796972189324
+        }
+      ]
+    },
+    "highlight-c6e1d30c-fa2e-4678-85d9-aa7a77dec73c": {
+      "text": " absorbs subtle drops in occupant body heat into its latent thermal state (*state absorption*), masking true departures while letting drift trigger costly false releases. Third, warming cold buildings before occupants arrive forces a delicate balance between early preheating energy and steep comfort losses upon arrival. Because structural mass and the central hot-water tank warm gradually under limited heating capacity, fixed preheat schedules misjudge cold mornings under uncertain occupant arrivals.",
+      "position": 2665,
+      "created": 1796972523127,
+      "updated": 1796972523127,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "eparture sensing== creates an estimation-detection conflict==. A flexible filter",
+      "contextAfter": "We resolve these three tensions within an online physics-inversion framework t",
+      "textFingerprint": "absorbs subtle drops in occupant body heat into its latent thermal state (*state absorption*), masking true departures while letting drift trigger costly false releases. Third, warming cold buildings before occupants arrive forces a delicate balance between early preheating energy and steep comfort losses upon arrival. Because structural mass and the central hot-water tank warm gradually under limited heating capacity, fixed preheat schedules misjudge cold mornings under uncertain occupant arrivals.",
+      "comments": [
+        {
+          "id": "comment-1796972523122-7yaj8yazp",
+          "content": "Mà tôi nghĩ lại cái đoạn này nhé. Cái này là phần introduction, phần giới thiệu bài toán thì phải đưa ra những cái khó khăn mà mình nhận thấy được của bài toán chứ. Thì cái đoạn trên nó đã làm được rồi. Và ở đây tại sao lại phải cần liệt kê những cái paradigm đã được sử dụng nhỉ? Cái này có thể viết thêm cho phần related work mà, xong từ đó mình đưa ra cái gap. Và đấy, tôi cảm giác cái phần này đang mình đang hơi bị nhiều thứ để phải giải thích. Thì cái đoạn này nó sẽ nêu ra các vấn đề của cái bài toán này. Rồi mình sẽ ở bên dưới, đoạn dưới là đã nói về các cái cách mà mình giải quyết cái bài toán đấy rồi này.",
+          "created": 1796972523122,
+          "updated": 1796972523122
+        }
+      ]
+    },
+    "highlight-dd98d777-8d7e-4f2a-818e-d9bdf16b3d8a": {
+      "text": "Introduction",
+      "position": 206,
+      "created": 1796972527673,
+      "updated": 1796972527673,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "gs Competition]]\" status: draft tags: - report - smart_buildings --- ## 1.",
+      "contextAfter": "Heating and cooling account for roughly $31\\%$ of global energy use, yet most",
+      "textFingerprint": "Introduction",
+      "comments": [
+        {
+          "id": "comment-1796972527670-okipl1xjq",
+          "content": "Phần introduction nó đang bị dài quá, không nhất thiết phải đưa kết quả vào đây đâu. Bỏ phần kết quả này đi. Chỉ cần ba cái đoạn chính thôi: Một là giới thiệu về vấn đề về cái cuộc thi này. Đoạn thứ hai là nói các cái khó khăn của cái cuộc thi đấy có những cái gì. Cái thứ ba đó chính là khi mà đã state được các cái challenges của cái bài toán rồi thì nói về một chút các cái lỗ hổng, các cái gap một chút của các cái hướng của các đội thi. Rồi từ đó cái đoạn cuối cùng sẽ là cái đoạn mà để giải quyết được những cái vấn đề trên và những cái gap trên, chúng tôi có những cái contribution sau. Sau mình liệt kê các contribution của mình ra đấy. Nhớ phải bôi đậm để cho người ta dễ đọc.",
+          "created": 1796972527670,
+          "updated": 1796972527670
+        }
+      ]
+    },
+    "highlight-f8a4095f-d86e-4dd9-ac4b-31b0ba874c0f": {
+      "text": "thermal inertia",
+      "position": 2067,
+      "created": 1796977870387,
+      "updated": 1796977882383,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "struggle to generalize reliably at deployment time. Rule-based sequences ignore",
+      "contextAfter": "[4], offline reinforcement learning and evolutionary tuning degrade under build",
+      "textFingerprint": "thermal inertia",
+      "comments": [
+        {
+          "id": "comment-1796977870386-s37qpwlun",
+          "content": "Đoạn này chưa có đoạn nào đề cập tới thermal inertia trước đó cả",
+          "created": 1796977870386,
+          "updated": 1796977882383
+        }
+      ]
+    },
+    "highlight-ce388422-48b2-4fdd-8e6d-6b4a160a862d": {
+      "text": "as flexible filters absorb subtle drops in occupant body heat into latent thermal states (*state absorption*), masking true departures while letting drift trigger costly false releases.",
+      "position": 2936,
+      "created": 1796978218562,
+      "updated": 1796978218562,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "or both control and departure sensing creates an estimation-detection conflict,",
+      "contextAfter": "==Third, fixed morning preheating rules fail to balance early energy use agains",
+      "textFingerprint": "as flexible filters absorb subtle drops in occupant body heat into latent thermal states (*state absorption*), masking true departures while letting drift trigger costly false releases.",
+      "comments": [
+        {
+          "id": "comment-1796978218561-gc3g3pu5w",
+          "content": "chưa nhắc đến gì về việc là một cái flexible filter cả. Thì ở đây lại nhắc đến thì nó phải state rõ rõ ràng ra chứ không dùng từ as như thế này. Nếu mà cái này nó là phần chúng ta mang đến ý thì phải state rõ ra chứ không viết theo kiểu như thế này. Nếu mà đấy nói về cái phần gap của các phương pháp hiện tại ấy thì cũng phải state rõ ràng ra chứ không viết như thế này. Bây giờ nó fail ở chỗ nào thì viết rõ ra.",
+          "created": 1796978218561,
+          "updated": 1796978218561
+        }
+      ]
+    },
+    "highlight-fcaefe19-70f1-4e3d-ac7c-9243695aa2fb": {
+      "text": "Third, fixed morning preheating rules fail to balance early energy use against steep arrival comfort penalties because structural mass and the central hot-water tank warm gradually under uncertain occupant arrivals. This calls for an online physics-inversion framework that adapts model complexity and safety margins online, decouples estimation from detection, and plans morning recovery under tank and arrival uncertainty.",
+      "position": 3126,
+      "created": 1796978257804,
+      "updated": 1796978257804,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "), masking true departures while letting drift trigger costly false releases.==",
+      "contextAfter": "In response to these challenges, our primary contributions are fourfold: (1) *",
+      "textFingerprint": "Third, fixed morning preheating rules fail to balance early energy use against steep arrival comfort penalties because structural mass and the central hot-water tank warm gradually under uncertain occupant arrivals. This calls for an online physics-inversion framework that adapts model complexity and safety margins online, decouples estimation from detection, and plans morning recovery under tank and arrival uncertainty.",
+      "comments": [
+        {
+          "id": "comment-1796978257803-qndb7gwuy",
+          "content": "Đấy, viết đoạn này rất là hợp lý luôn. Xem các đoạn trước đi. Cái này nó rất là rõ ràng.",
+          "created": 1796978257803,
+          "updated": 1796978257803
+        }
+      ]
+    },
+    "highlight-a7e339aa-9efc-478c-b0c2-17da9c3efa79": {
+      "text": "(4) **Zero-shot evaluation with controlled attribution.** Without offline black-box tuning, our framework demonstrates consistent zero-shot generalization across unseen out-of-distribution buildings, extreme-scale stress regimes, multi-seed occupancy reliability checks, and freeze-protection constraints, while ablating routine domain-grounded physical refinements (physics hygiene) independently so algorithmic gains remain strictly attributed.",
+      "position": 4657,
+      "created": 1796978455352,
+      "updated": 1796978455352,
+      "backgroundColor": "#ffeb3b",
+      "syntax": "markdown",
+      "contextBefore": "-up lag, and stochastic arrival risk, cleanly skipping preheat on cooling days.",
+      "textFingerprint": "(4) **Zero-shot evaluation with controlled attribution.** Without offline black-box tuning, our framework demonstrates consistent zero-shot generalization across unseen out-of-distribution buildings, extreme-scale stress regimes, multi-seed occupancy reliability checks, and freeze-protection constraints, while ablating routine domain-grounded physical refinements (physics hygiene) independently so algorithmic gains remain strictly attributed.",
+      "comments": [
+        {
+          "id": "comment-1796978455351-drldbkmha",
+          "content": "Cái đoạn này là sao? With control attribution là sao? Cái này có nhất thiết là cho vào contribution không? Cái đoạn này chỉ đơn giản là nói là chúng tôi đã test trên những cái distribution building thôi, không coi nó là một cái contribution chính.",
+          "created": 1796978455351,
+          "updated": 1796978455351
+        }
+      ]
+    }
+  }
+}
