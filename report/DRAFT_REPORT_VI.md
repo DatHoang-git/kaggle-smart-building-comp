@@ -2,7 +2,7 @@
 
 **Môn học:** Học máy nâng cao (INT3405E1)  
 **Nhóm thực hiện:** Hoàng Đạt, Hữu Cảnh, Thanh Hùng  
-**Trạng thái bản thảo:** Bản thảo hoàn chỉnh 100% số liệu đã xác thực (đầy đủ Public LB `0.00941`, `OOD-12`, `Stress-6`, `3-Seed Occ` và `NB4-6`, 0 ô chờ).
+**Trạng thái bản thảo:** Bản thảo hoàn chỉnh 100% số liệu thực nghiệm đã khóa (Public LB `0.00920` cho kiến trúc 3 trụ cột đầy đủ và `0.00941` cho bản nền 2 trụ cột, `OOD-12 -5.50%`, `Stress-6 -2.96%`, `3-Seed -3.19%`, `NB4-6 -2.94%`, `Track 2 277K -0.92%`, 0 ô chờ).
 
 ---
 
@@ -12,7 +12,7 @@ Bài toán điều khiển hệ thống sưởi, thông gió và điều hòa kh
 
 Để giải quyết tận gốc đánh đổi độ lệch - phương sai (bias-variance) theo quy mô phòng và hiện tượng hấp thụ trạng thái (state-absorption) làm suy giảm tín hiệu phát hiện phòng trống, chúng tôi đề xuất một **Kiến trúc Nhận dạng Chọn kênh - Conformal - Quan sát Kép Tách rời** hoàn toàn không cần tham số hiệu chuẩn hộp đen: (1) bộ ước lượng MAP-RLS chọn kênh dạng Joseph kết hợp Trung bình Mô hình Bayes trực tuyến (Online Prequential BMA) hòa trộn mô hình 1 trạng thái và mô hình khối nhiệt 2 trạng thái ngay trong miền tham số vật lý, đảm bảo bất biến bán xác định dương và bằng không trôi tham số suốt ban đêm; (2) cơ chế biên an toàn bất đối xứng dùng Dự báo Conformal Thích nghi trực tuyến (Online ACI) phối hợp phương sai BMA và bước nhảy phụ tải người dùng $70\text{ W}$ có hướng theo thời điểm trong ngày; và (3) bộ quan sát kép tách rời giữ nhánh vật lý cứng độc lập cho cảm nhận hiện diện, kết hợp kiểm định ngày lễ nhị thức chính xác và ngưỡng giải phóng phòng sát điểm gãy bậc hai $5.0\text{ K}$.
 
-Thực nghiệm theo giao thức hai chân gồm bảng xếp hạng công khai, bộ $12$ tòa nhà OOD, bộ $6$ tòa nhà kiểm tra sức chịu đựng ngoại cỡ, kiểm định đa hạt giống hiện diện và sàn nhiễu chuyển mạch cho thấy: không dùng bất kỳ siêu tham số tối ưu hộp đen nào, kiến trúc đề xuất thắng tuyệt đối $6/6$ kịch bản cơ sở ($-1.58\%$, gấp $2.18\times$ bộ điều khiển CMA-ES), thắng tuyệt đối **$12/12$ tòa nhà `OOD-12`** ($-1.97\%$ tổng tổn thất, $-2.98\%$ trung bình tương đối, $p = 0.0005$, $|z| = 6.06\sigma_{A_0}$; vượt CMA-ES $-2.45\%$ với $10/12$ thắng), vượt CMA-ES tuyệt đối **$6/6$ tòa nhà ngoại cỡ `Stress-6`** ($-4.16\%$, $p = 0.0312$, $|z| = 12.80\sigma_{A_0}$, trong khi CMA-ES lỗ $+1.94\%$ và tệ nhất $+12.52\%$), và thắng **$9/9$ tập kiểm định đa hạt giống hiện diện** ($-1.44\%$, $p = 0.0039$, độ chính xác nhả phòng $99.94\%$, tốc độ $\approx 5.3\text{--}6.5\text{ ms/bước}$); trên **bảng xếp hạng công khai (Public LB)**, hệ thống đạt **`0.00941`** (khớp chính xác dự báo đăng ký trước `0.00935--0.00942`), vượt cả bộ điều khiển vật lý gốc (`0.00953`, giảm $-1.26\%$) lẫn bộ điều khiển hiệu chuẩn CMA-ES 23 tham số (`0.00946`).
+Thực nghiệm theo giao thức hai chân gồm bảng xếp hạng công khai, bộ $12$ tòa nhà OOD, bộ $6$ tòa nhà kiểm tra sức chịu đựng ngoại cỡ, kiểm định đa hạt giống hiện diện và sàn nhiễu chuyển mạch cho thấy: không dùng bất kỳ siêu tham số tối ưu hộp đen nào, phiên bản nền sạch (không lập lịch khởi động muộn) đạt **`0.00941`** trên bảng xếp hạng công khai (vượt cả mốc vật lý gốc `0.00953` lẫn bộ điều khiển CMA-ES 23 tham số `0.00946`) và thắng $12/12$ tòa nhà `OOD-12` ($-1.97\%$); khi kích hoạt trọn vẹn 3 trụ cột (bổ sung bộ lọc thông cao tách rời $\alpha=0.80$ và lập lịch khởi động muộn kỳ vọng thưởng tối thiểu theo từng AHU), kiến trúc đề xuất **toàn thắng $12/12$ tòa nhà `OOD-12` trên cả ba đối thủ** ($-5.50\%$ so với mốc gốc, $-5.96\%$ so với CMA-ES, $p = 0.0005$, $|z| = 16.92\sigma_{A_0}$), thắng $6/6$ kịch bản cơ sở ($-2.94\%$, $4.1\times$ CMA-ES), vượt CMA-ES $6/6$ tòa ngoại cỡ `Stress-6` ($-4.81\%$, $p = 0.0312$, $|z| = 14.79\sigma_{A_0}$), thắng $9/9$ tập đa hạt giống ($-3.19\%$, độ chính xác $99.94\%$, độ phủ buổi chiều tăng lên $40.2\%$), thậm chí bản tuân thủ sàn chống đóng băng $\ge 277.15\text{ K}$ vẫn vượt cả mốc gốc không ràng buộc ($-0.92\%$); trên **bảng xếp hạng công khai (Public LB)**, hệ thống 3 trụ cột đạt **`0.00920`** (khớp chính xác dự báo đăng ký trước `0.00912--0.00926`), giảm **$-3.46\%$** so với mốc vật lý gốc (`0.00953`) và vượt **$-2.75\%$** so với bộ điều khiển CMA-ES 23 tham số (`0.00946`) - tương đương gấp $4.7\times$ mức cải thiện LB của CMA-ES mà hoàn toàn không dùng bất kỳ tham số hiệu chuẩn hộp đen nào.
 
 ---
 
@@ -192,7 +192,8 @@ Bảng 4 tổng hợp kết quả đối chiếu hai chân giữa bộ điều k
 | Đối chứng tĩnh: Tiên nghiệm diện tích | $0$ | --- | $-0.27\%$ | $0.02611$ | $-0.35\%$ ($9/1/2$) | $-0.29\%$ | --- | $5.0$ |
 | Giai đoạn A: Online BMA + Dual-Observer | $0$ | $0.00953$ | $-0.10\%$ | $0.02600$ | $-0.77\%$ ($9/0/3$) | $-0.94\%$ | --- | $3.7$ |
 | **Đề xuất - Lõi thuần 3 Trụ cột (Core)** | **$0$** | --- | $-1.19\%$ *(OOD)* | **$0.02589$** | **$-1.19\%$ ($11/0/1$, $p=0.0063$)** | **$-0.73\%$** | --- | $4.28$ |
-| **Đề xuất - Đầy đủ (Core + H1/H2/H3)** | **$0$** | **`0.00941`** | **`-1.58%` ($6/0/0$, $0.01530$)** | **`0.02568`** | **`-1.97%` ($12/0/0$, $p=0.0005$)** | **`-0.63%`** | **`-2.30%` ($5/0/1$; `6/0/0` vs CMA-ES $-4.16\%$)** | **$5.3\text{--}6.5$** |
+| **Đề xuất v2 - Sạch 2 Trụ + Vệ sinh (`Sub #2`)** | **$0$** | **`0.00941`** | $-1.58\%$ ($6/0/0$, $0.01530$) | $0.02568$ | $-1.97\%$ ($12/0/0$, $p=0.0005$) | $-0.63\%$ | $-2.30\%$ ($5/0/1$; `6/0/0` vs CMA-ES $-4.16\%$) | $5.3\text{--}6.5$ |
+| **Đề xuất v3 - Đầy đủ 3 Trụ cột (`Sub #3`)** | **$0$** | **`0.00920`** | **`-2.94%` ($6/0/0$, $0.01509$)** | **`0.02476`** | **`-5.50%` ($12/0/0$, $p=0.0005$)** | **`-5.30%`** | **`-2.96%` ($5/0/1$; `6/0/0` vs CMA-ES $-4.81\%$)** | **$6.4\text{--}7.9$** |
 
 *Bảng 4: Đối chiếu hiệu năng hai chân trên Public LB, bộ 6 kịch bản cơ sở, bộ 12 tòa nhà OOD và bộ 6 tòa nhà ngoại cỡ Stress-6 (giá trị âm = tốt hơn).*
 
@@ -235,7 +236,8 @@ Bảng 6 kiểm chứng hiện tượng Hấp thụ Trạng thái (State-Absorpt
 | Ghép cặp chéo ($\text{BMA} \to M_3$) | $0.01740$ | $+0.11\%$ | $1/1/7$ | $0.0703$ | $99.5\%$ | $11.3\%$ | $6.56$ | --- |
 | Ghép cặp hỗn hợp ($\text{BMA} \to \text{BMA}$) | $0.01738$ | $-0.00\%$ | $4/0/5$ | $1.0000$ | $99.9\%$ | $22.0\%$ | $10.89$ | **$80.4\%$ (VỠ)** |
 | **Tách rời Giai đoạn A + Joseph ($\text{BMA}_{\text{Joseph}} \to M_{2,\text{slow}}$)** | **$0.01728$** | **$-0.58\%$** | --- | --- | **$99.84\%$** | **$29.8\%$** | **$18.30$** | **$100.0\%$** |
-| **Đề xuất Đầy đủ ($\text{DirB Clean} \to M_{2,\text{slow}}$)** | **`0.01713`** | **`-1.44%`** | **`9/0/0`** | **`0.0039`** | **`99.94%`** | **`28.6%`** | **`16.15`** | **`99.6%` (`OOD-12`)** |
+| **Đề xuất v2 ($\text{DirB Clean} \to M_{2,\text{slow}}$)** | $0.01713$ | $-1.44\%$ | $9/0/0$ | $0.0039$ | $99.94\%$ | $28.6\%$ | $16.15$ | $99.6\%$ (`OOD-12`) |
+| **Đề xuất v3 ($\text{3 Trụ + Thông cao }\alpha=0.80$)** | **`0.01683`** | **`-3.19%`** | **`9/0/0`** | **`0.0039`** | **`99.94%`** | **`40.2%`** | **`21.97`** | **`99.6%` (`OOD-12`, Recall `18.7%`)** |
 
 *Bảng 6: Chứng minh định lượng hiện tượng Hấp thụ Trạng thái qua 3 hạt giống hiện diện độc lập.*
 
