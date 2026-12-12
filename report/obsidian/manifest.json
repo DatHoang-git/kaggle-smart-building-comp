@@ -2,6 +2,31 @@
   "snapshot_date": "2026-12-12",
   "files": [
     {
+      "source": "Obsidian/.hinote/highlights/note-050ba884-13de-4273-bfba-06d3903e5916.json",
+      "snapshot": ".hinote/highlights/note-050ba884-13de-4273-bfba-06d3903e5916.json",
+      "sha256": "49d3b4abf5bc5ba3889eef018f3f8c836f86ee839cbaae99611823cf7c5f46da"
+    },
+    {
+      "source": "Obsidian/.hinote/highlights/note-1076873a-09d6-48d7-83d2-c083ac93826a.json",
+      "snapshot": ".hinote/highlights/note-1076873a-09d6-48d7-83d2-c083ac93826a.json",
+      "sha256": "7cf6558935d9cec0c1a80aa9e93826cb48bc5f6e2badfe6c701bbff9097c92a1"
+    },
+    {
+      "source": "Obsidian/.hinote/highlights/note-499c6d19-506e-410f-81ab-0f20ea5cfe66.json",
+      "snapshot": ".hinote/highlights/note-499c6d19-506e-410f-81ab-0f20ea5cfe66.json",
+      "sha256": "6b5ba0f8ab1c75b30d9938ccec36b3581149c6ecb1e588b5f30b42bfba5d5314"
+    },
+    {
+      "source": "Obsidian/.hinote/highlights/note-fe2c7c24-6760-4fcd-9b8f-bb2e47d3b0d1.json",
+      "snapshot": ".hinote/highlights/note-fe2c7c24-6760-4fcd-9b8f-bb2e47d3b0d1.json",
+      "sha256": "620ba603373b7e7c076837c19ee337d9476fc0498d3b59277f155af657b49b75"
+    },
+    {
+      "source": "Obsidian/.hinote/metadata/file-mapping.json",
+      "snapshot": ".hinote/metadata/file-mapping.json",
+      "sha256": "1f41c5c9352edfcfd0270a697130f1ea8f7aecc126c1f3087d90b94847913994"
+    },
+    {
       "source": "Obsidian/1_Notes/00_title_abstract.md",
       "snapshot": "1_Notes/00_title_abstract.md",
       "sha256": "650e60a1624d3f2ec73e5ea5ec6d578672a16ada84780787948c8d587994ab59"
@@ -9,7 +34,7 @@
     {
       "source": "Obsidian/1_Notes/01_introduction.md",
       "snapshot": "1_Notes/01_introduction.md",
-      "sha256": "4f4348e5fdeed64a183b5544c1334e0c7a3aacdc858f8d999fe6a00bdb3e2fdc"
+      "sha256": "f6d8b6ddd5f535cb213851f869d6c34c6a3113bc0870875c7557b16d3efe2318"
     },
     {
       "source": "Obsidian/1_Notes/02_related_work.md",
@@ -24,32 +49,47 @@
     {
       "source": "Obsidian/1_Notes/04_method.md",
       "snapshot": "1_Notes/04_method.md",
-      "sha256": "c879f0b13184003f70958403a6128afc188537856638f8579f77c3899b016f86"
+      "sha256": "8a669e894f8cb6751674968ee20ce656a56f74b5eeeffd36577f24f704be4ae1"
     },
     {
       "source": "Obsidian/1_Notes/05_experimental_setup.md",
       "snapshot": "1_Notes/05_experimental_setup.md",
-      "sha256": "6ef8013aec82c82497e0053a19c1e7a00dc0372bef4035a7155dc46152864385"
+      "sha256": "7dae84ee4868feab444304dd68db48b0261e3e53fd808ea90fec2ac0b68dc1bb"
     },
     {
       "source": "Obsidian/1_Notes/06_results.md",
       "snapshot": "1_Notes/06_results.md",
-      "sha256": "49061039cecfb9826c99ab5c68faf0537888fc1cf5ae79f656a1b51df2c0451b"
+      "sha256": "0e5687c3558f81a3d8850438ad3d6f436d366b051fa81685bbd62f3d6ffb34d4"
     },
     {
       "source": "Obsidian/1_Notes/07_error_analysis_limitations.md",
       "snapshot": "1_Notes/07_error_analysis_limitations.md",
-      "sha256": "b8aac9d7713d6905b6e51cc45a2250f8eaa2dfd61c0731bed593509d0dad9ec7"
+      "sha256": "8dab4bfb899847b3292fcacbac1870638cf3c450163594cedd1238707f068f48"
     },
     {
       "source": "Obsidian/1_Notes/08_conclusion.md",
       "snapshot": "1_Notes/08_conclusion.md",
-      "sha256": "887ff59fdd154c73e1bf21e3f69e2e4021d7327227e1dc89b315d7f90940cf9e"
+      "sha256": "a28adb840d53c54f7a6bb5ff25258b8f1fb58c1a2fdebeee0ad1c4bd57909ed2"
     },
     {
       "source": "Obsidian/1_Notes/09_references.md",
       "snapshot": "1_Notes/09_references.md",
       "sha256": "848d7a274f09814f8216c774da5904e98a7601f1a7d0cb364f1dd2976613d341"
+    },
+    {
+      "source": "Obsidian/1_Notes/10_appendix_a.md",
+      "snapshot": "1_Notes/10_appendix_a.md",
+      "sha256": "60c57e4e892491a8eb88ca3f2bffe7aba9d9391d4212b09aa33c948e4119c4e3"
+    },
+    {
+      "source": "Obsidian/1_Notes/11_appendix_b.md",
+      "snapshot": "1_Notes/11_appendix_b.md",
+      "sha256": "b9504dd051e79b0970b9558acf4d93d9395ce89f0dff7486d47d88ebfefba907"
+    },
+    {
+      "source": "Obsidian/1_Notes/12_appendix_c.md",
+      "snapshot": "1_Notes/12_appendix_c.md",
+      "sha256": "6cd76b2c2f19b33081a33c59e759386097491c80b37713367e523c37c16135c1"
     },
     {
       "source": "Obsidian/1_Notes/Giáo trình nền tảng - Online Structured Adaptation cho Zero-Shot HVAC Control.md",
@@ -60,6 +100,11 @@
       "source": "Obsidian/1_Notes/Mạch báo cáo.md",
       "snapshot": "1_Notes/Mạch báo cáo.md",
       "sha256": "05d9d080579fe671ce81d14fb41ce3b6dcb5bd4f88c38b8d3407cc33b89c75e0"
+    },
+    {
+      "source": "Obsidian/1_Notes/NeurIPS 2026 - Smart Buildings - Figures.md",
+      "snapshot": "1_Notes/NeurIPS 2026 - Smart Buildings - Figures.md",
+      "sha256": "c27fe3e4821d4ed493369010ec243b89028bec55cb2513ec3e4facdd8713b1b8"
     },
     {
       "source": "Obsidian/1_Notes/POMDP - Partially Observed Markov Decision Process.md",
@@ -147,34 +192,14 @@
       "sha256": "039cda80b4bf2d3d4fa74702bbd4632823e880062e65e3c07ecf171b108765f2"
     },
     {
-      "source": "Obsidian/.hinote/highlights/note-1076873a-09d6-48d7-83d2-c083ac93826a.json",
-      "snapshot": ".hinote/highlights/note-1076873a-09d6-48d7-83d2-c083ac93826a.json",
-      "sha256": "7cf6558935d9cec0c1a80aa9e93826cb48bc5f6e2badfe6c701bbff9097c92a1"
-    },
-    {
-      "source": "Obsidian/.hinote/highlights/note-499c6d19-506e-410f-81ab-0f20ea5cfe66.json",
-      "snapshot": ".hinote/highlights/note-499c6d19-506e-410f-81ab-0f20ea5cfe66.json",
-      "sha256": "6b5ba0f8ab1c75b30d9938ccec36b3581149c6ecb1e588b5f30b42bfba5d5314"
-    },
-    {
-      "source": "Obsidian/.hinote/highlights/note-050ba884-13de-4273-bfba-06d3903e5916.json",
-      "snapshot": ".hinote/highlights/note-050ba884-13de-4273-bfba-06d3903e5916.json",
-      "sha256": "49d3b4abf5bc5ba3889eef018f3f8c836f86ee839cbaae99611823cf7c5f46da"
-    },
-    {
-      "source": "Obsidian/.hinote/highlights/note-fe2c7c24-6760-4fcd-9b8f-bb2e47d3b0d1.json",
-      "snapshot": ".hinote/highlights/note-fe2c7c24-6760-4fcd-9b8f-bb2e47d3b0d1.json",
-      "sha256": "620ba603373b7e7c076837c19ee337d9476fc0498d3b59277f155af657b49b75"
+      "source": "MY_CONTEXT/projects/neurips-2026-smart-buildings/decisions.md",
+      "snapshot": "project_context/decisions.md",
+      "sha256": "9eefc6a064e7b96760119ba130cd78029a7297dfd93da9f24e95bbe4de061b71"
     },
     {
       "source": "MY_CONTEXT/projects/neurips-2026-smart-buildings/overview.md",
       "snapshot": "project_context/overview.md",
       "sha256": "9ae52ae3b69078ea4c880bc017d2e33e44bf1c10c2a51963a29480d4f5815be6"
-    },
-    {
-      "source": "MY_CONTEXT/projects/neurips-2026-smart-buildings/decisions.md",
-      "snapshot": "project_context/decisions.md",
-      "sha256": "cfe33870be9e3a687af52e8e38b1e2a84f35bc1290cbb038f8863ffeee1c699f"
     }
   ],
   "unresolved_references": [

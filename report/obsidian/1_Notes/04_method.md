@@ -14,42 +14,11 @@ tags:
 
 ### 4.1 Overview and Base Controller
 
-Our controller augments the open-source heat-balance baseline [10] with three online modules and a separate physics hygiene layer. As Figure 1 shows, each observation $o_t$ splits across three parallel paths feeding a shared closed-form dispatcher. Module 1 adapts zone dynamics and conformal safety margins online. Module 2 isolates occupancy sensing on a shadow observer for departure and holiday detection. Before opening, Module 3 schedules per-AHU morning recovery under boiler lag and uncertain arrivals.
+Figure 2 shows how the three contributions extend the heat-balance controller of [10]. We retain its one-state zone model, departure attribution rule, and closed-form dispatcher. Module 1 (C1) adapts the zone dynamics used by both the dispatcher and the preheating scheduler. Module 2 (C2) supplies departure evidence from an independent observer. Module 3 (C3) uses the adapted dynamics to plan morning heating for each AHU. Section 4.5 describes three additional operating rules evaluated separately.
 
-![Figure 1: Closed-loop architecture of the three-module controller](figures/fig1_architecture.png)
+![[3_Assets/neurips2026_hvac_fig2_architecture.png]]
 
-```text
-+-----------------------------------------------------------------------------+
-|  LIVE OBSERVATION o_t (T_{z,t}, T_{oat,t}, N_t, schedule, plant) + METADATA |
-+--------------------------------------+--------------------------------------+
-                                       |
-           +---------------------------+---------------------------+
-           |                           |                           |
-           v                           v                           v
-+---------------------+  +-------------------------+  +-----------------------+
-| MODULE 1 (Sec. 4.2) |  | MODULE 2 (Sec. 4.3)     |  | MODULE 3 (Sec. 4.4)   |
-| Thermal ID & Safety |  | Decoupled Sensing       |  | Morning Recovery      |
-| - 1-state base Eq.2 |  | - Isolated shadow copy  |  | - Module 1 dynamics + |
-| - 2-state gated RLS |  |   (high-pass alpha_hp)  |  |   boiler lag T_{w,t}  |
-|   + 2x2 Kalman Eq.3 |  | - Lag-aligned departure |  |   + arrival P_any(u)  |
-| - Online BMA Eq.4-5 |  |   attribution           |  | - Vectorized per-AHU  |
-| - Asymmetric ACI +  |  | - Binomial holiday test |  |   rollout Eq.9,       |
-|   70 W margin Eq.6-7|  |   L_hol Eq.8 + 5 K cap  |  |   staggered <=1/step  |
-+----------+----------+  +------------+------------+  +-----------+-----------+
-           | (dynamics, bounds)       | (released/holidays)       | (lead, cap)
-           +--------------------------+---------------------------+
-                                      |
-                                      v
-           +----------------------------------------------------+
-           | SHARED CLOSED-FORM DISPATCHER [10] + HYGIENE (4.5) |
-           | (elec. weight, evening trim, guarded night flush)  |
-           +--------------------------+-------------------------+
-                                      |
-                                      v
-           Hybrid Action a_t = (a_t^disc, a_t^cont) --> Simulator --> o_{t+1}
-```
-
-**Figure 1:** Closed-loop architecture built on [10]. Three parallel modules supply adapted zone dynamics, safety bounds, occupancy releases, and preheat plans to the shared closed-form dispatcher and separate physics hygiene layer. Detailed module diagrams appear in Appendix C.
+**Figure 2. Three contributions to heat-balance control.** **C1** gates updates by channel activity $\chi_i$, clips and smooths $\tilde w_2$ to obtain $w_2$, and calibrates margins for $s\in\{\mathrm{lo},\mathrm{hi}\}$. **C2** scores departures using a separate observer with thermal sensitivity $S^{\mathrm{sh}}$. The empty-day test sets a wait of $d$ steps, clipped to 6–36. The 5 K setback applies to vacated zones. **C3** minimizes rollout energy cost $\hat E$ plus arrival-weighted discomfort costs $L_u$ over feasible leads $\ell$ and profiles $\mu$.
 
 In the simulator [3], active AHUs provide cooling only, recirculate at most $70\%$ of return air, and run fans between $200$ and $2{,}000\text{ Pa}$. All space heating therefore comes from zone reheat coils fed by the central boiler. In the base controller [10], each zone $z \in \mathcal{G}_k$ follows a semi-implicit one-state balance:
 

@@ -1,0 +1,21 @@
+% Requires graphicx. Paths are relative to the directory containing figures/.
+% Reference [10] in the artwork follows the current bibliography (nmindui, 2026).
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/neurips/fig1_introduction.pdf}
+  \caption{\textbf{Where heat-balance control can fail.}
+    Panels (a) and (c) illustrate limitations of the zone model and preheating rule in [10].
+    Panel (b) shows how sharing an adaptive estimator across control and sensing can mask departures.
+    The proposed changes appear below each schematic example.}
+  \label{fig:hvac-challenges}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/neurips/fig2_architecture.pdf}
+  \caption{\textbf{Three contributions to heat-balance control.}
+    \textbf{C1} gates updates by channel activity $\chi_i$, clips and smooths $\tilde w_2$ to obtain $w_2$, and calibrates margins for $s\in\{\mathrm{lo},\mathrm{hi}\}$.
+    \textbf{C2} scores departures using a separate observer with thermal sensitivity $S^{\mathrm{sh}}$. The empty-day test sets a wait of $d$ steps, clipped to 6--36. The 5~K setback applies to vacated zones.
+    \textbf{C3} minimizes rollout energy cost $\hat E$ plus arrival-weighted discomfort costs $L_u$ over feasible leads $\ell$ and profiles $\mu$.}
+  \label{fig:hvac-architecture}
+\end{figure}
