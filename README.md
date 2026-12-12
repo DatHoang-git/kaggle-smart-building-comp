@@ -19,10 +19,12 @@ Mục tiêu và câu chuyện nghiên cứu xuyên suốt của nhóm là **Onli
 
 ## 2. Kết quả Public Leaderboard & Hai mạch phát triển
 
-Đội hiện xếp **`#217 / 863`**, Best Public LB = **`0.00946`** (cập nhật 09/12/2026). Bảng dưới đây phân tách rạch ròi giữa nền/fork công khai và các phiên bản do nhóm phát triển qua 2 mạch song song:
+Best Public LB của nhóm = **`0.00920`** (`Direction B Sub #3 v3`, 12/12/2026; chưa có bản xuất leaderboard độc lập). Thứ hạng `#217 / 863` là số ghi ngày 09/12/2026 khi Best LB còn `0.00946`, chưa cập nhật. Bảng dưới đây phân tách rạch ròi giữa nền/fork công khai và các phiên bản do nhóm phát triển qua 2 mạch song song:
 
 | Phiên bản / Mã | Mạch & Nguồn gốc | Điểm Public LB | Ghi chú & Bằng chứng |
 |---|---|---|---|
+| **`sb-sub-dirb-v3-final` (`Direction B Sub #3`)** | **Mạch 2 (Đạt): `25_dirb_v3_combo` (Full), 0 CMA-ES** | **0.00920** | Điểm tốt nhất của nhóm. `OOD-12` `0.02476` (`-5.50%` vs `nmindui_orig`, `12/12` thắng). Nguồn điểm: `notebook/KAGGLE_EXPERIMENT_LINKS.md`. |
+| `sb-sub-dirb-v2-clean` (`Sub #2 Clean`) | Mạch 2 (Đạt): `15_dirb_full_clean` (Intermediate), 0 L3a, 0 CMA-ES | 0.00941 | `OOD-12` `0.02568` (`-1.97%`). |
 | `alifeofavibecoder-dd626e V1` | Fork Apache-2.0 (`elreyleon` V10) | **0.00946** | Nền `nmindui` giữ nguyên thuật toán + CMA-ES tuning 23 hằng số (`RegimeHBD` tách 4 tham số `LEAD_*` tại `-16 °C`, 19 hằng số dùng chung) + `SafePolicy`. |
 | `A+ ML here we go V3` (`NB1`) | Nền công khai (`nmindui_orig`, Apache-2.0) | **0.00953** | Tái lập `HeatBalanceDispatchPolicy`; thắng `v6` 6/6 trên Stage 2 30 ngày (`-1.90%` dScore). |
 | **`ML-finale V27` (`V27a_h2_strict`)** | **Mạch 1 (Cảnh): `v6 + H2 + StrictSense`** | **0.00975** | Đóng góp thật trên nền `v6`: `-0.547%` mean (`-0.299%` wt, 6/2/0) held-out; **tốt nhất đã chấm LB của nhánh `v6`**. |
