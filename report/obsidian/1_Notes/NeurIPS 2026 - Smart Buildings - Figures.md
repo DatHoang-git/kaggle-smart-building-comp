@@ -26,4 +26,12 @@ tags:
 
 ![[3_Assets/neurips2026_hvac_fig2_architecture.png]]
 
-**Three contributions to heat-balance control.** **C1** gates updates by channel activity $\chi_i$, clips and smooths $\tilde w_2$ to obtain $w_2$, and calibrates margins for $s\in\{\mathrm{lo},\mathrm{hi}\}$. **C2** scores departures using a separate observer with thermal sensitivity $S^{\mathrm{sh}}$. The empty-day test sets a wait of $d$ steps, clipped to 6–36. The 5 K setback applies to vacated zones. **C3** minimizes rollout energy cost $\hat E$ plus arrival-weighted discomfort costs $L_u$ over feasible leads $\ell$ and profiles $\mu$.
+**Three contributions to heat-balance control.** **C1** gates RLS gain $K^{\mathrm{rls}}_d$ by channel activity $\chi_d$, smooths two-state weight $\tilde w_2$ into $w_2$, and calibrates asymmetric margins $(B^{\mathrm{lo}}, B^{\mathrm{hi}})$. **C2** scores departures using an isolated high-pass shadow observer ($\alpha_{\mathrm{hp}} = 0.80$). The empty-day test sets a wait of $L_{\mathrm{hol}}$ steps (clipped to 6–36), and vacated zones use a $5\text{ K}$ setback. **C3** minimizes rollout energy $\hat E$ plus arrival-weighted discomfort $L_u$ over feasible leads $\ell$ and profiles $\mu$.
+
+## Figure 3. OOD-12 Diagnostics & Transfer
+
+[[06_results|Results]]
+
+![[3_Assets/neurips2026_hvac_fig3_diagnostics.png]]
+
+**OOD-12 forecast diagnostics and zero-shot transfer.** **(a)** Mean one-step root mean squared error (RMSE, K) across the smallest and largest thirds of OOD-12 zones before and after Joseph gating. **(b)** Per-building OOD-12 relative loss change ($\Delta\%$ versus base [10]) for offline CMA-ES [12] versus our Full Controller across all 12 unseen buildings.
