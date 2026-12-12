@@ -1,0 +1,768 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9.0in,top=1in,centering]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{placeins}
+
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.55ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.15ex}{0.35ex plus 0.1ex}
+\setlength{\parskip}{4.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.10}
+\sloppy
+
+\begin{document}
+
+\begin{center}
+\rule{\linewidth}{2.2pt}\\[7pt]
+{\LARGE\bfseries Online Structured Adaptation for Zero-Shot Commercial HVAC Control}\\[5pt]
+\rule{\linewidth}{0.9pt}\\[9pt]
+{\normalsize\bfseries Hoang Dat, Huu Canh, Thanh Hung}\\[2pt]
+{\small NeurIPS 2026 Smart Buildings Challenge Technical Report}
+\end{center}
+\vspace{2pt}
+
+\begin{center}
+{\large\bfseries Abstract}
+\end{center}
+\vspace{-5pt}
+\begin{quote}
+\small
+Zero-shot commercial heating, ventilation, and air-conditioning (HVAC) control must generalize across unseen buildings and climates under partial observability, lagged telemetry, and tight CPU limits. Asymmetric comfort penalties heavily amplify thermal modeling and sensing errors. Online physics-inversion controllers face three tensions: scale-dependent zone modeling with overnight drift and heavy-tailed errors, \emph{state absorption} where adaptive filters mask occupant departures, and boiler-lagged morning preheating under uncertain arrivals. We extend an open-source heat-balance baseline with three online modules and a separate layer of routine physical refinements (physics hygiene), using zero offline black-box tuning. First, online Bayesian model averaging blends one-state and excitation-gated two-state models alongside asymmetric conformal margins to curb drift and tail risk. Second, an isolated high-pass shadow observer preserves departure signals, paired with empty-holiday confirmation and a $5\text{ K}$ setback on vacated rooms. Third, a per-AHU morning recovery scheduler models hot-water tank inertia and stochastic arrival risk. On the NeurIPS 2026 Smart Buildings Challenge Round 2 public leaderboard, our controller achieves $0.00920$ loss, beating the open-source heat-balance baseline ($0.00953$, $-3.46\%$) and offline evolutionary tuning ($0.00946$, $-2.75\%$). Relative to the baseline, it improves all 12 unseen out-of-distribution buildings by $5.50\%$ aggregate loss at $6.44\text{ ms/step}$ mean latency, whereas evolutionary tuning degrades by $+0.49\%$. On extreme-scale stress buildings, it outperforms evolutionary tuning on 6 of 6 ($-4.81\%$) and the baseline on 5 of 6 ($-2.96\%$). Multi-seed occupancy trials retain $99.94\%$ departure precision with $40.2\%$ departure recall. Under a $277.15\text{ K}$ ($4^\circ\text{C}$) freeze-protection floor, development-suite loss stays $0.92\%$ below the unconstrained baseline.
+\end{quote}
+\vspace{1pt}
+
+\section{Introduction}
+Heating and cooling account for roughly $31\%$ of global energy use, making commercial climate control a primary lever for reducing operational carbon emissions [1, 8]. Despite this impact, most commercial buildings rely on static rule-based sequences because per-building thermal calibration is expensive and rarely transfers across sites [4, 8]. Closing this gap requires zero-shot heating, ventilation, and air-conditioning (HVAC) controllers that operate unseen buildings immediately without offline tuning or historical site data [1]. The NeurIPS 2026 Smart Buildings Challenge [2] formalizes this setting on the Smart Buildings Control Suite [3]. A single policy must manage unseen office buildings under unseen weather for 30 days at 5-minute steps using only static metadata and live telemetry.
+
+This work addresses zero-shot commercial HVAC control under partial observability, severe building diversity, and strict CPU runtime budgets. Target buildings vary widely in layout, zone count, construction materials, and climate. Structural heat stored in walls and floors (thermal mass) and per-room occupancy remain unobserved, while sensor readings lag control actions. An online controller must therefore infer hidden thermal dynamics from noisy telemetry. It must also detect vacated rooms indirectly from subtle drops in temperature prediction errors (residuals) once occupants leave. An asymmetric control objective amplifies every mistake because marginal comfort penalties heavily outweigh energy and carbon costs. Large comfort deviations incur quadratic penalties, leaving almost no margin for thermal misprediction or falsely releasing occupied rooms.
+
+Beyond these intrinsic task challenges, existing control paradigms struggle to generalize at deployment time. Rule-based sequences ignore slow heat storage in building thermal mass [4]. Offline reinforcement learning and evolutionary constant tuning degrade under building and climate distribution shift [5, 7, 12], while iterative multi-step planners compound modeling errors under tight CPU budgets [8, 14]. Online heat-balance models fitted from live sensors and inverted in closed form [9, 10, 11] offer a lightweight zero-shot alternative, yet three unresolved operational tensions remain. First, a single zone model faces a scale-dependent bias-variance trade-off across rooms of different sizes. Updating richer models online invites overnight parameter drift, while heuristic symmetric margins under-cover heavy-tailed comfort errors. Second, sharing one fast-adapting thermal estimator across temperature control and departure detection creates an estimation-detection conflict. As the estimator adjusts its latent thermal state, it absorbs the small cooling drop from departing occupants (\emph{state absorption}), masking true exits. Slow ambient drift also risks costly false releases. Third, linear morning preheating rules ignore gradual warm-up of structural mass and the central hot-water tank under uncertain occupant arrivals. Figure 1 illustrates how these three difficulties affect comfort margins, room vacancy, and preheating.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/neurips/fig1_introduction.pdf}
+\caption{\textbf{Where heat-balance control can fail.} Panels (a) and (c) illustrate limitations of the zone model and preheating rule in [10]. Panel (b) shows how sharing an adaptive estimator across control and sensing can mask departures. The proposed changes appear below each schematic example.}
+\label{fig:fig1_introduction}
+\end{figure}
+We make three contributions, organized as Modules 1--3 on top of the open-source heat-balance controller [10]. \textbf{(C1) Adaptive zone models and comfort margins.} We combine one-state and excitation-gated two-state models using each zone's recent forecast errors. We freeze inactive parameter updates and calibrate separate margins for underheating and overheating [21]. \textbf{(C2) Decoupled departure sensing.} A separate shadow observer measures the temperature residual before updating its heat-load estimate, preserving departure evidence as the control model adapts. Fast post-residual updates suppress ambient drift, while sequential empty-day testing and bounded setbacks limit false-release risk. \textbf{(C3) Tank-aware preheating.} For each air-handling unit, we simulate hot-water tank and room warm-up under uncertain arrivals to choose a start time and operating profile. Across held-out tests without offline black-box tuning, our full controller reaches $0.00920$ Round 2 public leaderboard loss ($-3.46\%$ versus [10]; $-2.75\%$ versus offline tuning [12]). It improves all 12 unseen out-of-distribution buildings by $5.50\%$ aggregate loss at $6.44\text{ ms/step}$, beats offline tuning on 6 of 6 extreme-scale stress buildings ($-4.81\%$), and retains $99.94\%$ multi-seed departure precision. We isolate three routine physical refinements (physics hygiene) in controlled ablations and verify $-0.92\%$ development-suite loss under a $277.15\text{ K}$ freeze-protection floor.
+
+\section{Related Work}
+\textbf{Rule-based and model predictive control.} Conventional commercial buildings rely on rule-based controllers, including proportional-integral (PI) loops, fixed operating timetables, and heuristic optimal-start preheating curves [4]. These rules require no training and negligible compute. However, reacting only to current readings and static schedules ignores slow structural heat storage, varying central boiler and hot-water tank lag, and afternoon room departures. Model predictive control (MPC) plans actions over future steps using a building thermal model [8], and hybrid RL-MPC pairs reinforcement learning (RL) with MPC to refine trajectories [13]. Both approaches handle coupled thermal lags, yet calibrating accurate multi-zone models remains the main deployment bottleneck [8, 13]. Under zero-shot transfer without site calibration, approximate model errors compound over long horizons, hurting large slow zones most severely, while optimizing discrete switches and continuous setpoints incurs heavy CPU cost [8, 14].
+
+\textbf{Reinforcement learning and offline parameter tuning.} Deep RL learns control policies from simulated building interaction [5], while residual RL adds a neural correction over a simple baseline [6]. Both learn flexible nonlinear policies, yet simulation-trained RL requires heavy CPU rollouts and struggles to transfer across unseen building layouts and climates [5, 6]. Jeen et al. [1] combine online system identification with model-based RL for zero-shot control, avoiding offline pretraining but scaling poorly across dozens of coupled zones and hybrid actuators. A lighter alternative keeps a fixed physical controller and tunes its scalar constants offline via Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [7], switching constant sets by weather regime [12]. Offline-tuned controllers [12] run fast at test time. However, because their constants are fitted on a fixed training pool and frozen at deployment, they remain vulnerable to distribution shift. They can over-tighten comfort buffers or preheating schedules on unseen buildings.
+
+\textbf{Online grey-box identification, uncertainty calibration, and physics inversion.} Grey-box thermal models pair compact heat-balance equations with parameters estimated online from live sensors [15, 16]. One-state models track zone air temperature alone, whereas two-state models add a hidden structural mass temperature estimated via Kalman filtering [17]. Online Bayesian model averaging weights competing predictors by recent prequential forecast error [18, 19], and adaptive conformal inference updates miscoverage thresholds online for distribution-free intervals under shift [21]. Together, these tools adapt quickly without site pretraining. Still, unguarded online parameter estimation [16] drifts during idle overnight periods, and standard symmetric conformal intervals do not separate one-sided cold and hot comfort risk or ignore unoccupied nights. On this benchmark, Shieh and Fu [9] replaced floor-plan priors with online identification, while open-source controllers pair online estimation with closed-form one-step physics inversion for fast CPU control [10, 11]. Our work builds directly on the heat-balance controller of [10], inheriting its area-initialized one-state zone model, residual-based departure attribution rule, and closed-form per-AHU dispatcher.
+
+\textbf{Research gaps.} Existing online physics-inversion controllers [9, 10, 11] still leave three specific gaps. First, a single fixed zone model forces a bias-variance trade-off across room sizes, whereas un-gated two-state estimation [16, 17] invites overnight drift. Heuristic symmetric margins also under-cover heavy-tailed comfort errors. Second, sharing a fast-adapting estimator between control and departure sensing on [10] causes residual masking [20] (\emph{state absorption}) as body-heat drops enter the latent state. Third, the day-to-day linear morning preheating rule of [10] ignores central boiler warm-up lag and uncertain occupant arrivals. Next, we formalize the environment and objective before presenting our three online modules in Section 4.
+
+\section{Problem Formulation}
+We study zero-shot commercial HVAC control on the Smart Buildings Control Suite [2, 3]. Each evaluation episode pairs an unseen office building with unseen weather over $T = 8{,}640$ five-minute steps ($\Delta t = 300\text{ s}$, 30 days), resetting controller state between episodes. A building contains $V$ thermal zones indexed by $z \in \{1, \dots, V\}$ across $K$ air-handling units (AHUs), where $\mathcal{G}_k \subset \{1, \dots, V\}$ denotes zones served by AHU $k$, plus one central hot-water boiler plant. Static metadata provide a 2D floor map (yielding zone floor areas $A_z$), the comfort band $[T^{\text{lo}}, T^{\text{hi}}]$, and the partition $\{\mathcal{G}_k\}_{k=1}^K$.
+
+At step $t$, the controller observes $o_t$: zone air temperatures $T_{z,t}$ in Kelvin, outdoor air temperature $T_{\text{oat},t}$, time and schedule flags, AHU and boiler telemetry, and building-wide headcount $N_t$. The policy outputs a hybrid action $a_t = (a_t^{\text{disc}}, a_t^{\text{cont}})$. Discrete switches $a_t^{\text{disc}} \in \{0, 1\}^{K+1}$ toggle the $K$ AHUs and the central boiler pump. Normalized continuous setpoints $a_t^{\text{cont}} \in [-1, 1]^{3K + 2 + 2V}$ control three setpoints per AHU (supply temperature, static pressure, recirculation), two boiler setpoints (water temperature, pump pressure), and $2V$ zone dampers and reheat valves. Both the simulator's 2D wall- and floor-temperature field and per-zone occupant counts $n_{z,t}$ are unobserved. Moreover, $T_{z,t}$ reflects $a_{t-2}$ while $a_{t-1}$ is still in flight, and $N_t = \sum_{z=1}^V n_{z,t-1}$ lags true occupancy by one step.
+
+Letting $\delta_{z,t} = \max(0,\, T^{\text{lo}} - T^{\text{true}}_{z,t},\, T^{\text{true}}_{z,t} - T^{\text{hi}})$ be zone $z$'s comfort band deviation on the simulator's true step-$t$ air temperature $T^{\text{true}}_{z,t}$, occupant discomfort averages a piecewise linear-quadratic penalty over present occupants:
+
+\begin{equation}
+s(\delta) = \begin{cases} \delta / 5, & \delta \le 5\text{ K}, \\ 1 + \left(\frac{\delta - 5}{5}\right)^2, & \delta > 5\text{ K}, \end{cases}
+\qquad
+p_t = \begin{cases} \dfrac{\sum_{z=1}^V n_{z,t}\, s(\delta_{z,t})}{\sum_{z=1}^V n_{z,t}}, & \sum_{z=1}^V n_{z,t} > 0, \\ 0, & \sum_{z=1}^V n_{z,t} = 0 \end{cases}. \tag{1}
+\end{equation}
+Discomfort combines with normalized energy $e_t \ge 0$ and carbon $c_t \ge 0$ into step reward $r_t = -(0.6\, p_t + 0.2\, e_t + 0.2\, c_t)$ [2, 3]. A policy $\pi$ is scored by episode mean loss $\mathcal{L}_i(\pi) = -\frac{1}{T}\sum_{t=1}^{T} r_t$ (lower is better), averaged over hidden episodes $i \in \{1, \dots, 30\}$ under a 9-hour CPU runtime budget [2].
+
+\section{Method}
+\subsection{Overview and Base Controller}
+Figure 2 shows how our three contributions extend the heat-balance controller of [10]. We retain its one-state zone model, departure attribution rule, and closed-form dispatcher. Module 1 (C1) adapts the zone dynamics used by both the dispatcher and the preheating scheduler. Module 2 (C2) supplies departure evidence from an independent shadow observer. Module 3 (C3) uses the adapted dynamics to plan morning heating for each AHU. Section 4.5 describes three separately evaluated physics hygiene refinements.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/neurips/fig2_architecture.pdf}
+\caption{\textbf{Three contributions to heat-balance control.} \textbf{C1} gates RLS gain $K^{\mathrm{rls}}_d$ by channel activity $\chi_d$, smooths two-state weight $\tilde w_2$ into $w_2$, and calibrates asymmetric margins $(B^{\mathrm{lo}}, B^{\mathrm{hi}})$. \textbf{C2} scores departures using an isolated high-pass shadow observer ($\alpha_{\mathrm{hp}} = 0.80$). The empty-day test sets a wait of $L_{\mathrm{hol}}$ steps (clipped to 6--36), and vacated zones use a $5\text{ K}$ setback. \textbf{C3} minimizes rollout energy $\hat E$ plus arrival-weighted discomfort $L_u$ over feasible leads $\ell$ and profiles $\mu$.}
+\label{fig:fig2_architecture}
+\end{figure}
+In the simulator [2, 3], active AHUs provide cooling only, recirculate at most $70\%$ of return air, and run fans between $200$ and $2{,}000\text{ Pa}$. All space heating therefore comes from zone reheat coils fed by the central boiler. In the base controller [10], each zone $z \in \mathcal{G}_k$ follows a semi-implicit one-state balance:
+
+\begin{equation}
+\hat{T}_{z,t+1} = \frac{T_{z,t} + g_z \left( G_{z,t} T_{\text{sa},k,t} + Q_{z,t} + \psi_{z,t} \right)}{1 + g_z \left( G_{z,t} + U_z \right)}. \tag{2}
+\end{equation}
+Here, $g_z$ is thermal gain in Kelvin per watt, initialized as $g_{0,z} = \Delta t / (C_{\text{air}} A_z)$ from areal air heat capacity $C_{\text{air}}$. Inputs are airflow heat-transfer rate $G_{z,t}$ (in $\text{W/K}$), supply temperature $T_{\text{sa},k,t}$, and reheat power $Q_{z,t}$. Fixed conductance $U_z$, proportional to $A_z$, models structural heat exchange. Passive forcing $\psi_{z,t} = q_{z,t} + U_z \bar{T}_{m,z,t}$ sums disturbance load $q_{z,t}$ and an exogenous moving average $\bar{T}_{m,z,t}$ of past air readings. Before dispatch, the base controller rolls $T_{z,t}$ forward once using Eq. (2) and action $a_{t-1}$. Each AHU then searches a compact grid plus an off mode, inverting Eq. (2) in closed form for zone dampers and reheat. Grid sizes and boiler rules appear in Appendix C.
+
+\subsection{Module 1 (C1): Scale-Adaptive Thermal Identification and Conformal Margins}
+To approximate Section 3's unobserved 2D wall- and floor-temperature field, we define a scalar latent mass temperature $T_{m,z,t}$ per zone. Unlike the base model's exogenous $\bar{T}_{m,z,t}$, $T_{m,z,t}$ is a filtered state coupled to room and outdoor air. Indexing the base model by $j = 1$ and our two-state model by $j = 2$, the semi-implicit dynamics are:
+
+\begin{equation}
+\begin{aligned}
+\hat{T}^{(2)}_{z,t+1} &= \frac{T_{z,t} + g^{(2)}_z \left(G_{z,t} T_{\text{sa},k,t} + Q_{z,t}\right) + \kappa_{\text{ext},z} T_{\text{oat},t} + \kappa_{\text{am},z} T_{m,z,t} + q_{\text{base},z,t}}{1 + g^{(2)}_z G_{z,t} + \kappa_{\text{ext},z} + \kappa_{\text{am},z}}, \\
+T_{m,z,t+1} &= (1 - \alpha_m - \alpha_{me})\, T_{m,z,t} + \alpha_m T_{z,t} + \alpha_{me} T_{\text{oat},t}.
+\end{aligned} \tag{3}
+\end{equation}
+Here, $g^{(2)}_z$ is learned gain, while $\kappa_{\text{ext},z}$ and $\kappa_{\text{am},z}$ are outdoor and mass coupling coefficients. Baseline drift $q_{\text{base},z,t} = q_{0,z} + q_{\text{sch},z} h_t + b_{z,t}$ (in Kelvin per step) sums constant, scheduled comfort-mode ($h_t \in \{0, 1\}$), and fast bias terms. Fixed rates $\alpha_m$ and $\alpha_{me}$ govern $T_{m,z,t}$ tracking. We learn the five parameters $(g^{(2)}_z, \kappa_{\text{ext},z}, \kappa_{\text{am},z}, q_{0,z}, q_{\text{sch},z})$ online via regularized recursive least squares (RLS) [16] with area-scaled priors. Separately, $b_{z,t}$ updates via exponential smoothing, and a $2 \times 2$ Kalman filter [17] tracks $(\hat{T}_{z,t|t}, T_{m,z,t})^\top$.
+
+Plain regularized RLS drifts overnight because the constant regressor stays active when equipment turns off, keeping scalar excitation and ridge shrinkage active and pulling $g^{(2)}_z$ toward $g_{0,z}$. We prevent this with per-channel excitation gating. A binary mask $\chi_{z,t,d}$ zeroes RLS gain $K^{\text{rls}}_d$ and ridge shrinkage on quiet channels, while restricting $h_t$ updates to a brief daytime-entry window. A symmetric quadratic (Joseph-form) covariance update preserves positive semi-definiteness by construction, and forgetting applies only to active diagonals. Inactive parameters and variances stay strictly unchanged overnight; full matrix equations appear in Appendix C.
+
+To adapt across room sizes, we blend both models per zone via online Bayesian model averaging (BMA) [18, 19]. Each model $j \in \{1, 2\}$ tracks exponentially weighted mean squared error ($\text{MSE}_{j,z,t}$) from its pre-update residual $\epsilon^{(j)}_{z,t} = \operatorname{clip}(T_{z,t} - \hat{T}^{(j)}_{z,t}, -3, 3)$:
+
+\begin{equation}
+\begin{aligned}
+\text{MSE}_{j,z,t} &= (1 - \beta)\,\text{MSE}_{j,z,t-1} + \beta\,\big(\epsilon^{(j)}_{z,t}\big)^2, \\
+\tilde{w}_{2,z,t} &= \operatorname{sigmoid}\!\left(\tau \ln \frac{\max(\text{MSE}_{1,z,t}, \varepsilon_0)}{\max(\text{MSE}_{2,z,t}, \varepsilon_0)}\right), \\
+w_{2,z,t} &= (1 - \gamma)\,w_{2,z,t-1} + \gamma\,\operatorname{clip}(\tilde{w}_{2,z,t},\ w_{\min},\ w_{\max}).
+\end{aligned} \tag{4}
+\end{equation}
+Here, $\beta$ and $\gamma$ are smoothing rates, $\tau$ sets sharpness, $\varepsilon_0$ prevents zero division, and $w_{1,z,t} = 1 - w_{2,z,t}$. The log-ratio gives scale-invariant weighting, while clipping to $[w_{\min}, w_{\max}]$ prevents lockout across weather shifts. Writing $(g^{(1)}_z, U^{(1)}_z, \psi^{(1)}_{z,t})$ for Eq. (2) and omitting $(z, t)$ indices on $w_1, w_2$, we average heat-balance products directly:
+
+\begin{equation}
+\begin{aligned}
+g_{\text{eff},z} &= w_1 g^{(1)}_z + w_2 g^{(2)}_z, \\
+U_{\text{eff},z} &= \frac{w_1 g^{(1)}_z U^{(1)}_z + w_2 \left(\kappa_{\text{ext},z} + \kappa_{\text{am},z}\right)}{g_{\text{eff},z}}, \\
+\psi_{\text{eff},z,t} &= \frac{w_1 g^{(1)}_z \psi^{(1)}_{z,t} + w_2 \left(\kappa_{\text{ext},z} T_{\text{oat},t} + \kappa_{\text{am},z} T_{m,z,t} + q_{\text{base},z,t}\right)}{g_{\text{eff},z}}.
+\end{aligned} \tag{5}
+\end{equation}
+Averaging products with $g_z$ avoids cross-terms and preserves closed-form inversion. During lag roll-forward, our controller blends Eq. (2) and Eq. (3) predictions by $(w_{1,z,t}, w_{2,z,t})$ and advances both $T_{m,z,t}$ and $\bar{T}_{m,z,t}$.
+
+Under heavy-tailed errors, we replace the symmetric error-scaled buffers of [10] with an online direct-quantile update inspired by adaptive conformal inference (ACI) [21]. From blended residual $\epsilon^{\text{eff}}_{z,t} = w_{1,z,t}\epsilon^{(1)}_{z,t} + w_{2,z,t}\epsilon^{(2)}_{z,t}$, one-sided scores are $v^{\text{lo}}_{z,t} = \max(0, -\epsilon^{\text{eff}}_{z,t})$ and $v^{\text{hi}}_{z,t} = \max(0, \epsilon^{\text{eff}}_{z,t})$. A delay-aligned eligibility buffer restricts updates to occupied steps not yet released as vacant so idle periods never inflate margins. Asymmetric quantiles $\zeta^{\text{lo}}_{z,t}$ and $\zeta^{\text{hi}}_{z,t}$ update with miscoverage rate $\alpha_{\text{aci}} = 0.04$ ($96\%$ one-sided target), step $\eta_{\text{aci}}$, and upper bound $B_{\max}$:
+
+\begin{equation}
+\begin{aligned}
+\zeta^{\text{lo}}_{z,t} &= \operatorname{clip}\!\left(\zeta^{\text{lo}}_{z,t-1} + \eta_{\text{aci}}\big(\mathbb{I}[v^{\text{lo}}_{z,t} > \zeta^{\text{lo}}_{z,t-1}] - \alpha_{\text{aci}}\big),\ 0,\ B_{\max}\right), \\
+\zeta^{\text{hi}}_{z,t} &= \operatorname{clip}\!\left(\zeta^{\text{hi}}_{z,t-1} + \eta_{\text{aci}}\big(\mathbb{I}[v^{\text{hi}}_{z,t} > \zeta^{\text{hi}}_{z,t-1}] - \alpha_{\text{aci}}\big),\ 0,\ B_{\max}\right).
+\end{aligned} \tag{6}
+\end{equation}
+We floor each quantile with the BMA predictive standard deviation $\sigma_{\text{BMA},z,t}$, combining within-model error and between-model disagreement. Each occupant emits $70\text{ W}$ of body heat [3]. Dividing $70\text{ W}$ by total zone stiffness gives the single-occupant shift $\Delta T_{\text{occ},z,t} = 70 / (1/g_{\text{eff},z} + U_{\text{eff},z} + G_{z,t-1})$. Combining these terms and clipping to $[B_{\min}, B_{\max}]$ yields:
+
+\begin{equation}
+\begin{aligned}
+\sigma_{\text{BMA},z,t} &= \sqrt{w_{1,z,t}\,\text{MSE}_{1,z,t} + w_{2,z,t}\,\text{MSE}_{2,z,t} + w_{1,z,t} w_{2,z,t}\big(\epsilon^{(1)}_{z,t} - \epsilon^{(2)}_{z,t}\big)^2}, \\
+B^{\text{lo}}_{z,t} &= \operatorname{clip}\!\left(\max(\zeta^{\text{lo}}_{z,t},\, \sigma_{\text{BMA},z,t}) + \rho_{\text{lo}}(t)\,\Delta T_{\text{occ},z,t},\ B_{\min},\ B_{\max}\right), \\
+B^{\text{hi}}_{z,t} &= \operatorname{clip}\!\left(\max(\zeta^{\text{hi}}_{z,t},\, \sigma_{\text{BMA},z,t}) + \rho_{\text{hi}}(t)\,\Delta T_{\text{occ},z,t},\ B_{\min},\ B_{\max}\right).
+\end{aligned} \tag{7}
+\end{equation}
+Directional weights $(\rho_{\text{lo}}(t), \rho_{\text{hi}}(t))$ emphasize $B^{\text{hi}}_{z,t}$ before the workday midpoint as arrivals warm rooms, then flip afterward to protect $T^{\text{lo}}$ during departures. Dispatch then enforces $[T^{\text{lo}} + B^{\text{lo}}_{z,t},\, T^{\text{hi}} - B^{\text{hi}}_{z,t}]$.
+
+\subsection{Module 2 (C2): Decoupled Occupancy Sensing and Cliff-Bounded Release}
+Coupling departure detection to the adaptive control model induces residual masking [20]. When an occupant leaves, rapid updates to $T_{m,z,t}$ and $b_{z,t}$ absorb the sustained $70\text{ W}$ drop across consecutive steps. This state absorption lowers departure signal-to-noise ratio and risks releasing occupied rooms.
+
+We resolve this with a decoupled dual observer. Blended parameters from Eq. (5) drive control (dispatch and morning preheating) only, while an isolated shadow copy of the one-state model tracks $T_{z,t}$ without writes from Module 1. The shadow observer reads its clipped residual $\epsilon^{\text{sh}}_{z,t} = \operatorname{clip}(T_{z,t} - \hat{T}^{\text{sh}}_{z,t|t-1}, -3, 3)$ before updating its disturbance load at fast rate $\alpha_{\text{hp}} = 0.80$ (up from $0.50$ in [10]), keeping gain and $\bar{T}_{m,z,t}$ slow. This update order acts as a high-pass filter: slow ambient drift cancels rapidly, whereas sudden $70\text{ W}$ drops stay sharp.
+
+Shadow residuals $\epsilon^{\text{sh}}_{z,t}$ feed the base controller's lag-aligned attribution pipeline [10], aligning $N_{t-1} - N_{t-2}$ with the step-$t$ residual reflecting $a_{t-2}$. Residuals are normalized by expected $70\text{ W}$ thermal sensitivity, centered on the AHU median, and scaled by the learned occupant signature. Departures are credited only when background median absolute deviation (MAD) stays below a strict ceiling. Each zone's scaled residual must round cleanly to an integer, with zone credits summing to the total count drop. Zones release once credits reach $\max(1, \lceil N_{\max} / V \rceil)$ from peak count $N_{\max}$.
+
+Two safeguards complete release logic. First, because Round 2 schedules omit public holidays [2, 3], we test for empty workdays across the three-hour morning arrival window ($36$ steps). We estimate occupancy as $\hat{N}_{\text{occ}} = \max(0.7\,V, N_{\max})$, where $0.7\,V$ provides a Day-1 floor of $0.7$ occupants per zone before $N_{\max}$ is observed. With independent per-step arrival probability $1/36$, keeping false-holiday risk $(35/36)^{L_{\text{hol}} \hat{N}_{\text{occ}}}$ below $10^{-3}$ gives:
+
+\begin{equation}
+L_{\text{hol}} = \operatorname{clip}\!\left(\left\lceil \frac{\ln(10^{-3})}{\hat{N}_{\text{occ}} \ln(35/36)} \right\rceil,\ 6,\ 36\right). \tag{8}
+\end{equation}
+Bounded between $0.5\text{ h}$ and $3.0\text{ h}$, Eq. (8) confirms empty holidays quickly in large buildings while waiting longer in small ones. Second, we expand downward release on vacated zones from $3.0\text{ K}$ in [10] to $5.0\text{ K}$ below $T^{\text{lo}}$. Stopping at the Section 3 comfort knee maximizes savings while keeping rare errors linear rather than quadratic.
+
+\subsection{Module 3 (C3): Arrival- and Tank-Inertia-Aware Morning Recovery Scheduling}
+Before opening, each AHU $k$ checks heating need inside a lookahead window that extends automatically on severe cold mornings. AHUs with negligible heating gaps or mild outdoor air fall back to the base controller's ramp. Otherwise, let $H$ be the steps remaining before opening. Using Module 1's blended dynamics, the scheduler tests up to six preheat lead times $\ell \in \{0, \dots, H\}$ across three profiles $\mu$: linear ramp, pressure-capped heating, and full capacity. Because airflow scales with $\sqrt{\text{pressure}}$, fan power grows as $\text{pressure}^{1.5}$ [3], which pressure capping curbs. Whenever a free-float check predicts cold zones at opening, zero-preheat leads are excluded.
+
+All candidates roll out simultaneously in vectorized form over $H$ pre-morning steps and a two-hour post-opening window ($W = 24$). Initialized from the live boiler sensor, each rollout step enforces AHU limits and propagates boiler temperature $T_{w,t}$ via a first-order surrogate $T_{w,t+1} = T_{w,t} + 0.25(340 - T_{w,t})$ under active coil load ($> 100\text{ W}$) [2, 3]. Modeling this $20$ to $30\text{ min}$ inertia prevents underestimating recovery time. Entering each post-opening step $u \in \{1, \dots, W\}$, cold shortfall $\delta_{z,u} = \max(T^{\text{lo}} - \hat{T}_{z,H+u-1}, 0)$ is scored by the Kelvin-scaled penalty $5\,s(\delta_{z,u})$. Each step is weighted by arrival probability $P_{\text{any}}(u) = 1 - (35/36)^{u \hat{N}_{\text{occ}}}$ and scaled comfort weight $C_{\text{comf}} = C_0 (10 K / V)$. Here, $C_0 = 30{,}000\text{ W/K}$ matches base dispatch, and $10 K / V$ scales per-zone discomfort to per-AHU energy relative to a 10-zone-per-AHU reference. Summing rollout energy $\hat{E}_{k,t'}$ and expected arrival penalties gives:
+
+\begin{equation}
+J(\ell, \mu) = \sum_{t'=1}^{H+W} \hat{E}_{k,t'} + \sum_{u=1}^{W} P_{\text{any}}(u)\, C_{\text{comf}} \sum_{z \in \mathcal{G}_k} 5\,s(\delta_{z,u}). \tag{9}
+\end{equation}
+Each AHU caches its chosen start and profile. Regular replanning is staggered so at most one AHU solves Eq. (9) per step, refreshing early only near opening or after sharp outdoor temperature shifts. During preheat, the dispatcher executes the selected profile and enforces its pressure cap when active.
+
+\subsection{Attributed Physics Hygiene}
+Alongside the three core modules, we evaluate three domain-grounded physics hygiene refinements separately in Section 6. First, raising the electric-to-gas weight from $1.90$ in [10] to $2.20$ aligns fan, chiller, and reheat costs with the simulator's energy and carbon objective. Second, a one-step evening boundary trim switches to idle on the final active step before closing, since $a_t$ acts after comfort scoring ends. Third, after cooling-dominated days, a guarded night flush cools warm zones using $100\%$ outdoor air at minimum fan pressure with the chiller off. Logging exact flush airflow keeps identification clean. Appendix C gives full matrix equations, detailed data flow, pseudocode, hyperparameters, and exact guard thresholds.
+
+\section{Experimental Setup}
+\textbf{Evaluation suites.} We separate in-distribution design from held-out out-of-distribution (OOD) testing. The \emph{development suite} ($n = 6$) spans six climate scenarios built from official buildings and weather (Fairbanks, Minneapolis, Denver, Atlanta, Phoenix, and Singapore). Separately, we include one unseen \emph{Fairbanks diagnostic building} whose heating plant saturates in extreme cold. For held-out transfer, \emph{OOD-12} contains 12 unseen generated buildings, two per climate, spanning $22$ to $64$ zones and $4$ to $7$ AHUs. \emph{Stress-6} adds six unseen extreme-scale buildings across all climates ($4$ to $8$ AHUs): three compact ($21$ to $25$ zones) and three oversized ($65$ to $78$ zones). Both OOD-12 and Stress-6 are locked by SHA-256 hashes and never used for tuning. For occupancy sensing, a \emph{multi-seed suite} repeats three development scenarios (Fairbanks, Denver, and Singapore) across three random occupancy seeds ($n = 9$), plus one unseen Minneapolis building across three seeds. All episodes run 30 days ($T = 8{,}640$ steps) with deterministic single-threaded execution.
+
+\textbf{Baselines, ablations, and compliance tracks.} We compare against four public controllers: starter-kit PI [2, 3], causal adaptive physics [11], the open-source heat-balance base [10], and offline CMA-ES [12] (tuning 23 constants across two weather regimes). For thermal blending, we include fixed $50/50$ and static area-prior controls. Ablations strictly separate our three core modules (Modules 1--3, corresponding to C1--C3) from the physics hygiene layer. Track 1 allows unoccupied night drift, matching public baselines. On the development suite and Fairbanks diagnostic building, Track 2 enforces a $277.15\text{ K}$ ($4^\circ\text{C}$) unoccupied setpoint floor. Officially, 30 test episodes ($259{,}200$ steps total) must finish within 9 CPU hours [2], implying a $125\text{ ms/step}$ total budget for simulator plus policy. We therefore report both mean and peak per-step policy latency.
+
+\textbf{Metrics and switching-noise floor.} Let $\Delta\%$ denote aggregate relative change in mean episode loss $\bar{\mathcal{L}}(\pi)$ against base [10] or CMA-ES [12], where negative values are better. We decompose $\Delta\%$ into additive comfort, energy, and carbon percentage-point (pp) contributions summing to $\Delta\%$. Across buildings, we report win, tie, and loss counts (W/T/L) under a $0.01\%$ tie band and exact two-sided sign-test $p$-values ($p_{\text{sign}}$). We also compute 10,000-resample paired bootstrap $95\%$ confidence intervals (CI) on per-building relative loss changes. For occupancy sensing, we measure ground-truth departure precision and afternoon recall (empty room-steps released after 13:00 during occupied hours). We also report residual signal-to-noise ratio (SNR, peak normalized departure residual over background MAD). Because discrete switching amplifies tiny changes, a null perturbation ($A_0$) shifts active AHU static pressure by $+0.01\text{ Pa}$ (flipped at the upper bound) on OOD-12. This changes aggregate loss by $+0.10\%$ and per-building relative loss by $95\%$ CI $[-0.15\%, +0.23\%]$ (range $[-0.59\%, +0.91\%]$, median absolute shift $0.0024\%$, sample standard deviation $\sigma_{A_0} = 0.325\%$). We report $|Z|_{A_0} = |\Delta\%| / \sigma_{A_0}$, require $|Z|_{A_0} \ge 2$ for aggregate OOD-12 transfer claims, and exclude minor refinements whose shifts fall well inside $\sigma_{A_0}$ without clear per-building wins. Across nine verified checkpoints from starter-kit PI [2, 3] to our full controller, development rankings match Round 2 (patched-simulator) public leaderboard (LB) [2] rankings monotonically (zero inversions, one five-decimal tie). Appendix C provides the nine-checkpoint table, manifests, and SHA-256 hashes.
+
+\section{Results}
+\subsection{Offline Tuning versus Online Structured Adaptation}
+Table 1 compares public baselines and our incremental controllers across four benchmarks of increasing transfer difficulty. For scale context, starter-kit PI [2, 3] scores $0.07414$ on the public LB ($0.11658$ development), and the causal adaptive physics controller [11] scores $0.00994$ ($0.01585$ development). All $\Delta\%$ values are measured against base [10].
+
+\begin{table}[t]
+\centering
+\caption{Cross-benchmark results on Round 2 public LB (30 hidden episodes), development suite ($n = 6$), OOD-12 ($n = 12$), and Stress-6 ($n = 6$). $\Delta\%$ is aggregate relative loss change versus base [10]; $|Z|_{A_0} = |\Delta\%| / \sigma_{A_0}$ uses unrounded values on OOD-12; latency is OOD-12 mean ms/step.}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Controller} & \textbf{Public LB} & \textbf{Dev suite} & \textbf{OOD-12 Score ($\Delta\%$)} & \textbf{OOD-12 W/T/L ($|Z|_{A_0}$)} & \textbf{Stress-6 Score ($\Delta\%$)} & \textbf{Stress-6 W/T/L} & \textbf{ms/step} \\
+\midrule
+Base controller [10] & 0.00953 & 0.01555 & 0.02620 ($+0.00\%$) & 0/12/0 (0.00) & 0.01577 ($+0.00\%$) & 0/6/0 & 4.52 \\
+Switching-noise null ($A_0$) & -- & -- & 0.02622 ($+0.10\%$) & 1/9/2 (0.29) & -- & -- & 4.60 \\
+Offline CMA-ES baseline [12] & 0.00946 & 0.01543 & 0.02633 ($+0.49\%$) & 7/0/5 (1.52) & 0.01607 ($+1.94\%$) & 4/0/2 & 2.75 \\
+Early BMA + shadow (no gating/ACI) & 0.00953 & 0.01553 & 0.02600 ($-0.77\%$) & 9/0/3 (2.36) & -- & -- & 3.73 \\
+Modules 1+2 (no Hygiene) & -- & -- & 0.02589 ($-1.19\%$) & 11/0/1 (3.65) & -- & -- & 4.28 \\
+Modules 1+2 + Hygiene & 0.00941 & 0.01530 & 0.02568 ($-1.97\%$) & 12/0/0 (6.06) & 0.01540 ($-2.30\%$) & 5/0/1 & 6.11 \\
+\midrule
+\textbf{Full Controller (Modules 1--3 + Hygiene)} & \textbf{0.00920} & \textbf{0.01509} & \textbf{0.02476 ($-5.50\%$)} & \textbf{12/0/0 (16.91)} & \textbf{0.01530 ($-2.96\%$)} & \textbf{5/0/1} & \textbf{6.44} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Four clear findings emerge, with per-building paired bootstrap $95\%$ CIs reported alongside aggregate $\Delta\%$. First, offline evolutionary tuning overfits training buildings. CMA-ES [12] cuts development loss by $-0.72\%$ and LB loss by $-0.73\%$, yet degrades OOD-12 by $+0.49\%$ (per-building $95\%$ CI $[-1.60\%, +1.44\%]$, worst $+5.42\%$). It saves energy ($-0.61\text{ pp}$) and carbon ($-1.54\text{ pp}$) by tightening buffers, but raises aggregate comfort loss by $+2.64\text{ pp}$, worsening comfort on all 12 buildings. On Stress-6, regression widens to $+1.94\%$ (worst $+12.52\%$, comfort $+3.74\text{ pp}$).
+
+Second, online BMA outperforms static blends, and excitation gating makes OOD gains statistically significant. Without gating, early BMA ($-0.77\%$) beats fixed $50/50$ ($-0.65\%$, $8/1/3$) and static area-prior ($-0.35\%$, $9/1/2$) blends, as detailed in Appendix C. Adding Joseph gating, conformal margins, and occupancy safeguards (Modules 1+2 without Hygiene) reaches $11/0/1$ on OOD-12 (per-building $95\%$ CI $[-2.30\%, -0.51\%]$, $p_{\text{sign}} = 0.0063$). It reduces comfort ($-0.73\text{ pp}$), energy ($-0.12\text{ pp}$), and carbon ($-0.34\text{ pp}$) simultaneously.
+
+Third, adding the separate physics hygiene layer beats offline tuning everywhere without offline calibration. On OOD-12, Modules 1+2 + Hygiene improves all 12 buildings (per-building $95\%$ CI $[-5.01\%, -1.44\%]$, $p_{\text{sign}} = 0.0005$, worst $-0.21\%$). Against CMA-ES, it wins $10/0/2$ on OOD-12 ($-2.45\%$, $p_{\text{sign}} = 0.0386$) and $6/0/0$ on Stress-6 ($-4.16\%$, $p_{\text{sign}} = 0.0312$).
+
+Fourth, adding Module 3 and high-pass sensing ($\alpha_{\text{hp}} = 0.80$) yields the largest transfer jump. Our Full Controller cuts LB loss by $3.46\%$ over base and $2.75\%$ over CMA-ES ($4.7\times$ the CMA-ES gain). On OOD-12, it improves all 12 buildings (per-building $95\%$ CI $[-8.22\%, -3.56\%]$, $p_{\text{sign}} = 0.0005$, worst $-0.80\%$). This gain comes from $-5.30\text{ pp}$ comfort and $-0.40\text{ pp}$ energy reductions ($+0.21\text{ pp}$ carbon). Against CMA-ES, it wins $12/0/0$ on OOD-12 ($-5.96\%$, $|Z|_{A_0} = 18.34$) and $6/0/0$ on Stress-6 ($-4.81\%$, $p_{\text{sign}} = 0.0312$, worst $-0.41\%$). Mean latency stays low at $6.44\text{ ms/step}$ (peak $53.9\text{ ms}$) on OOD-12 and $7.90\text{ ms/step}$ (peak $90.5\text{ ms}$) on Stress-6. Under Track 2 freeze protection ($277.15\text{ K}$), the Full Controller reaches $0.01540$ on the development suite ($-0.92\%$ versus unconstrained base), still beating unconstrained CMA-ES ($0.01543$).
+
+\subsection{Module-Level Ablations}
+Table 2 separates core algorithmic modules (C1--C3) from physics hygiene across the development suite, the Fairbanks diagnostic building, and OOD-12.
+
+\begin{table}[t]
+\centering
+\caption{Standalone and cumulative ablations on the development suite ($n = 6$), Fairbanks diagnostic building, and OOD-12 ($n = 12$). All $\Delta\%$ values compare against base [10]; asterisked W/T/L counts compare against Joseph gating, and all others compare against base [10].}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Configuration} & \textbf{Dev Score ($\Delta\%$)} & \textbf{Dev W/T/L} & \textbf{Cold diag. $\Delta\%$} & \textbf{OOD-12 Score ($\Delta\%$)} & \textbf{OOD-12 W/T/L} \\
+\midrule
+Base controller [10] & 0.01555 ($+0.00\%$) & -- & $+0.00\%$ & 0.02620 ($+0.00\%$) & 0/12/0 \\
+Early BMA + shadow (no gating/ACI) & 0.01553 ($-0.10\%$) & 3/0/3 & -- & 0.02600 ($-0.77\%$) & 9/0/3 \\
++ Joseph-form per-channel gating & 0.01545 ($-0.58\%$) & 5/0/1 & $-0.11\%$ & -- & -- \\
+\midrule
+\multicolumn{6}{l}{\emph{Standalone over Joseph gating:}} \\
++ Online ACI + $70\text{ W}$ directional margins & 0.01538 ($-1.07\%$) & 6/0/0* & -- & -- & -- \\
++ Binomial holiday test + $5.0\text{ K}$ release & 0.01543 ($-0.73\%$) & 4/2/0* & -- & -- & -- \\
++ Hygiene: electric weight + evening trim & 0.01543 ($-0.76\%$) & 6/0/0* & -- & -- & -- \\
++ Hygiene: guarded night flush & 0.01542 ($-0.78\%$) & 3/3/0* & -- & -- & -- \\
+\midrule
+\multicolumn{6}{l}{\emph{Cumulative integration:}} \\
+Modules 1+2 + Hygiene & 0.01530 ($-1.58\%$) & 6/0/0 & $-0.76\%$ & 0.02568 ($-1.97\%$) & 12/0/0 \\
++ Morning Recovery Scheduler (Module 3) & 0.01510 ($-2.88\%$) & 6/0/0 & $-2.36\%$ & 0.02486 ($-5.11\%$) & 12/0/0 \\
+\midrule
+\textbf{+ High-Pass Shadow ($\alpha_{\text{hp}} = 0.80$, Full)} & \textbf{0.01509 ($-2.94\%$)} & \textbf{6/0/0} & \textbf{$-2.19\%$} & \textbf{0.02476 ($-5.50\%$)} & \textbf{12/0/0} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Eliminating overnight drift is foundational: Joseph gating alone cuts development comfort loss by $-0.28\text{ pp}$ and raises development gain from $-0.10\%$ to $-0.58\%$. Standalone over Joseph gating, every component adds positive, nearly additive savings ($-1.00\%$ combined versus $-1.03\%$ standalone sum). Online ACI with $70\text{ W}$ directional margins gives the largest single step ($-0.50\%$ over Joseph, $6/0/0$), beating CMA-ES alone. Adding Module 3 deepens OOD-12 comfort savings from $-0.63\text{ pp}$ to $-5.23\text{ pp}$, while its cooling fallback prevents regressions across all four hot OOD-12 buildings. Raising the shadow rate to $\alpha_{\text{hp}} = 0.80$ lifts OOD-12 recall from $7.9\%$ to $18.7\%$ and SNR from $9.17$ to $11.86$, completing the $-5.50\%$ gain.
+
+\subsection{Scale-Adaptive Forecasting and Multi-Seed State Absorption}
+Figure 3 diagnoses one-step forecast accuracy by zone size alongside per-building OOD-12 generalization against offline CMA-ES.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/neurips/fig3_diagnostics.pdf}
+\caption{\textbf{OOD-12 forecast diagnostics and zero-shot transfer.} \textbf{(a)} Mean one-step root mean squared error (RMSE, K) across the smallest and largest thirds of OOD-12 zones before and after Joseph gating. \textbf{(b)} Per-building OOD-12 relative loss change ($\Delta\%$ versus base [10]) for offline CMA-ES [12] versus our Full Controller across all 12 unseen buildings.}
+\label{fig:fig3_diagnostics}
+\end{figure}
+OOD-12 forecast errors verify both the scale trade-off and Joseph gating. Without gating, overnight drift degrades $j = 2$ on small zones ($0.0482\text{ K}$ versus $0.0395\text{ K}$ for $j = 1$). On large zones, thermal mass dominates and $j = 2$ beats $j = 1$ ($0.0156\text{ K}$ versus $0.0183\text{ K}$). Online BMA raises large-zone $w_2$ to $0.392$ (versus $0.215$ static area prior), cutting overall RMSE to $0.0233\text{ K}$ ($0.0252\text{ K}$ static 50/50). Joseph gating (Modules 1+2) cuts small-zone $j = 2$ error by $44\%$ to $0.0268\text{ K}$ and lowers BMA RMSE to $0.0190\text{ K}$ (mean $w_2 = 0.447$). Under the Full Controller, steeper preheat ramps raise overall $j = 1$ RMSE from $0.0291\text{ K}$ to $0.0397\text{ K}$. Meanwhile, $j = 2$ tracks them at $0.0227\text{ K}$, and BMA shifts mean $w_2$ to $0.503$.
+
+Table 3 quantifies state absorption across three development scenarios and three occupancy seeds ($n = 9$), comparing coupled control-detector pairs against decoupled shadow observers.
+
+\begin{table}[t]
+\centering
+\caption{Multi-seed occupancy coupling matrix ($3$ scenarios $\times 3$ seeds, $n = 9$). $p_{\text{sign}}$ tests against $j = 1 \to j = 1$ (base); full details appear in Appendix C.}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Control $\to$ Detector} & \textbf{Score} & \textbf{$\Delta\%$ vs base} & \textbf{W/T/L ($p_{\text{sign}}$)} & \textbf{Precision} & \textbf{Recall} & \textbf{SNR} \\
+\midrule
+$j = 1 \to j = 1$ (base) & 0.01738 & $+0.00\%$ & 0/9/0 (1.0000) & 100.00\% & 26.7\% & 14.24 \\
+$j = 2 \to j = 2$ (coupled) & 0.01743 & $+0.28\%$ & 0/0/9 (0.0039) & 99.59\% & 11.2\% & 6.60 \\
+$\text{BMA} \to j = 2$ (coupled) & 0.01740 & $+0.11\%$ & 1/1/7 (0.0703) & 99.55\% & 11.3\% & 6.56 \\
+$\text{BMA} \to \text{BMA}$ (coupled) & 0.01738 & $0.00\%$ & 4/0/5 (1.0000) & 99.90\% & 22.0\% & 10.89 \\
+Early BMA $\to$ shadow (decoupled) & 0.01740 & $+0.08\%$ & 2/0/7 (0.1797) & 99.67\% & 26.2\% & 16.04 \\
+Modules 1+2 + Hygiene $\to$ shadow & 0.01713 & $-1.44\%$ & 9/0/0 (0.0039) & 99.94\% & 28.6\% & 16.15 \\
+\midrule
+\textbf{Full Controller $\to$ high-pass shadow ($\alpha_{\text{hp}} = 0.80$)} & \textbf{0.01683} & \textbf{$-3.19\%$} & \textbf{9/0/0 (0.0039)} & \textbf{99.94\%} & \textbf{40.2\%} & \textbf{21.97\%} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Coupling sensing to $j = 2$ halves SNR and recall and loses all nine runs. Decoupling the shadow observer on early BMA immediately restores SNR ($10.89 \to 16.04$) and recall ($22.0\% \to 26.2\%$). Coupled $\text{BMA} \to \text{BMA}$ looks neutral in-distribution, yet fails out of distribution. Across three seeds on an unseen Minneapolis building, its precision drops to $80.4\%$ (roughly one false release in five). Isolating sensing on the shadow observer avoids false releases there (zero false alarms, $-0.16\%$ loss). High-pass tracking ($\alpha_{\text{hp}} = 0.80$) lifts multi-seed recall to $40.2\%$ and SNR to $21.97$ at $99.94\%$ precision ($111{,}847 / 111{,}912$ zone-steps). This profile transfers cleanly, keeping $99.57\%$ precision with $18.7\%$ recall on OOD-12 and $99.48\%$ precision with $17.5\%$ recall on Stress-6.
+
+\section{Error Analysis, Limitations, and Conclusion}
+\subsection{Failure Anatomy and Rejected Hypotheses}
+\textbf{Failure anatomy.} Early morning recovery prototypes failed in three distinct ways, detailed in Appendix B. First, a two-state bisection scheduler cut Fairbanks diagnostic comfort loss sharply, yet raised total loss by $+8.86\%$ and spiked latency to $438.8\text{ ms}$. Second, omitting boiler warm-up lag or allowing zero-preheat starts on cold mornings raised loss relative to base [10] by $+7.89\%$ on the development suite and $+19.60\%$ on the Fairbanks diagnostic building. Third, unguarded scheduling on cooling days degraded development-suite Phoenix ($+1.85\%$) and Singapore ($+2.42\%$) versus Modules 1+2 + Hygiene. Adding tank inertia, cold-start guards, and the cooling fallback eliminated every recovery-induced regression. On Stress-6, our sole loss against base ($+3.20\%$) occurs on a compact cooling-only Phoenix building where recovery stays off. There, $+3.93\text{ pp}$ comfort loss, amplified by $46$ false releases out of $896$ released zone-steps, outweighs $-0.73\text{ pp}$ energy and carbon savings. Even there, our controller beats offline CMA-ES ($+8.36\%$), whose worst Stress-6 error reaches $+12.52\%$ on Denver [12]. Appendix A proves that CMA-ES locks mild-weather preheating to a rigid $44.75\text{ min}$ window, explaining its OOD comfort losses.
+
+\textbf{Rejected hypotheses.} Four late-stage refinements stayed within switching noise and were excluded; Appendix B provides the full 19-experiment ledger. Lagged heating inputs changed development loss by only $-0.01\%$ over Joseph gating because $T_{m,z,t}$ already captures thermal lag. Widening cold release from $5.0\text{ K}$ to $7.0\text{ K}$ gave negligible gain ($-0.008\%$ with lower precision) past the quadratic penalty knee. Against Modules 1+2 + Hygiene, looser conformal risk ($\alpha_{\text{aci}} = 0.07$, without the $\sigma_{\text{BMA},z,t}$ floor) and outdoor-scaled boiler water shifted development loss by only $-0.03\%$ and $-0.04\%$.
+
+\subsection{Limitations and Broader Impact}
+Four technical limits bound our controller. First, Module 3 targets heating mornings and falls back to the base linear ramp on mild and hot days; pre-cooling rollout scheduling remains open. Second, departure attribution requires all-or-nothing integer rounding across all zones with a zero-gray-zone veto, frequently rejecting simultaneous multi-occupant exits and capping OOD-12 afternoon recall at $18.7\%$. Third, infrequent recovery rollouts create latency peaks of $53.9\text{ ms}$ on OOD-12 and $90.5\text{ ms}$ on the 65-zone Minneapolis stress building, versus $38.2\text{ ms}$ on the 78-zone Singapore stress building. While well below the $125\text{ ms/step}$ budget, these peaks narrow headroom for buildings exceeding 100 zones under hard per-step deadlines. Fourth, benchmark rewards omit freeze protection and inter-zone comfort equity, so field deployment requires independent hardware safety interlocks alongside adaptive control. On broader impact, reliable zero-shot HVAC control can reduce operational carbon emissions across commercial building stock without costly site-specific modeling.
+
+\subsection{Conclusion}
+We extended online heat-balance HVAC control [10] with three lightweight online adaptation modules and a separately evaluated physics hygiene layer, without offline black-box tuning. Our findings highlight three general design principles for zero-shot physical control under partial observability. First, combining simple and excitation-gated richer thermal models with asymmetric quantile safety bounds resolves the room-size bias-variance trade-off without overnight parameter drift. Second, separating fast disturbance sensing from adaptive state estimation prevents state absorption during rare event detection. Third, explicit plant-inertia and arrival-risk rollouts avoid the saturation traps of myopic preheating rules.
+
+Relative to base [10], our full controller cuts Round 2 public leaderboard loss from $0.00953$ to $0.00920$ ($-3.46\%$) and improves all 12 unseen OOD-12 buildings ($-5.50\%$ aggregate). More broadly, our evaluation shows that offline constant tuning can gain on a public leaderboard while regressing on unseen buildings. Rigorous held-out testing across building scales and occupancy seeds, calibrated against a measured switching-noise floor, is therefore essential. Appendix C provides complete hyperparameters, building hashes, and per-building results for reproducibility.
+
+\FloatBarrier
+\section*{References}
+\begin{list}{}{\leftmargin=1.8em \itemindent=-1.8em \itemsep=2pt \parsep=0pt \small}
+\item[{\rm [1]}] Jeen, S., Abate, A., \& Cullen, J. M. (2023). Low Emission Building Control with Zero-Shot Reinforcement Learning. \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 37(12):14259--14267.
+\item[{\rm [2]}] Goldfeder, J., Rai, A., Wyder, P. M., Li, N., Dean, V., Vakalis, D., Lin, J., Dong, B., Rossetti, M., Kutz, N., et al. (2026). The Smart Buildings Challenge: Learning Foundation Models for Real-World Optimization at Scale. arXiv:2610.18511 (starter kit: \url{https://github}.com/smart-buildings-2026/starter-kit).
+\item[{\rm [3]}] Goldfeder, J., Dean, V., Jiang, Z., Wang, X., Lipson, H., Sipple, J., et al. (2024). The Smart Buildings Control Suite: A Diverse Open Source Benchmark to Evaluate and Scale HVAC Control Policies for Sustainability. arXiv:2410.03756.
+\item[{\rm [4]}] ASHRAE (2021). \emph{Guideline 36-2021: High-Performance Sequences of Operation for HVAC Systems}. ASHRAE.
+\item[{\rm [5]}] Wang, Z., \& Hong, T. (2020). Reinforcement Learning for Building Controls: The Opportunities and Challenges. \emph{Applied Energy}, 269:115036.
+\item[{\rm [6]}] Silver, T., Allen, K., Tenenbaum, J., \& Kaelbling, L. (2018). Residual Policy Learning. arXiv:1812.06298.
+\item[{\rm [7]}] Hansen, N., \& Ostermeier, A. (2001). Completely Derandomized Self-Adaptation in Evolution Strategies. \emph{Evolutionary Computation}, 9(2):159--195.
+\item[{\rm [8]}] Drgoňa, J., Arroyo, J., Cupeiro Figueroa, I., Blum, D., Arendt, K., Kim, D., Ollé, E. P., Oravec, J., Wetter, M., Vrabie, D. L., \& Helsen, L. (2020). All You Need to Know about Model Predictive Control for Buildings. \emph{Annual Reviews in Control}, 50:190--232.
+\item[{\rm [9]}] Shieh, E. T.-H., \& Fu, C. (2026). Online Identification Can Replace a Floor-Plan Prior on Unseen Buildings. arXiv:2611.33656.
+\item[{\rm [10]}] nmindui (2026). Smart Buildings: Heat-Balance Dispatch + Thermal Occupancy Sensing. Kaggle notebook, NeurIPS 2026 Smart Buildings Challenge. License: Apache-2.0.
+\item[{\rm [11]}] arsen123 (2026). Smart Buildings: Causal Adaptive HVAC. Kaggle notebook, NeurIPS 2026 Smart Buildings Challenge. Available at: \url{https://www}.kaggle.com/code/arsen123/smart-buildings-causal-adaptive-hvac (License: MIT).
+\item[{\rm [12]}] elreyleon (2026). Heat-Balance Dispatch with Two Tuned Constant Sets Switched by Weather Regime (version 10). Kaggle notebook, NeurIPS 2026 Smart Buildings Challenge. License: Apache-2.0.
+\item[{\rm [13]}] Arroyo, J., Manna, C., Spiessens, F., \& Helsen, L. (2022). Reinforced Model Predictive Control (RL-MPC) for Building Energy Management. \emph{Applied Energy}, 309:118346.
+\item[{\rm [14]}] Rudra, S., Rahman, M., Fouzder, A., Rohan, R., \& Fuyad, M. (2026). Diagnosing the Transfer Gap of a Physics Prior Planner for HVAC Control. arXiv:2611.35718.
+\item[{\rm [15]}] Bacher, P., \& Madsen, H. (2011). Identifying Suitable Models for the Heat Dynamics of Buildings. \emph{Energy and Buildings}, 43(7):1511--1522.
+\item[{\rm [16]}] Ljung, L. (1999). \emph{System Identification: Theory for the User} (2nd ed.). Prentice Hall.
+\item[{\rm [17]}] Kalman, R. E. (1960). A New Approach to Linear Filtering and Prediction Problems. \emph{Journal of Basic Engineering}, 82(1):35--45.
+\item[{\rm [18]}] Dawid, A. P. (1984). Present Position and Potential Developments: Some Personal Views. Statistical Theory: The Prequential Approach. \emph{Journal of the Royal Statistical Society: Series A}, 147(2):278--292.
+\item[{\rm [19]}] Hoeting, J. A., Madigan, D., Raftery, A. E., \& Volinsky, C. T. (1999). Bayesian Model Averaging: A Tutorial. \emph{Statistical Science}, 14(4):382--401.
+\item[{\rm [20]}] Isermann, R. (2006). \emph{Fault-Diagnosis Systems: An Introduction from Fault Detection to Fault Tolerance}. Springer.
+\item[{\rm [21]}] Gibbs, I., \& Candès, E. (2021). Adaptive Conformal Inference Under Distribution Shift. \emph{Advances in Neural Information Processing Systems}, 34:1660--1672.
+\item[{\rm [22]}] Chilton, A. (2026). Yes, RL Can Run a Building: Residual PPO for Commercial HVAC Control. Kaggle notebook, NeurIPS 2026 Smart Buildings Challenge.
+\end{list}
+\clearpage
+\appendix
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\setcounter{table}{0}
+\section{Problem Anatomy, Sensor Latency, and Audit of Offline Black-Box Tuning}
+This appendix documents structural properties of the Smart Buildings Control Suite (Round 2), which adds boiler tank energy balance, mass-flow return-air mixing, and generator seed fixes [2, 3]. It also verifies telemetry delays and audits the offline CMA-ES baseline [12]. Iterative exploration and rejected experiments are documented in Appendix B.
+
+\subsection{Climate Cost Anatomy, Physical Plant Floors, and Dual-Track Operation}
+Across the development and OOD-12 pools covering all six climates, loss concentrates sharply in cold climates and early-morning hours. Extremely cold Fairbanks accounts for $43\%$ to $50\%$ of aggregate loss (with boiler gas carbon making up $60\%$ to $67\%$ of Fairbanks loss), while Minneapolis contributes roughly $23\%$ to $26\%$. By contrast, hot-climate Phoenix and Singapore losses are roughly $80\%$ electric energy cost. Temporally, morning preheating and the first occupied hours (01:00 to 08:00 on workdays) account for $61\%$ of total loss in Fairbanks and $73\%$ in Atlanta. In Fairbanks, $42\%$ of total gas is burned between 04:00 and 06:59.
+
+Hard simulator limits create strict physical floors that bound control headroom [2, 3]. Active AHUs provide cooling only (coefficient of performance $\text{COP} = 3.5$) and cap recirculation fraction at $f_{\text{rec}} \le 0.70$, forcing at least $30\%$ outdoor air whenever an AHU runs. All space heating therefore passes through zone reheat coils supplied by the central boiler. Coils obey discharge air limits $T_{\text{dis,max}} = 308.15\text{ K}$ ($35^\circ\text{C}$), active damper floors of $0.10$, and active fan static-pressure bounds $\Delta P \in [200, 2{,}000]\text{ Pa}$. With volumetric airflow $\dot{V}$ scaling as $\sqrt{\Delta P}$ at fixed damper opening and fan efficiency $\eta_{\text{fan}} = 0.90$, fan power $P_{\text{fan}} = \dot{V}\,\Delta P\,(2 - f_{\text{rec}}) / \eta_{\text{fan}}$ scales as $\Delta P^{1.5}$. Running at $2{,}000\text{ Pa}$ thus draws $31.6\times$ the fan power of $200\text{ Pa}$. In hot climates and large buildings, these clamps leave virtually zero cooling-energy headroom beyond minimum-airflow operation.
+
+In the base controller [10], unoccupied night periods turn every AHU off, allowing zone temperatures in extreme cold to float freely below $277.15\text{ K}$ ($4^\circ\text{C}$). Enforcing a $277.15\text{ K}$ unoccupied setpoint floor (Track 2) on early base-controller prototypes adds $+2.35\%$ loss across the seven-scenario development-plus-diagnostic pool and $+1.15\%$ across the six colder OOD-12 buildings. As shown in Section 6.1 and Appendix C, our full three-module controller with the $277.15\text{ K}$ floor still achieves $0.01540$ on the six-scenario development suite ($-0.92\%$ versus unconstrained base [10]).
+
+\subsection{Sensor Latency Verification}
+Empirical correlation probes against simulator ground-truth state confirm two distinct telemetry lags.
+
+\textbf{Zone air temperature (\texttt{zone\_air\_temperature\_sensor}).} Zone temperature telemetry exhibits a one-action in-flight lag. The reading $T_{z,t}$ returned at step $t$ reflects the plant response to action $a_{t-2}$, while $a_{t-1}$ is still in flight. Every thermal observer therefore aligns $(T_{z,t} - T_{z,t-1})$ with $a_{t-2}$ and rolls $T_{z,t}$ forward once with $a_{t-1}$ before dispatch.
+
+\textbf{Building-wide occupant count (\texttt{num\_occupants}).} Cross-correlation against internal simulator occupancy yields a lag-1 Pearson correlation of $1.0000$ (one 5-minute step). Both the base controller [10] and Module 2 buffer one additional step ($N_{t-1} - N_{t-2}$) to align count drops with the delayed step-$t$ temperature residual. Total departure attribution delay is therefore two steps ($10\text{ min}$).
+
+\subsection{Five-Group Audit of Offline CMA-ES and Proof of Mild-Regime Lock}
+The offline CMA-ES baseline [12] (Public LB $0.00946$, Apache-2.0 fork of [10]) keeps the exact algorithm of [10] unchanged. It tunes $23$ scalar constants offline across two weather regimes (\texttt{mild} and \texttt{cold}). Regime switching uses a 24-hour outdoor-air exponential moving average (EMA) centered at $-16^\circ\text{C}$ ($257.15\text{ K}$) with $4\text{ K}$ hysteresis ($\pm 2\text{ K}$). Table A1 partitions all $23$ constants into five physical groups: margins and objective weights (G1), thermal observer (G2), occupancy release (G3), boiler and setbacks (G4), and morning lead time (G5). Notably, $19$ constants are identical across regimes, only the four morning lead constants (\texttt{LEAD\_*}) differ, and two setback constants in G4 are dead code under free-float night shutdown.
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete audit of all $23$ offline CMA-ES constants in [12] versus the base controller [10].}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{c l r r r >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Grp} & \textbf{Constant Name} & \textbf{Base [10]} & \textbf{\texttt{mild}} & \textbf{\texttt{cold}} & \textbf{Physical Role and Audit Finding} \\
+\midrule
+G1 & \texttt{BASE\_MARGIN} & 0.060 & 0.000 & 0.000 & Zeroed static comfort buffer (OOD risk) \\
+G1 & \texttt{MARGIN\_SIGMA} & 2.500 & 1.373 & 1.373 & Halved residual-scaled safety margin \\
+G1 & \texttt{MAX\_MARGIN} & 0.500 & 0.366 & 0.366 & Tightened upper comfort margin cap \\
+G1 & \texttt{ELECTRIC\_WEIGHT} & 1.900 & 2.232 & 2.232 & Near true elec./gas ratio ($\approx 2.20$ across climates) \\
+G1 & \texttt{COMFORT\_W\_PER\_K} & 30,000 & 34,146 & 34,146 & Marginal comfort-versus-energy trade-off \\
+G2 & \texttt{ZONE\_J\_PER\_M2K} & 3620.0 & 3892.3 & 3892.3 & Areal air thermal capacity prior \\
+G2 & \texttt{MASS\_W\_PER\_M2K} & 8.000 & 12.469 & 12.469 & Air-to-structure coupling prior \\
+G2 & \texttt{MASS\_RATE} & 0.022 & 0.0260 & 0.0260 & Structural moving-average decay rate \\
+G2 & \texttt{DISTURBANCE\_RATE} & 0.500 & 0.8471 & 0.8471 & Fast disturbance tracking \\
+G2 & \texttt{GAIN\_RATE} & 0.040 & 0.0434 & 0.0434 & Online gain adaptation step size \\
+G2 & \texttt{GAIN\_STEP\_W\_PER\_M2} & 8.000 & 6.290 & 6.290 & Scheduled internal-gain step prior \\
+G3 & \texttt{EMPTY\_CONFIRM\_HOURS} & 1.000 & 0.250 & 0.250 & Aggressive empty-day confirmation ($15\text{ min}$) \\
+G3 & \texttt{OCC\_RELEASE\_COLD} & 3.000 & 7.150 & 7.150 & Deeper release past $5\text{ K}$ quadratic knee \\
+G3 & \texttt{OCC\_RELEASE\_WARM} & 10.000 & 10.464 & 10.464 & Cooling release setback \\
+G4 & \texttt{HOT\_WATER\_ACTIVE} & 332.0 & 319.85 & 319.85 & Lower active boiler supply setpoint \\
+G4 & \texttt{HOT\_WATER\_IDLE} & 310.0 & 313.51 & 313.51 & Elevated idle boiler supply setpoint \\
+G4 & \texttt{HOT\_WATER\_BOOST} & 350.0 & 350.00 & 350.00 & Unchanged peak boiler boost ceiling \\
+G4 & \texttt{SETBACK\_COLD}\textsuperscript{$\dagger$} & 12.00 & 13.20 & 13.20 & Dead code (idle AHUs turn off) \\
+G4 & \texttt{SETBACK\_WARM}\textsuperscript{$\dagger$} & 10.00 & 12.41 & 12.41 & Dead code (idle AHUs turn off) \\
+G5 & \texttt{LEAD\_BASE\_HOURS} & 0.200 & 0.13784 & 0.200 & Regime-split base morning lead time \\
+G5 & \texttt{LEAD\_HOURS\_PER\_K} & 0.110 & 0.00000 & 0.110 & Zeroed gap slope in \texttt{mild} regime \\
+G5 & \texttt{LEAD\_MIN\_HOURS} & 0.500 & 0.74577 & 0.500 & Lower clip ($44.75\text{ min}$ lock in \texttt{mild}) \\
+G5 & \texttt{LEAD\_MAX\_HOURS} & 3.000 & 4.12790 & 3.000 & Upper clip (unreachable in \texttt{mild}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\emph{\textsuperscript{$\dagger$}Dead parameters in default free-float night operation ($2$ of $23$ tuned constants have zero trajectory effect).}
+
+\textbf{Algebraic proof of the $44.75$-minute mild-regime preheat lock.} In [10] and [12], morning lead time $L_{\text{lead}}$ (in hours, distinct from step lead $\ell$ in Section 4.4) depends on signed shortfall $\text{gap} \in \mathbb{R}$ and multiplier $s_{\text{lead}} \in [0.5, 4.0]$:
+
+\begin{equation}
+\begin{aligned}
+L_{\text{lead}} = \operatorname{clip}\!\Bigl(&\bigl(\text{LEAD\_BASE\_HOURS} + \text{LEAD\_HOURS\_PER\_K}\cdot\max(\text{gap}, 0)\bigr)\cdot s_{\text{lead}},\\
+&\text{LEAD\_MIN\_HOURS},\; \text{LEAD\_MAX\_HOURS}\Bigr).
+\end{aligned} \tag{A1}
+\end{equation}
+Under the CMA-ES \texttt{mild} constants ($\text{LEAD\_BASE\_HOURS} = 0.13784$, $\text{LEAD\_HOURS\_PER\_K} = 0.0$, $\text{LEAD\_MIN\_HOURS} = 0.74577\text{ h}$) and the hard upper bound $s_{\text{lead}} \le 4.0$:
+
+\begin{equation}
+\bigl(0.13784 + 0\cdot\max(\text{gap}, 0)\bigr)\cdot s_{\text{lead}} \le 0.13784 \times 4.0 = 0.55136\text{ h} < 0.74577\text{ h} = \text{LEAD\_MIN\_HOURS}. \tag{A2}
+\end{equation}
+Whenever the controller operates in the \texttt{mild} regime (starting above $-16^\circ\text{C}$, exiting only below $-18^\circ\text{C}$, and re-entering above $-14^\circ\text{C}$), the lower clip binds for every temperature gap and building mass. Morning preheating is locked to $L_{\text{lead}} \equiv 0.74577\text{ h} = 44.75\text{ min}$ (effectively $40\text{ min}$, or $8$ five-minute steps, on the discrete grid), leaving \texttt{LEAD\_MAX\_HOURS} unreachable. On cold mornings inside the \texttt{mild} regime (such as unseen Denver and Minneapolis buildings, including small Stress-6 \texttt{0815/denver\_2} at $+12.52\%$), this lock delays morning warm-up. Zeroed \texttt{BASE\_MARGIN} and halved \texttt{MARGIN\_SIGMA} also hurt hot climates such as Phoenix ($+5.42\%$) and Singapore ($+2.64\%$). Together, these effects explain the $+2.64\text{ pp}$ OOD-12 and $+3.74\text{ pp}$ Stress-6 comfort regressions in Section 6.1. Related failure modes of offline parameter search and evolutionary strategies are cataloged in Appendix B.
+
+\clearpage
+\setcounter{table}{0}
+\section{Iterative Exploration, Saturation Diagnostics, and Negative Results Ledger}
+Complementing the problem anatomy and offline-tuning audit in Appendix A, this appendix documents our exploratory linear-regression progression and early morning-recovery diagnostics. It also compiles a ledger of $19$ rejected hypotheses across the project.
+
+\subsection{Exploratory Progression on the Linear-Regression Branch (\texttt{v6} to \texttt{V30})}
+Before migrating to the semi-implicit heat-balance backbone [10], we ran controlled ablations on the open-source online RLS linear-regression controller [11] (\texttt{v6}, Public LB $0.00994$). Every modification was wrapped via inheritance and verified bit-exact (\texttt{np.array\_equal} and trajectory SHA-256) against \texttt{v6} over all $8{,}640$ steps with all flags disabled. Table B1 reports per-scenario 30-day losses across ten training scenarios (\texttt{b1}--\texttt{b8} denote \texttt{building\_train\_1}--\texttt{8}, a 10-scenario training subset distinct from the six-scenario development suite).
+
+\textbf{\texttt{v6} baseline.} Online RLS (forgetting factor $0.997$) over six features per zone with one-step grid dispatch achieves $0.009727$ mean loss across the ten training scenarios (Public LB $0.00994$).
+
+\textbf{\texttt{+V23} (night and evening rules).} Adding night free-cooling flush, 18:55 evening boundary trim, and a $268\text{ K}$ weekend floor lowered the 10-scenario mean to $0.009548$ ($-1.84\%$; Public LB $0.00983$). Raising the weekend floor to an above-freezing $274\text{ K}$ ($+0.85^\circ\text{C}$) retained a $-1.52\%$ loss reduction, confirming most benefit came from night flush and evening trimming.
+
+\textbf{\texttt{+V27a} (occupancy gating port).} Porting strict per-zone departure gating from [10] lowered the 10-scenario mean to $0.009340$ ($-3.98\%$ versus \texttt{v6}; Public LB $0.00975$).
+
+\textbf{\texttt{+V30} (\texttt{OptStart}).} Replacing fixed 2-hour preheating with an online per-AHU warm-up rate estimator lowered the 10-scenario mean to $0.009269$ ($-4.71\%$ versus \texttt{v6}, unsubmitted). However, this gain required \texttt{os\_min\_obs=20} chosen after inspecting training runs. Under the unbiased default \texttt{os\_min\_obs=0}, early warm-up noise degraded loss by $+0.63\%$ over \texttt{V27a}, exposing cold-start selection bias.
+
+\begin{table}[t]
+\centering
+\caption{30-day mean loss across $10$ training scenarios (\texttt{b1}--\texttt{b8} = \texttt{building\_train\_1}--\texttt{8}, distinct from Dev-6) on the exploratory linear-regression branch (\texttt{v6} to \texttt{V30}).}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Scenario (Building / Climate)} & \textbf{\texttt{v6}} & \textbf{\texttt{+V23}} & \textbf{\texttt{+V27a}} & \textbf{\texttt{+V30} (\texttt{min\_obs=20})} & \textbf{$\Delta$ (\texttt{V30} vs. \texttt{v6})} \\
+\midrule
+\texttt{b1 / fairbanks\_1} & 0.008515 & 0.008256 & 0.008161 & 0.007977 & $-6.32\%$ \\
+\texttt{b2 / denver\_8} & 0.006127 & 0.006020 & 0.005600 & 0.005579 & $-8.94\%$ \\
+\texttt{b2 / fairbanks\_2} & 0.008568 & 0.008635 & 0.008378 & 0.008368 & $-2.33\%$ \\
+\texttt{b4 / fairbanks\_4} & 0.011035 & 0.010839 & 0.010485 & 0.010256 & $-7.06\%$ \\
+\texttt{b5 / denver\_3} & 0.007072 & 0.006853 & 0.006435 & 0.006401 & $-9.49\%$ \\
+\texttt{b5 / phoenix\_2} & 0.013561 & 0.012877 & 0.012798 & 0.012798 & $-5.63\%$ \\
+\texttt{b7 / fairbanks\_7} & 0.009184 & 0.009080 & 0.008814 & 0.008776 & $-4.44\%$ \\
+\texttt{b7 / phoenix\_3} & 0.016060 & 0.015800 & 0.015826 & 0.015826 & $-1.46\%$ \\
+\texttt{b8 / atlanta\_1} & 0.008657 & 0.008578 & 0.008318 & 0.008180 & $-5.51\%$ \\
+\texttt{b8 / fairbanks\_8} & 0.008488 & 0.008537 & 0.008586 & 0.008527 & $+0.46\%$ \\
+\midrule
+\textbf{10-scenario mean} & \textbf{0.009727} & \textbf{0.009548} & \textbf{0.009340} & \textbf{0.009269} & \textbf{$-4.71\%$} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\subsection{Morning Recovery Saturation Trap and Early Scheduler Autopsy}
+Early morning recovery prototypes exposed three failure modes that directly shaped Module 3 (C3) in Section 4.4. Table B2 compares key prototypes on \texttt{building\_0502/fairbanks\_1} and the development suite.
+
+\textbf{Bisection recovery saturation trap.} A per-AHU two-state bisection scheduler enforcing comfort arrival at opening cut comfort penalty by $88.53\%$ to $91.06\%$ on the capacity-saturated Fairbanks diagnostic building (\texttt{building\_0502/fairbanks\_1}). It pulled worst occupied shortfall from $-14.20\text{ K}$ to $-6.98\text{ K}$. However, prolonged saturated boiler burn ($122$ saturated AHU starts) raised total loss by $+6.67\%$ to $+8.86\%$ ($+0.67\%$ on Dev-6 versus fair base \texttt{0.015545}). Worst-case latency also spiked to $438.80$--$450.51\text{ ms/step}$.
+
+\textbf{Instant-boiler late-start prototype.} Omitting boiler warm-up lag and allowing $\ell = 0$ on cold mornings underestimated heating time. Relative to base [10], this raised total loss by $+7.89\%$ on the development suite ($+10.62\text{ pp}$ comfort) and $+19.60\%$ on \texttt{building\_0502/fairbanks\_1} (Public LB $0.00994$).
+
+\textbf{Unguarded cooling-day scheduling.} Adding boiler tank inertia and $C_0 = 30{,}000\text{ W/K}$ fixed cold climates ($-2.36\%$ on \texttt{building\_0502/fairbanks\_1}). Yet leaving the scheduler active on warm climates degraded development-suite Phoenix by $+1.85\%$ and Singapore by $+2.42\%$ relative to Modules 1+2 + Hygiene. Adding the explicit cooling fallback ($T_{\text{oat},t} \ge 288.15\text{ K}$ or heat gap $\le 0.25\text{ K}$) eliminated every hot-climate regression and produced locked Module 3.
+
+\begin{table}[t]
+\centering
+\caption{Early morning recovery diagnostics on \texttt{building\_0502/fairbanks\_1} (\texttt{0502}) and the development suite (\texttt{Dev-6}, $n = 6$), relative to fair base [10] (\texttt{0.015545}). All \texttt{0502} comfort changes are relative percentages and all peak latencies are measured on \texttt{0502}.}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.32in} r r r r >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Prototype (Base Stack + Scheduler)} & \textbf{Dev-6 $\Delta$Loss} & \textbf{\texttt{0502} Loss ($\Delta$Loss)} & \textbf{\texttt{0502} $\Delta$Comfort} & \textbf{\texttt{0502} Peak ms} & \textbf{Failure Root Cause} \\
+\midrule
+Base [10] & $+0.00\%$ & 0.05551 ($+0.00\%$) & $+0.00\%$ & 20.75 & Reference baseline \\
+Base + Bisection recovery & -- & 0.05922 ($+6.67\%$) & $-91.06\%$ & 450.51 & Coil saturation ($122$ AHU starts); gas outweighs comfort \\
+Early BMA + Bisection recovery & $+0.67\%$ & 0.06043 ($+8.86\%$) & $-88.53\%$ & 438.80 & Same saturation trap plus latency violation \\
+Gated Mod. 1 + Instant-boiler Mod. 3 & $+7.89\%$ & 0.06639 ($+19.60\%$) & $+261.31\%$ & 49.79 & Missing boiler warm-up lag plus $\ell = 0$ cold starts \\
+Mod. 1+2 + Hyg. + Locked Mod. 3 (shadow $0.50$) & \textbf{$-2.88\%$} & \textbf{0.05420 ($-2.36\%$)} & \textbf{$-45.65\%$} & \textbf{63.04} & Fixed via tank inertia, cold guard, and cooling fallback \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Complete Negative Results Ledger}
+Table B3 compiles $19$ rejected hypotheses across exploratory linear-regression, RL and evolution strategies (ES), early multi-model, and final three-module campaigns (in addition to \texttt{os\_min\_obs=0} and unguarded cooling-day scheduling analyzed above).
+
+\begin{table}[!htbp]
+\centering
+\caption{Negative results ledger ($19$ rejected hypotheses with quantitative evidence and physical or statistical root causes). Acronyms: AUC (area under the ROC curve), PPO (Proximal Policy Optimization).}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.95in} >{\raggedright\arraybackslash}p{1.22in} >{\raggedright\arraybackslash}p{1.45in} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Experiment} & \textbf{Hypothesis / Mechanism} & \textbf{Quantitative Result} & \textbf{Physical / Statistical Root Cause} \\
+\midrule
+Passive Occ. Probe & Infer zone occupancy from passive PI telemetry & AUC $0.479$--$0.587$; top-1 zone acc. $3.1\%$--$3.4\%$ & Unexcited drift indistinguishable from ambient load \\
+\texttt{V7–V9} Sweeps & Univariate sweeps of \texttt{v6} constants on training scenarios & \texttt{water=315 K}: $+20.08\%$; \texttt{recirc=1.0}: $+127.6\%$ & Starves reheat capacity or distorts flow/clamp balance \\
+\texttt{V16/V24} ES & Evolution strategies on 3-scenario train subset & \texttt{V24}: train $-0.28\%$, held-out $+0.62\%$ (worst $+3.84\%$); \texttt{V16}: LB $0.00998$ & Severe climate overfitting to training subset \\
+PPO / Residual RL & Direct or residual RL over hybrid HVAC actions & Base physics wins by $10.6\%$--$34.8\%$ locally; Round 2 Residual-PPO LB $0.01109$ [22] & High variance from 24 h lag, CPU rollout bottleneck, topology shift \\
+\texttt{V25} Soft Release & Probabilistic setback scaled by occupancy prob. & $+3.31\%$ local (at $94\%$ precision); LB $0.01036$ & Quadratic $>5\text{ K}$ cliff makes 1 false release cost $15$--$20\times$ 1 true release \\
+Plackett-Burman & 12-run linear screening of 8 controller knobs & $0/12$ beat \texttt{V23}; screening pass 2 $+0.93\%$ to $+5.66\%$ & Nonlinear climate-by-parameter interactions \\
+\texttt{ret\_flow} feature & Add return-air flow regressor to \texttt{v6} RLS & $+0.635\%$ vs. \texttt{v6} on \texttt{denver\_5}; higher OOD RMSE & Multicollinearity with supply flow inflates early variance \\
+\texttt{rls\_ff} tuning & Longer RLS memory ($0.998$ / $0.999$) on \texttt{v6} & $+0.62\%$ / $+0.12\%$ vs. \texttt{v6} across 3 eval windows & Slower load tracking; no benefit \\
+\texttt{bias\_res\_clip} & Widen residual clip on \texttt{v6} RLS bias update & $+1.43\%$ to $+3.75\%$ vs. \texttt{v6}; morning overshoot & Transient sensor spikes corrupt baseline thermal bias \\
+\texttt{V21} 2-Step Lookahead & 2-step lookahead grid planner on \texttt{v6} & $+0.01\%$ to $+0.22\%$ vs. \texttt{v6}; higher CPU & 10-min horizon still shorter than slab inertia \\
+Large-Bldg Policy & Zone policy tuned on large unseen building (\texttt{0504}) & $-7.31\%$ train (\texttt{0504}) $\to +4.65\%$ OOD (\texttt{0500}) & Overfits building-specific duct and zone geometry \\
+Mod. 1: Raw 2-State RLS & Unregularized 2-state RLS without area scaling & \texttt{0502}: $+0.64\%$ vs. no-occ base; RMSE $0.0806\text{ K}$ & Unregularized drift on large zones and unseen building \texttt{0502} \\
+Mod. 2: Coupled $j=2$ Occ. & Coupled $j = 2$ Kalman residual for occupancy & $0/0/9$ ($p_{\text{sign}} = 0.0039$); SNR $-54\%$ ($14.24 \to 6.60$) & State absorption masks $70\text{ W}$ occupant step \\
+Mod. 3: Bisection v1 & Two-state bisection enforcing opening comfort & $+0.67\%$ Dev-6; $+8.86\%$ \texttt{0502}; $438.8\text{ ms}$ & Saturation trap: peak gas outweighs comfort savings \\
+Mod. 1: Exog. Heat Lag & Orthogonalized lagged heating power in $j = 2$ & \texttt{0502} RMSE $+1.14\%$; Dev-6 $-0.01\%$ (vs. Joseph gating) & Filtered $T_{m,z,t}$ already captures thermal lag \\
+Mod. 3: Instant-Boiler & Instant-boiler scheduler allowing $\ell = 0$ & $+7.89\%$ Dev-6; $+19.60\%$ \texttt{0502}; LB $0.00994$ & Underestimated warm-up lag triggers comfort cliff \\
+Mod. 2: $7.0\text{ K}$ Cold Cap & Deeper $7.0\text{ K}$ cold-side occupancy release & Dev-6 $-0.008\%$ vs. $5.0\text{ K}$; lower precision & Negligible gain past $5.0\text{ K}$ quadratic penalty knee \\
+Mod. 1: Looser ACI $0.07$ & $\alpha_{\text{aci}} = 0.07$ without $\sigma_{\text{BMA}}$ floor & $-0.03\%$ Dev-6; $+0.06\%$ \texttt{0502} (vs. Mod. 1+2+Hyg.) & Inside switching noise; weaker tail protection \\
+Boiler OAR Curve & Outdoor-air reset curve on active boiler temp. & $-0.04\%$ Dev-6; $-0.001\%$ \texttt{0502} (vs. Mod. 1+2+Hyg.) & Inside switching noise; unnecessary complexity \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+\setcounter{table}{0}
+\section{Implementation Details, Matrix Equations, Pseudocode, Hyperparameters, and Per-Building Results}
+This appendix provides detailed module data flows, exact matrix recursions, per-step pseudocode, and locked hyperparameters. It also documents unit-test invariants, leaderboard rank calibration, and per-building results with SHA-256 hashes for reproducibility.
+
+\subsection{Detailed Data-Flow Summary (Modules 1--3 / C1--C3)}
+Supplementing Figure 2 in Section 4, the compact text diagram below summarizes exact per-step equation dependencies across C1, C2, and C3.
+
+\begin{tcolorbox}[colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt]
+\begin{Verbatim}[fontsize=\fontsize{5.4pt}{6.6pt}\selectfont]
+ (a) C1 / MODULE 1: THERMAL ID & ACI  (b) C2 / MODULE 2: DECOUPLED SENSING (c) C3 / MODULE 3: MORNING RECOVERY
+ -----------------------------------  ------------------------------------ -----------------------------------
+ T_{z,t} -> [j=1 1-State Base Eq.2]   Control path (j=1, 2, BMA)           Pre-morning window (H steps)
+         -> [j=2 Gated RLS Eq.C3 +      --> Dispatch & C3 (no C2 link)     Grid: <=6 leads l x 3 profiles mu
+             2x2 Kalman Eq.C4]                                             Vectorized rollout (H + W=24):
+         -> [Online BMA Eq.4]         T_{z,t} -> [Isolated 1-State           Blended dynamics (from C1)
+            |-> eps^eff -> [ACI Eq.6]             Shadow: alpha_hp=0.80]     + boiler tank lag T_{w,t}
+            |-> Eq.5 (g_eff,U,psi)            -> [Lag-aligned credit]        + arrival risk P_any(u)
+         -> + sigma_BMA + 70W Eq.7            -> [Binomial holiday L_hol]  -> min J(l,mu) Eq.9 (<=1 AHU/step)
+         -> [T^lo+B^lo, T^hi-B^hi]            -> [Release cap -5.0 K]      -> optimal (l*, mu*) & pressure cap
+\end{Verbatim}
+\end{tcolorbox}
+\subsection{Exact Joseph-Form Selective-Channel MAP-RLS and $2 \times 2$ Kalman Equations}
+\textbf{Scaled physical regressors and priors.} For each zone $z$ with area $A_z$, define area scale $\tilde{A}_z = \operatorname{clip}(A_z / 100,\ 0.25,\ 4.0)$, gain prior $g_{0,z} = 300 / (3620\,A_z)$, and exterior-edge conductance proxy $U_{\text{ext},z} = \max(0.5,\ 0.78\,E_{\text{ext},z})$. Here, $E_{\text{ext},z}$ counts exposed exterior floor-map cell edges (fallback $1.5\sqrt{A_z}$). The five-dimensional maximum a posteriori (MAP) RLS vector $\theta_z \in \mathbb{R}^5$ maps into Eq. (3) via $g^{(2)}_z = \operatorname{clip}(\theta_{z,0}/1000,\ 0.25\,g_{0,z},\ 3.5\,g_{0,z})$, $\kappa_{\text{ext},z} = \theta_{z,1}/20$, $\kappa_{\text{am},z} = \theta_{z,2}/5$, $q_{0,z} = \theta_{z,3}$, and $q_{\text{sch},z} = \theta_{z,4}$. Its prior $\theta_{0,z}$ and initial covariance $P_{z,0}$ are:
+
+\begin{equation}
+\begin{aligned}
+\theta_{0,z} &= \bigl[1000\,g_{0,z},\ \operatorname{clip}(22\,g_{0,z}U_{\text{ext},z}, 0.005, 2.0),\ \operatorname{clip}(30\,g_{0,z}A_z, 0.08, 6.0), \\
+&\qquad 0,\ \operatorname{clip}(8\,g_{0,z}A_z, 0.01, 1.0)\bigr]^\top, \\
+P_{z,0} &= \tilde{A}_z^{-1/2}\operatorname{diag}(0.80,\ 0.40,\ 1.00,\ 0.25,\ 0.30).
+\end{aligned} \tag{C1}
+\end{equation}
+Whenever all entries are finite and $|\Delta y_{z,t}| \le 4.0\text{ K}$ (with $\Delta y_{z,t} = T_{z,t} - T_{z,t-1}$), the implicit-temperature regressor matching action $a_{t-2}$ is:
+
+\begin{equation}
+\begin{aligned}
+x_{z,t} = \biggl[&\frac{G_{z,t-2}(T_{\text{sa},k,t-2} - T_{z,t}) + Q_{z,t-2}}{1000},\ \operatorname{clip}\!\left(\frac{T_{\text{oat},t-2} - T_{z,t}}{20}, -5, 5\right), \\
+&\operatorname{clip}\!\left(\frac{T_{m,z,t-1} - T_{z,t}}{5}, -5, 5\right),\ 1,\ h_{t-2}\biggr]^\top.
+\end{aligned} \tag{C2}
+\end{equation}
+\textbf{Per-channel excitation gating and Joseph update.} Index regressor channels by $d \in \{0, 1, 2, 3, 4\}$ and define binary mask $\chi_{z,t} \in \{0, 1\}^5$. Set $\chi_{z,t,d} = \mathbb{I}[|x_{z,t,d}| > 0.05]$ for $d \in \{0, 1, 2\}$, $\chi_{z,t,3} = 1$, and $\chi_{z,t,4} = \mathbb{I}[c_{\text{trans},t} > 0 \wedge h_{t-2} = 1]$. The countdown $c_{\text{trans},t}$ resets to $6$ on schedule transitions and decrements each step. Omitting zone index $z$ for brevity, let $\tilde{x} = \chi \odot x$, $\tilde{\xi} = \chi \odot (P_{t-1}\tilde{x})$, $\lambda_{\text{ridge},z} = 0.0010\,\tilde{A}_z$, and $\chi^{\text{ridge}} = \chi$ except $\chi^{\text{ridge}}_3 = 0$:
+
+\begin{equation}
+\begin{aligned}
+K^{\text{rls}} &= \frac{\tilde{\xi}}{\max(1 + \tilde{x}^\top\tilde{\xi},\ 10^{-9})}, \qquad \tilde{\epsilon} = \operatorname{clip}(\Delta y - b_{t-1} - x^\top\theta_{t-1},\ -2.5,\ 2.5), \\
+\theta^{\text{prop}} &= \theta_{t-1} + K^{\text{rls}}\tilde{\epsilon}, \qquad \theta_t = \operatorname{clip}\!\bigl(\theta^{\text{prop}} - \lambda_{\text{ridge},z}\,\chi^{\text{ridge}} \odot (\theta^{\text{prop}} - \theta_0),\ \theta^{\text{lo}}_z,\ \theta^{\text{hi}}_z\bigr), \\
+L &= I_5 - K^{\text{rls}}\tilde{x}^\top, \qquad P^{\text{jos}} = \tfrac{1}{2}\!\bigl(L P_{t-1} L^\top + K^{\text{rls}}(K^{\text{rls}})^\top + (L P_{t-1} L^\top + K^{\text{rls}}(K^{\text{rls}})^\top)^\top\bigr), \\
+P_t &= P^{\text{jos}} + \operatorname{diag}\!\left(\frac{1 - \lambda_{\text{rls}}}{\lambda_{\text{rls}}}\,\mathbb{I}\!\left[\chi_d = 1 \wedge P^{\text{jos}}_{dd} < 10.0\right] P^{\text{jos}}_{dd}\right).
+\end{aligned} \tag{C3}
+\end{equation}
+Here, bounds are $\theta^{\text{lo}}_z = [250\,g_{0,z}, 0, 0.02, -2.0, 0]^\top$, $\theta^{\text{hi}}_z = [3500\,g_{0,z}, 4.0, 15.0, 2.0, 3.0]^\top$, and $\lambda_{\text{rls}} = 0.996$. Whenever $\chi_d = 0$, we have $K^{\text{rls}}_d = 0$, $L_{dd} = 1$, and $L_{dd'} = 0$ ($d' \ne d$). Every frozen channel therefore satisfies $\Delta\theta_{z,d} \equiv 0$ and $\Delta P_{z,dd} \equiv 0$ identically while preserving symmetry and positive semi-definiteness (PSD). The fast residual bias updates as $b_t = \operatorname{clip}(0.80\,b_{t-1} + 0.20\operatorname{clip}(\Delta y - x^\top\theta_t, -3.0, 3.0), -2.0, 2.0)$.
+
+\textbf{$2 \times 2$ Kalman filter.} Initialize $x^{\text{kf}}_0 = (T_{z,0}, T_{z,0})^\top$, $P^{\text{kf}}_0 = \operatorname{diag}(0.04, 1.5)$, $Q_{\text{kf}} = \operatorname{diag}(0.04^2, 0.06^2)$, and $R_{\text{kf}} = 0.03^2$ with observation matrix $[1, 0]$. Let $D = 1 + g^{(2)}_z G_{z,t-2} + \kappa_{\text{ext},z} + \kappa_{\text{am},z}$, and compute one-step predictions $(\hat{T}_{z,t|t-1}, \hat{T}_{m,z,t|t-1})$ from Eq. (3) using updated $\theta_t$ and prior state $x^{\text{kf}}_{t-1|t-1}$. The Jacobian $F$ and Kalman recursion are:
+
+\begin{equation}
+\begin{aligned}
+F &= \begin{bmatrix} 1/D & \kappa_{\text{am},z}/D \\ \alpha_m & 1 - \alpha_m - \alpha_{me} \end{bmatrix}, \qquad P^{\text{kf}}_{t|t-1} = F P^{\text{kf}}_{t-1|t-1} F^\top + Q_{\text{kf}}, \\
+S &= (P^{\text{kf}}_{t|t-1})_{00} + R_{\text{kf}}, \qquad K^{\text{kf}} = \frac{1}{S}\begin{bmatrix} (P^{\text{kf}}_{t|t-1})_{00} \\ (P^{\text{kf}}_{t|t-1})_{01} \end{bmatrix}, \qquad y^{\text{err}} = \operatorname{clip}(T_{z,t} - \hat{T}_{z,t|t-1},\ -4.0,\ 4.0), \\
+\hat{T}_{z,t|t} &= \hat{T}_{z,t|t-1} + K^{\text{kf}}_0 y^{\text{err}}, \qquad T_{m,z,t} = \operatorname{clip}(\hat{T}_{m,z,t|t-1} + K^{\text{kf}}_1 y^{\text{err}},\ 240.0,\ 330.0).
+\end{aligned} \tag{C4}
+\end{equation}
+Posterior covariance floors enforce $(P^{\text{kf}}_{t|t})_{00} = \max((1 - K^{\text{kf}}_0)(P^{\text{kf}}_{t|t-1})_{00}, 10^{-6})$, $(P^{\text{kf}}_{t|t})_{01} = (P^{\text{kf}}_{t|t})_{10} = (1 - K^{\text{kf}}_0)(P^{\text{kf}}_{t|t-1})_{01}$, and $(P^{\text{kf}}_{t|t})_{11} = \max((P^{\text{kf}}_{t|t-1})_{11} - K^{\text{kf}}_1(P^{\text{kf}}_{t|t-1})_{01}, 10^{-5})$.
+
+\subsection{Dispatcher, Morning Recovery Rollout, and Hygiene Guards}
+\textbf{Blended lag roll-forward and 360-point dispatcher.} At step $t$, both Eq. (2) and Eq. (3) roll $T_{z,t}$ forward with $a_{t-1}$ (each clipped to $T_{z,t} \pm 6\text{ K}$) and blend by $(w_{1,z,t}, w_{2,z,t})$ while advancing $T_{m,z,t}$ and $\bar{T}_{m,z,t}$. Each AHU searches $9$ static pressures $\{200, 260, 340, 450, 600, 800, 1100, 1500, 2000\}\text{ Pa}$, $10$ supply temperatures $\{285.0, 286.5, 288.0, 290.0, 292.0, 294.0, 296.0, 298.0, 301.0, 305.0\}\text{ K}$, and $4$ recirculation fractions $\{0.70, 0.50, 0.25, 0.0\}$ ($360$ points) plus OFF. Boiler supply temperature uses $310\text{ K}$ (idle after $24$ zero-demand steps), $332\text{ K}$ (active), and $350\text{ K}$ (boost for $36$ steps when pump pressure exceeds $9\text{ bar}$).
+
+\textbf{Module 3 rollout and staggered replanning.} Let $\text{wait}$ denote hours remaining until scheduled opening. Lookahead opens at $\text{wait} \le 3.5\text{ h}$ ($4.5\text{ h}$ if global heat gap $> 10\text{ K}$). AHUs with heat gap $\le 0.25\text{ K}$ or $T_{\text{oat},t} \ge 288.15\text{ K}$ fall back to the base ramp. Rollouts subtract an outdoor guard ($-0.5\text{ K}$) and exclude $\ell = 0$ ($\ell_{\min} = \min(3, H)$) if free-floating leaves any zone $> 0.5\text{ K}$ cold at opening. Boiler water temperature updates as $T_{w,t+1} = T_{w,t} + 0.25(340 - T_{w,t})$ when AHU coil power exceeds $100\text{ W}$, and otherwise cools as $\max(310, T_{w,t} - 0.03(T_{w,t} - 310))$. Under 1-indexed AHUs $k \in \{1, \dots, K\}$, regular replanning follows $(t \bmod \max(K, 6)) = k - 1$. Early refreshes occur only when an AHU lacks a plan at $\text{wait} \le 1.0\text{ h}$ or $|\Delta T_{\text{oat},t}| > 3.0\text{ K}$.
+
+\textbf{Physics hygiene guards.} Electric-to-gas weight is set to $2.20$ (versus $1.90$ in [10]). Let $t_{\text{end}}$ denote the scheduled closing hour and $\bar{T}_{\mathcal{G}_k}$ denote the mean rolled-forward zone temperature under AHU $k$. Evening boundary trim fires when scheduled comfort is active and clock hour $t_{\text{hr}}$ satisfies $0 < t_{\text{end}} - t_{\text{hr}} \le 1/12 + 10^{-3}$. Guarded night flush activates on an idle unoccupied AHU only if prior-day chiller energy exceeds reheat energy, $0 < \text{wait} \le 4.0\text{ h}$, and $T_{\text{oat},t} < 304\text{ K}$. Rolled-forward estimates $\hat{T}_{z,\text{now}}$ must also satisfy $\min_{z\in\mathcal{G}_k} \hat{T}_{z,\text{now}} > T^{\text{lo}} + 0.5\text{ K}$, $\bar{T}_{\mathcal{G}_k} - T_{\text{oat},t} > 3.22\text{ K}$, and $\exists z \in \mathcal{G}_k: \hat{T}_{z,\text{now}} > T^{\text{lo}} + 1.0\text{ K}$. When active, flush commands $200\text{ Pa}$ static pressure, $305\text{ K}$ supply setpoint, zero recirculation, zero reheat, and damper $1.0$ on zones above $T^{\text{lo}} + 1.0\text{ K}$ ($0.10$ otherwise). Exact flush airflow is logged into action history.
+
+\subsection{Per-Step Control Algorithm}
+\noindent\textbf{Algorithm 1:} Closed-loop per-step execution of our locked three-module controller (\texttt{DirectionBPolicy}).
+\begin{tcolorbox}[colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt]
+\begin{Verbatim}[fontsize=\fontsize{6.3pt}{7.6pt}\selectfont]
+Input:  observation o_t, action history (a_{t-2}, a_{t-1}), ACI eligibility buffer E
+Output: hybrid action a_t = (a_t^disc, a_t^cont)
+ 1: Compute pre-update 1-step residuals eps^(1), eps^(2) and shadow residual (from a_{t-2})
+ 2: Update base 1-state model (j=1) and isolated high-pass shadow observer (alpha_hp = 0.80)
+ 3: Form excitation mask chi_{z,t}; run Joseph-form MAP-RLS (Eq. C3) and 2x2 Kalman (Eq. C4)
+ 4: Update MSE_{j,z,t} and BMA weight w_{2,z,t} (Eq. 4)
+ 5: If lagged eligibility E_{t-2,z} = 1: update asymmetric ACI quantiles (Eq. 6)
+ 6: Run lag-aligned departure attribution on shadow residuals only
+ 7: Roll T_{z,t} forward with a_{t-1} via BMA-blended Eqs. (2)-(3); advance T_{m,z,t} and Tbar_{m,z,t}
+ 8: Compute blended (g_eff, U_eff, psi_eff) (Eq. 5) from rolled-forward states
+ 9: Compute margins B^lo, B^hi (Eq. 7), binomial holiday L_hol (Eq. 8), target bounds (-5 K, trim), and record E_t
+10: If pre-morning heating AHU and replan due: solve staggered vectorized rollout (Eq. 9)
+11: For each AHU k: run guarded night flush if triggered, else closed-form 360-point dispatch (+ cap)
+12: Compute boiler water temperature and pump differential pressure; log exact applied flux
+\end{Verbatim}
+\end{tcolorbox}
+\subsection{Complete Locked Hyperparameter Specification}
+\begin{table}[!htbp]
+\centering
+\caption{Complete locked hyperparameters and plant constants extracted directly from \texttt{common/nmindui\_base.py}, \texttt{common/pillars\_policy.py}, and \texttt{common/direction\_b\_policy.py} (\texttt{25\_dirb\_v3\_combo}). COP denotes coefficient of performance.}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.05in} >{\raggedright\arraybackslash}p{1.55in} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Component} & \textbf{Parameter / Symbol} & \textbf{Locked Value} \\
+\midrule
+Plant constants [2, 3] & $\Delta t$, \texttt{AIR\_WK}, \texttt{COIL\_WK} & $300\text{ s}$, $1207.2\text{ W/(K}\cdot\text{m}^3/\text{s)}$, $125.4\text{ W/K}$ (@$1\text{ bar}$) \\
+Plant limits [2, 3] & Static pressure, damper, recirc., $T_{\text{dis,max}}$, $\eta_{\text{fan}}$, COP, occupant & $[200, 2000]\text{ Pa}$, $\ge 0.10$, $\le 0.70$, $308.15\text{ K}$, $0.90$, $3.5$, $70\text{ W}$ \\
+Base model ($j=1$) & $C_{\text{air}}$, $U_z$, $\bar{T}_m$ rate, load rate, gain rate & $3620\text{ J/(m}^2\text{K)}$, $8.0\,A_z\text{ W/K}$, $0.022$, $0.50$, $0.04$ \\
+Base dispatch [10] & \texttt{COMFORT\_W\_PER\_K}, boiler idle/active/boost & $30{,}000\text{ W/K}$, $310 / 332 / 350\text{ K}$ \\
+Mod. 1: Gated RLS & $\alpha_m$, $\alpha_{me}$, $\lambda_{\text{rls}}$, $\lambda_{\text{ridge},z}$ & $0.018$, $0.0025$, $0.996$, $0.0010\,\tilde{A}_z$ \\
+Mod. 1: Gated RLS & Excitation threshold, $c_{\text{trans}}$, $P^{\text{jos}}_{dd}$ cap & $|x_d| > 0.05$, $6$ steps, $10.0$ \\
+Mod. 1: $2\times 2$ Kalman & $P^{\text{kf}}_0$, $Q_{\text{kf}}$, $R_{\text{kf}}$ & $\operatorname{diag}(0.04, 1.5)$, $\operatorname{diag}(0.04^2, 0.06^2)$, $0.03^2\text{ K}^2$ \\
+Mod. 1: Online BMA & $\beta$, $\gamma$, $\tau$, $\varepsilon_0$, $[w_{\min}, w_{\max}]$, init $w_{2,0}$ / $\text{MSE}_0$ & $0.04$, $0.10$, $2.0$, $10^{-8}$, $[0.05, 0.95]$, $1/(1+\tilde{A}_z)$ / $0.003\text{ K}^2$ \\
+Mod. 1: Online ACI & $\alpha_{\text{aci}}$, $\eta_{\text{aci}}$, $\zeta_0$, $[B_{\min}, B_{\max}]$ & $0.04$, $0.015\text{ K}$, $0.08\text{ K}$, $[0.02, 0.50]\text{ K}$ \\
+Mod. 1: Directional $70\text{ W}$ & $(\rho_{\text{lo}}, \rho_{\text{hi}})$ AM / PM (split at workday midpoint) & $(0.25, 0.50)$ / $(0.50, 0.25)$ \\
+Mod. 2: Shadow \& Gate & $\alpha_{\text{hp}}$, MAD ceiling, \texttt{OCC\_ONE}, \texttt{OCC\_GRAY}, inherited [10] & $0.80$, $0.30$, $[0.62, 1.50]$, $0.45$; min samples $8$, two-tol $0.42$, sig $[0.3, 3.0]$ \\
+Mod. 2: Safeguards & Holiday risk, $L_{\text{hol}}$, Day-1 floor, cold/warm release & $10^{-3}$, $[6, 36]$ steps, $0.7\,V$, $-5.0\text{ K} / +10.0\text{ K}$ \\
+Mod. 3: Recovery & Lookahead (ext. if gap $>10\text{ K}$), fallback, $T_{\text{oat}}$ guard & $3.5\text{ h}$ ($4.5\text{ h}$), gap $\le 0.25\text{ K}$ or $T_{\text{oat},t} \ge 288.15\text{ K}$, $-0.5\text{ K}$ \\
+Mod. 3: Rollout & Leads $\times$ modes, \texttt{mid\_cap}, $W$, $C_0$, stagger & $\le 6 \times 3$, $800\text{ Pa}$, $24$ steps, $30{,}000\text{ W/K}$, $(t \bmod \max(K, 6)) = k - 1$ \\
+Physics Hygiene & Electric weight, evening trim, night-flush guards & $2.20$, $5\text{ min}$ pre-close, $T_{\text{oat},t}<304\text{ K}$ / $\bar{T}_{\mathcal{G}_k}-T_{\text{oat},t}>3.22\text{ K}$ / $\min\hat{T}>T^{\text{lo}}+0.5\text{ K}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Automated Unit-Test and Invariant Verification}
+All algorithmic invariants are verified by two pure-NumPy pytest suites. First, \texttt{tests/test\_pillars\_v2.py} runs $12$ unit tests covering $j = 1$ bit-exact parity with [10], BMA scale invariance, zero cross-term blending, area-scaled priors, NaN zone isolation, shadow isolation, and the $+0.01\text{ Pa}$ null wrapper. Second, \texttt{tests/test\_direction\_b.py} runs $9$ invariant tests covering 200-step SHA-256 OFF parity, 500-step zero idle-night drift with strict RLS PSD, and 100-step daytime $h_t$ freezing. It also verifies ACI scope isolation, shadow invariance to $< 10^{-14}$, capacity-saturation preheat checks, exact hygiene airflow logging, and lightweight synthetic NumPy 120-zone / 8-AHU latency ($\le 5\text{ ms}$ average, $\le 10\text{ ms}$ peak).
+
+\subsection{Nine-Checkpoint Leaderboard Rank Alignment}
+\begin{table}[t]
+\centering
+\caption{Monotonic alignment between the six-scenario development suite and Round 2 public leaderboard across all nine verified checkpoints (eight strict orderings plus one five-decimal tie).}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.95in} r r >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Checkpoint} & \textbf{Dev Suite ($\downarrow$)} & \textbf{Public LB ($\downarrow$)} & \textbf{Notes} \\
+\midrule
+Starter-kit PI [2, 3] & 0.11658 & 0.07414 & Official challenge baseline \\
+\texttt{v6} + evolution strategies residual (\texttt{V16}) & 0.01591 & 0.00998 & Overfits training subset; detailed in Appendix B \\
+Causal adaptive physics (\texttt{v6}) [11] & 0.01585 & 0.00994 & Linear-regression RLS baseline \\
+\texttt{v6} + evening trim, night flush \& occ. (\texttt{V27a}) & 0.01564 & 0.00975 & Best linear-regression submission \\
+Base controller [10] & 0.01555 & 0.00953 & One-state heat-balance baseline \\
+Early BMA + shadow (no gating/ACI) & 0.01553 & 0.00953 & Ties base at 5 decimals; $-0.77\%$ OOD-12 \\
+Offline CMA-ES baseline [12] & 0.01543 & 0.00946 & 23 tuned constants; $+0.49\%$ OOD-12 \\
+Modules 1+2 + Hygiene (ours) & 0.01530 & 0.00941 & Zero offline tuning; $-1.97\%$ OOD-12 \\
+\midrule
+\textbf{Full Controller (Modules 1--3 + Hygiene)} & \textbf{0.01509} & \textbf{0.00920} & \textbf{Zero offline tuning; $-5.50\%$ OOD-12} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Complete Per-Building Results and Cryptographic Manifests}
+\begin{table}[!htbp]
+\centering
+\caption{Complete OOD-12 manifest ($V / K$, YAML SHA-256 prefix) and 30-day mean losses ($\downarrow$) across ten arms; bold values mark the lowest loss per row. Arms: \texttt{Stat50} (50/50 blend), \texttt{AreaPr} (area-prior blend), \texttt{Early} (early BMA + shadow), \texttt{Mod.1+2} (no Hygiene), \texttt{+Hyg.} (Mod. 1+2 + Hygiene), \texttt{+Mod.3} (adds Module 3, shadow $0.50$), and \texttt{Full} ($\alpha_{\text{hp}} = 0.80$; mean $6.44\text{ ms/step}$, max peak $53.94\text{ ms}$ on \texttt{0703/minneapolis\_1}). W/T/L uses a $0.01\%$ tie band.}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccrrrrrrrrrrr}
+\toprule
+\textbf{Building / Climate} & \textbf{$V/K$} & \textbf{SHA-256} & \textbf{Base} & \textbf{$A_0$} & \textbf{CMA-ES} & \textbf{Stat50} & \textbf{AreaPr} & \textbf{Early} & \textbf{Mod.1+2} & \textbf{+Hyg.} & \textbf{+Mod.3} & \textbf{Full} & \textbf{$\Delta$Full} \\
+\midrule
+\texttt{0702/fairbanks\_1} & 22/5 & \texttt{f8a47e02} & 0.05427 & 0.05427 & 0.05505 & 0.05465 & 0.05442 & 0.05438 & 0.05416 & 0.05416 & \textbf{0.04779} & 0.04785 & $-11.83\%$ \\
+\texttt{0703/minneapolis\_1} & 38/4 & \texttt{87563693} & 0.03256 & 0.03256 & 0.03229 & 0.03229 & 0.03240 & 0.03230 & 0.03208 & 0.03196 & 0.03135 & \textbf{0.03120} & $-4.17\%$ \\
+\texttt{0705/denver\_2} & 60/7 & \texttt{fc073e4a} & 0.01339 & 0.01339 & 0.01258 & 0.01318 & 0.01329 & 0.01321 & 0.01301 & 0.01301 & 0.01223 & \textbf{0.01218} & $-9.05\%$ \\
+\texttt{0706/atlanta\_2} & 64/7 & \texttt{f15337d2} & 0.00624 & 0.00624 & 0.00622 & 0.00624 & 0.00624 & 0.00623 & 0.00619 & 0.00547 & 0.00544 & \textbf{0.00536} & $-14.14\%$ \\
+\texttt{0707/phoenix\_5} & 42/5 & \texttt{fee02975} & 0.03411 & 0.03411 & 0.03596 & 0.03432 & 0.03421 & 0.03457 & 0.03463 & 0.03404 & 0.03400 & \textbf{0.03384} & $-0.80\%$ \\
+\texttt{0715/singapore\_7} & 31/5 & \texttt{86dc0022} & 0.01122 & 0.01115 & 0.01116 & 0.01114 & 0.01119 & 0.01115 & 0.01110 & 0.01088 & 0.01088 & \textbf{0.01082} & $-3.55\%$ \\
+\texttt{0716/fairbanks\_1} & 60/6 & \texttt{d1e1076b} & 0.08115 & 0.08115 & 0.08063 & 0.08113 & 0.08110 & 0.08110 & 0.08060 & 0.08053 & \textbf{0.07908} & 0.07919 & $-2.41\%$ \\
+\texttt{0717/minneapolis\_1} & 30/4 & \texttt{b55fdf6a} & 0.04039 & 0.04075 & 0.04070 & 0.03842 & 0.03940 & 0.03805 & 0.03826 & 0.03784 & 0.03755 & \textbf{0.03687} & $-8.70\%$ \\
+\texttt{0719/denver\_2} & 51/7 & \texttt{be1bdde5} & 0.00371 & 0.00371 & 0.00365 & 0.00369 & 0.00369 & 0.00369 & 0.00362 & 0.00361 & 0.00356 & \textbf{0.00354} & $-4.54\%$ \\
+\texttt{0722/atlanta\_2} & 33/4 & \texttt{a86a8a31} & 0.00899 & 0.00899 & 0.00873 & 0.00895 & 0.00897 & 0.00895 & 0.00881 & 0.00873 & 0.00845 & \textbf{0.00840} & $-6.54\%$ \\
+\texttt{0723/phoenix\_5} & 64/7 & \texttt{23bb6cea} & 0.01486 & 0.01486 & 0.01509 & 0.01483 & 0.01485 & 0.01478 & 0.01470 & 0.01457 & 0.01458 & \textbf{0.01448} & $-2.59\%$ \\
+\texttt{0724/singapore\_7} & 37/5 & \texttt{43593c30} & 0.01351 & 0.01351 & 0.01387 & 0.01352 & 0.01351 & 0.01357 & 0.01349 & 0.01339 & 0.01340 & \textbf{0.01338} & $-0.95\%$ \\
+\midrule
+\textbf{Mean (12 bldgs)} & -- & -- & 0.02620 & 0.02622 & 0.02633 & 0.02603 & 0.02611 & 0.02600 & 0.02589 & 0.02568 & 0.02486 & \textbf{0.02476} & \textbf{$-5.50\%$} \\
+\textbf{W/T/L vs. Base} & -- & -- & 0/12/0 & 1/9/2 & 7/0/5 & 8/1/3 & 9/1/2 & 9/0/3 & 11/0/1 & 12/0/0 & 12/0/0 & \textbf{12/0/0} & $p_{\text{sign}}=0.0005$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{table}[t]
+\centering
+\caption{Complete Stress-6 manifest ($V / K$, scale bucket, SHA-256), 30-day losses ($\downarrow$; bold marks lowest loss per row), false-positive over total released zone-steps (FP/Tot), and peak per-step latency. The summary row shows mean loss, summed FP/Tot, and maximum peak latency across all six buildings.}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccrrrrcr}
+\toprule
+\textbf{Building / Climate} & \textbf{Bucket} & \textbf{$V/K$} & \textbf{SHA-256} & \textbf{Base} & \textbf{CMA-ES ($\Delta\%$)} & \textbf{Mod.1+2+Hyg.} & \textbf{Full ($\Delta\%$)} & \textbf{Full FP/Tot} & \textbf{Peak ms} \\
+\midrule
+\texttt{0814/fairbanks\_1} & small & 25/4 & \texttt{f6829887} & 0.02429 & 0.02355 ($-3.06\%$) & 0.02350 & \textbf{0.02305 ($-5.11\%$)} & 53 / 2,490 & 62.36 \\
+\texttt{0818/minneapolis\_1} & large & 65/7 & \texttt{14bdb34b} & 0.02346 & 0.02324 ($-0.94\%$) & 0.02230 & \textbf{0.02193 ($-6.53\%$)} & 13 / 2,987 & 90.53 \\
+\texttt{0815/denver\_2} & small & 21/7 & \texttt{933a75ad} & 0.00667 & 0.00751 ($+12.52\%$) & 0.00655 & \textbf{0.00633 ($-5.15\%$)} & 0 / 4,231 & 54.21 \\
+\texttt{0819/atlanta\_2} & large & 65/7 & \texttt{e9ba31f7} & 0.00305 & 0.00302 ($-0.95\%$) & 0.00277 & \textbf{0.00268 ($-12.36\%$)} & 0 / 18,624 & 75.05 \\
+\texttt{0816/phoenix\_5} & small & 23/5 & \texttt{78fce602} & \textbf{0.02411} & 0.02613 ($+8.36\%$) & 0.02439 & 0.02488 ($+3.20\%$) & 46 / 896 & 23.23 \\
+\texttt{0820/singapore\_7} & large & 78/8 & \texttt{85dd0794} & 0.01302 & 0.01300 ($-0.19\%$) & \textbf{0.01290} & 0.01294 ($-0.60\%$) & 54 / 2,568 & 38.16 \\
+\midrule
+\textbf{Mean / Sum / Max} & -- & -- & -- & 0.01577 & 0.01607 ($+1.94\%$) & 0.01540 & \textbf{0.01530 ($-2.96\%$)} & 166 / 31,796 & 90.53 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{table}[!htbp]
+\centering
+\caption{Development suite ($n = 6$) and Fairbanks diagnostic (\texttt{0502}) per-scenario losses ($\downarrow$); bold marks the lowest Track 1 loss per row. Track 1 allows free-float unoccupied nights; Track 2 enforces a $277.15\text{ K}$ unoccupied setpoint floor. As in Table C3, \texttt{+Mod.3} uses canonical shadow rate $0.50$, while \texttt{Full} activates $\alpha_{\text{hp}} = 0.80$.}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Scenario} & \textbf{Base [10]} & \textbf{Mod.1+2+Hyg.} & \textbf{+Mod.3 ($C_0=30\text{k}$)} & \textbf{Full (Track 1)} & \textbf{Full Track 2 ($277.15\text{ K}$)} \\
+\midrule
+\texttt{building\_train\_1/fairbanks\_1} & 0.04241 & 0.04180 & \textbf{0.04105} & 0.04111 ($-3.07\%$) & 0.04245 ($+0.10\%$) \\
+\texttt{building\_train\_4/denver\_2} & 0.00464 & 0.00455 & 0.00442 & \textbf{0.00438 ($-5.55\%$)} & 0.00440 ($-5.01\%$) \\
+\texttt{building\_train\_1/atlanta\_2} & 0.00270 & 0.00257 & 0.00256 & \textbf{0.00252 ($-6.56\%$)} & 0.00252 ($-6.56\%$) \\
+\texttt{building\_train\_1/phoenix\_5} & 0.01411 & 0.01394 & 0.01393 & \textbf{0.01389 ($-1.55\%$)} & 0.01389 ($-1.55\%$) \\
+\texttt{building\_train\_8/singapore\_7} & 0.00518 & 0.00509 & 0.00509 & \textbf{0.00508 ($-1.90\%$)} & 0.00508 ($-1.90\%$) \\
+\texttt{building\_train\_1/minneapolis\_1} & 0.02424 & 0.02384 & \textbf{0.02353} & 0.02355 ($-2.83\%$) & 0.02407 ($-0.70\%$) \\
+\midrule
+\textbf{Dev-6 Mean} & 0.01555 & 0.01530 & 0.01510 & \textbf{0.01509 ($-2.94\%$)} & \textbf{0.01540 ($-0.92\%$)} \\
+\texttt{building\_0502/fairbanks\_1} (diag.) & 0.05551 & 0.05509 & \textbf{0.05420} & 0.05430 ($-2.19\%$) & 0.05688 ($+2.46\%$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{table}[t]
+\centering
+\caption{Complete 8-row multi-seed occupancy coupling matrix ($3$ scenarios $\times 3$ seeds, $n = 9$), complementing Table 3 of the main paper. Precision reports true-positive over total released zone-steps (TP/Tot), and SNR denotes residual signal-to-noise ratio.}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrcccc}
+\toprule
+\textbf{Control $\to$ Detector} & \textbf{Score} & \textbf{$\Delta\%$ vs. Base} & \textbf{W/T/L ($p_{\text{sign}}$)} & \textbf{Precision (TP / Tot)} & \textbf{Recall} & \textbf{SNR} \\
+\midrule
+$j = 1 \to j = 1$ (base [10]) & 0.01738 & $+0.00\%$ & 0/9/0 (1.0000) & 100.00\% (76,239 / 76,239) & 26.7\% & 14.24 \\
+$j = 2 \to j = 2$ (coupled) & 0.01743 & $+0.28\%$ & 0/0/9 (0.0039) & 99.59\% (31,923 / 32,056) & 11.2\% & 6.60 \\
+$\text{BMA} \to j = 2$ (coupled) & 0.01740 & $+0.11\%$ & 1/1/7 (0.0703) & 99.55\% (32,272 / 32,419) & 11.3\% & 6.56 \\
+$\text{BMA} \to \text{BMA}$ (coupled) & 0.01738 & $0.00\%$ & 4/0/5 (1.0000) & 99.90\% (62,934 / 62,998) & 22.0\% & 10.89 \\
+Early BMA $\to$ shadow & 0.01740 & $+0.08\%$ & 2/0/7 (0.1797) & 99.67\% (74,789 / 75,039) & 26.2\% & 16.04 \\
+Gated BMA $\to$ shadow & 0.01728 & $-0.59\%$ & 6/1/2 (0.2891) & 99.84\% (84,858 / 84,992) & 29.8\% & 18.30 \\
+Mod. 1+2 + Hygiene $\to$ shadow & 0.01713 & $-1.44\%$ & 9/0/0 (0.0039) & 99.94\% (79,496 / 79,546) & 28.6\% & 16.15 \\
+\midrule
+\textbf{Full $\to$ high-pass shadow ($\alpha_{\text{hp}} = 0.80$)} & \textbf{0.01683} & \textbf{$-3.19\%$} & \textbf{9/0/0 (0.0039)} & \textbf{99.94\% (111,847 / 111,912)} & \textbf{40.2\%} & \textbf{21.97} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\FloatBarrier
+
+On the unseen three-seed Minneapolis building (\texttt{building\_0604/minneapolis\_1}, $n = 3$), coupled $\text{BMA} \to \text{BMA}$ drops to $80.4\%$ precision ($0.01737$). Decoupling to the shadow observer eliminates false alarms ($0$ FP) and lowers loss by $-0.16\%$ ($0.01734$). On the earlier 11-arm observer and ridge ladder (\texttt{NB5a}, $n = 6$), reducing un-gated ridge from $0.0010$ ($-0.10\%$) to $0.0003$ improved development loss to $-0.43\%$ ($5/0/1$, RMSE $0.0234\text{ K}$). That beat static 50/50 ($-0.25\%$), static area-prior ($-0.27\%$), and hard size-switching ($-0.23\%$) before Joseph gating removed overnight shrinkage drift completely.
+
+\emph{Baseline transparency note:} An early exploratory notebook (\texttt{NB4}) accidentally evaluated the base arm with occupancy sensing disabled ($0.015597$). All development-suite numbers in this paper and Tables C2--C6 use exclusively the corrected, fair baseline (\texttt{occ=True}, $0.015545$) verified directly from raw episode logs.
+
+\end{document}

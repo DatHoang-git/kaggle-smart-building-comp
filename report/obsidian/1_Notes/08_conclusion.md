@@ -10,8 +10,8 @@ tags:
   - smart_buildings
 ---
 
-## 8. Conclusion
+### 7.3 Conclusion
 
-We presented a zero-shot commercial HVAC controller combining three online modules and a separate physics hygiene layer without offline black-box tuning. Excitation-gated two-state Bayesian model averaging with asymmetric conformal margins addresses scale bias-variance, overnight drift, and heavy-tailed risk. An isolated high-pass shadow observer prevents state absorption during departure detection, while tank-aware rollout scheduling coordinates morning recovery under stochastic arrivals.
+We extended online heat-balance HVAC control [10] with three lightweight online adaptation modules and a separately evaluated physics hygiene layer, without offline black-box tuning. Our findings highlight three general design principles for zero-shot physical control under partial observability. First, combining simple and excitation-gated richer thermal models with asymmetric quantile safety bounds resolves the room-size bias-variance trade-off without overnight parameter drift. Second, separating fast disturbance sensing from adaptive state estimation prevents state absorption during rare event detection. Third, explicit plant-inertia and arrival-risk rollouts avoid the saturation traps of myopic preheating rules.
 
-This unified design lowers Round 2 public leaderboard loss to $0.00920$ and improves all twelve unseen OOD-12 buildings by $-5.50\%$. More broadly, our results show that offline constant tuning can gain on public leaderboards while regressing on unseen buildings. Rigorous held-out testing across scales, occupancy seeds, and a measured switching-noise floor is therefore essential. Appendix C provides complete hyperparameters, building hashes, and per-building logs for reproducibility.
+Relative to base [10], our full controller cuts Round 2 public leaderboard loss from $0.00953$ to $0.00920$ ($-3.46\%$) and improves all 12 unseen OOD-12 buildings ($-5.50\%$ aggregate). More broadly, our evaluation shows that offline constant tuning can gain on a public leaderboard while regressing on unseen buildings. Rigorous held-out testing across building scales and occupancy seeds, calibrated against a measured switching-noise floor, is therefore essential. Appendix C provides complete hyperparameters, building hashes, and per-building results for reproducibility.

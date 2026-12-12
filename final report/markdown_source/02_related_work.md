@@ -1,0 +1,21 @@
+---
+created: 2026-12-10
+subject:
+  - "[[Class. Học máy + Machine learning|ML]]"
+project:
+  - "[[Kaggle Contest - Smart Buildings Competition]]"
+status: draft
+tags:
+  - report
+  - smart_buildings
+---
+
+## 2. Related Work
+
+**Rule-based and model predictive control.** Conventional commercial buildings rely on rule-based controllers, including proportional-integral (PI) loops, fixed operating timetables, and heuristic optimal-start preheating curves [4]. These rules require no training and negligible compute. However, reacting only to current readings and static schedules ignores slow structural heat storage, varying central boiler and hot-water tank lag, and afternoon room departures. Model predictive control (MPC) plans actions over future steps using a building thermal model [8], and hybrid RL-MPC pairs reinforcement learning (RL) with MPC to refine trajectories [13]. Both approaches handle coupled thermal lags, yet calibrating accurate multi-zone models remains the main deployment bottleneck [8, 13]. Under zero-shot transfer without site calibration, approximate model errors compound over long horizons, hurting large slow zones most severely, while optimizing discrete switches and continuous setpoints incurs heavy CPU cost [8, 14].
+
+**Reinforcement learning and offline parameter tuning.** Deep RL learns control policies from simulated building interaction [5], while residual RL adds a neural correction over a simple baseline [6]. Both learn flexible nonlinear policies, yet simulation-trained RL requires heavy CPU rollouts and struggles to transfer across unseen building layouts and climates [5, 6]. Jeen et al. [1] combine online system identification with model-based RL for zero-shot control, avoiding offline pretraining but scaling poorly across dozens of coupled zones and hybrid actuators. A lighter alternative keeps a fixed physical controller and tunes its scalar constants offline via Covariance Matrix Adaptation Evolution Strategy (CMA-ES) [7], switching constant sets by weather regime [12]. Offline-tuned controllers [12] run fast at test time. However, because their constants are fitted on a fixed training pool and frozen at deployment, they remain vulnerable to distribution shift. They can over-tighten comfort buffers or preheating schedules on unseen buildings.
+
+**Online grey-box identification, uncertainty calibration, and physics inversion.** Grey-box thermal models pair compact heat-balance equations with parameters estimated online from live sensors [15, 16]. One-state models track zone air temperature alone, whereas two-state models add a hidden structural mass temperature estimated via Kalman filtering [17]. Online Bayesian model averaging weights competing predictors by recent prequential forecast error [18, 19], and adaptive conformal inference updates miscoverage thresholds online for distribution-free intervals under shift [21]. Together, these tools adapt quickly without site pretraining. Still, unguarded online parameter estimation [16] drifts during idle overnight periods, and standard symmetric conformal intervals do not separate one-sided cold and hot comfort risk or ignore unoccupied nights. On this benchmark, Shieh and Fu [9] replaced floor-plan priors with online identification, while open-source controllers pair online estimation with closed-form one-step physics inversion for fast CPU control [10, 11]. Our work builds directly on the heat-balance controller of [10], inheriting its area-initialized one-state zone model, residual-based departure attribution rule, and closed-form per-AHU dispatcher.
+
+**Research gaps.** Existing online physics-inversion controllers [9, 10, 11] still leave three specific gaps. First, a single fixed zone model forces a bias-variance trade-off across room sizes, whereas un-gated two-state estimation [16, 17] invites overnight drift. Heuristic symmetric margins also under-cover heavy-tailed comfort errors. Second, sharing a fast-adapting estimator between control and departure sensing on [10] causes residual masking [20] (*state absorption*) as body-heat drops enter the latent state. Third, the day-to-day linear morning preheating rule of [10] ignores central boiler warm-up lag and uncertain occupant arrivals. Next, we formalize the environment and objective before presenting our three online modules in Section 4.
