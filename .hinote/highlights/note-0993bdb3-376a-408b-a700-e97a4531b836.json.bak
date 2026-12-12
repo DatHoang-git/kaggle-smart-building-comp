@@ -1,0 +1,31 @@
+{
+  "version": "2.0",
+  "lastModified": 1797083861868,
+  "highlights": {
+    "highlight-6afe0db1-6258-4707-b23f-a30cde44612d": {
+      "text": "OOD buildings",
+      "position": 1209,
+      "created": 1797083836328,
+      "updated": 1797083861868,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "** | **0.01509** | **0.02476** | **0.01530** | CMA-ES improves seven of twelve",
+      "contextAfter": ". Averaging individual percentage changes gives a 0.07% improvement. The benchma",
+      "textFingerprint": "OOD buildings",
+      "comments": [
+        {
+          "id": "comment-1797083836328-urnj8avzd",
+          "content": "Đấy như tôi đã nói ở phần experiment result là ở đấy nó không định nghĩa rõ ràng cái ô debuildings với stress 6 này nó được xây dựng như thế nào, nó là từ đâu ra. Xong môi trường dev là môi trường gì? Trên dev là môi trường gì? Full là cái gì? Rất là khó hiểu.",
+          "created": 1797083836328,
+          "updated": 1797083836328
+        },
+        {
+          "id": "comment-1797083861868-sjnm2f8mg",
+          "content": "Cho nên là phải xem lại cái phần thiết kế thực nghiệm, viết lách cho chuẩn vào.",
+          "created": 1797083861868,
+          "updated": 1797083861868
+        }
+      ]
+    }
+  }
+}

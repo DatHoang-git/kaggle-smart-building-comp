@@ -1,0 +1,63 @@
+{
+  "version": "2.0",
+  "lastModified": 1797083633477,
+  "highlights": {
+    "highlight-50ff3a67-6802-4f98-8d7a-0b37151b9705": {
+      "text": "We developed the controller on six climate scenarios and used a separate Fairbanks building to diagnose heating saturation. We assessed transfer on two additional suites. OOD-12 contains two new buildings per climate. Stress-6 covers three compact and three large buildings. We used these evaluations to check candidate configurations before submission. Table 3 uses three development scenarios with three occupancy seeds each. We separately compared the two early model-averaging detectors on an additional Minneapolis building across three seeds.",
+      "position": 249,
+      "created": 1797083485564,
+      "updated": 1797083485564,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "eport - smart_buildings --- ## 5. Experimental Setup **Evaluation suites.**",
+      "contextAfter": "==**Controllers.** We compare [10], its weather-dependent CMA-ES variant [12]",
+      "textFingerprint": "We developed the controller on six climate scenarios and used a separate Fairbanks building to diagnose heating saturation. We assessed transfer on two additional suites. OOD-12 contains two new buildings per climate. Stress-6 covers three compact and three large buildings. We used these evaluations to check candidate configurations before submission. Table 3 uses three development scenarios with three occupancy seeds each. We separately compared the two early model-averaging detectors on an additional Minneapolis building across three seeds.",
+      "comments": [
+        {
+          "id": "comment-1797083485564-810vrnn4h",
+          "content": "Cái đoạn này phải nói rõ là cái nguồn tạo ra cái evaluation suite này là như thế nào. Cái này là phần quan trọng cho nên là phải nói kỹ cái đoạn đấy. Dùng ở đâu, trích dẫn nguồn đi như thế nào, xong rồi mô tả cái evaluation suite này như thế nào. Như thế này là quá là bề mặt rồi.",
+          "created": 1797083485564,
+          "updated": 1797083485564
+        }
+      ]
+    },
+    "highlight-16813317-72dc-412b-911e-e0964fe4622c": {
+      "text": "**Controllers.** We compare [10], its weather-dependent CMA-ES variant [12] and our extensions under the same overnight drift policy. Early BMA combines the two predictors without channel gating or directional margins. The intermediate controller includes C1, C2 at a shadow update rate of 0.50 and the engineering adjustments. The full controller adds C3 and raises the rate to 0.80.",
+      "position": 803,
+      "created": 1797083593517,
+      "updated": 1797083593517,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "veraging detectors on an additional Minneapolis building across three seeds.==",
+      "contextAfter": "**Metrics.** We compare mean loss with [10] unless stated otherwise. Table 2 m",
+      "textFingerprint": "**Controllers.** We compare [10], its weather-dependent CMA-ES variant [12] and our extensions under the same overnight drift policy. Early BMA combines the two predictors without channel gating or directional margins. The intermediate controller includes C1, C2 at a shadow update rate of 0.50 and the engineering adjustments. The full controller adds C3 and raises the rate to 0.80.",
+      "comments": [
+        {
+          "id": "comment-1797083593516-kewj06ost",
+          "content": "Cái này là sao vậy trời? Ok, đọc đoạn đầu tôi hiểu là bạn muốn so sánh và đánh giá với những thằng nào. Nhưng mà cái đấy có thể để ở dưới phần bảng result mà. Kiểu chúng tôi so sánh những đội này đội này đội này. Cái đoạn này cảm giác như kiểu là nó bị cố tình chặt câu nó nhỏ ra xong các câu này nó mang rất là rời rạc ấy. Hoặc là tôi sai. Thực sự nó rất là rời rạc. Nó không cảm giác mang tính liệt kê, không có cái mạch gì ở đây cả.",
+          "created": 1797083593516,
+          "updated": 1797083593516
+        }
+      ]
+    },
+    "highlight-11db1fc7-5281-4858-b4c8-76922c5aaf53": {
+      "text": "fraction",
+      "position": 1602,
+      "created": 1797083633477,
+      "updated": 1797083633477,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "is the fraction of released zone-steps that are empty. Afternoon recall is the",
+      "contextAfter": "of empty zone-steps released from 13:00 onward during scheduled hours while som",
+      "textFingerprint": "fraction",
+      "comments": [
+        {
+          "id": "comment-1797083633476-vrg9ceixg",
+          "content": "Dùng từ này rất khó hiểu nhé.",
+          "created": 1797083633476,
+          "updated": 1797083633476
+        }
+      ]
+    }
+  }
+}

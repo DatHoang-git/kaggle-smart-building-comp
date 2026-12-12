@@ -1,0 +1,25 @@
+[{"stream_name":"stderr","time":12.712373145,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.712484588,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.712492255,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.712496734,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.609829783,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.609914543,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.609925133,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.609930012,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.813032707,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":16.813094105,"data":"OUT_DIR=/kaggle/working/sub_dirb_v4_combo_out\n"}
+,{"stream_name":"stdout","time":16.917773639,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy into /kaggle/working/sub_dirb_v4_combo_out/src\n"}
+,{"stream_name":"stdout","time":38.434997345,"data":"[SMOKE OK] 5 steps completed cleanly | guarded_steps=0 | slow_rate=0.9 | c0=30000.0\n"}
+,{"stream_name":"stdout","time":38.455052556,"data":"[INFER] Starting SmartBuildingsInferenceServer (DirectionBPolicy v4 combo) with {'observer_mode': 'bma_2state', 'legacy_v1': False, 'occ_enabled': True, 'occ_innov_source': 'm2_slow', 'standby_floor_k': None, 'l1_joseph_enabled': True, 'lag_heat_enabled': False, 'aci_margin_enabled': True, 'binomial_holiday_enabled': True, 'occ_release_cold_k': 5.0, 'occ_slow_disturbance_rate': 0.9, 'late_start_v2_enabled': True, 'c0_comf_w_per_k': 30000.0, 'electric_weight_override': 2.2, 'evening_trim_enabled': True, 'night_flush_enabled': True, 'cooling_trim_steps': 3, 'hot_water_oar_enabled': True}\n"}
+,{"stream_name":"stdout","time":867.486067831,"data":"Episode finished! Total reward: {'agent_0': -21.609563246471225}\n"}
+,{"stream_name":"stdout","time":867.486262399,"data":"[gateway] building_train_1/atlanta_2: mean reward=-0.0025 over 8641 steps in 827s\n"}
+,{"stream_name":"stdout","time":867.717743783,"data":"[gateway] mean scenario reward total, for logs only: -0.0025\n"}
+,{"stream_name":"stderr","time":874.578502243,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":874.578563571,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":874.798586169,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":874.798624885,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":875.845298101,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":875.942946556,"data":"[NbConvertApp] Writing 186662 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":879.445666237,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":880.170936082,"data":"[NbConvertApp] Writing 625178 bytes to __results__.html\n"}
+]

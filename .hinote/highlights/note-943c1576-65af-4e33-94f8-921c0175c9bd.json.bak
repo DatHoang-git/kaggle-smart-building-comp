@@ -1,0 +1,107 @@
+{
+  "version": "2.0",
+  "lastModified": 1797061964128,
+  "highlights": {
+    "highlight-7280b125-7202-46fd-a5f6-65ed20918da7": {
+      "text": "on twelve additional buildings",
+      "position": 3040,
+      "created": 1797061735523,
+      "updated": 1797061735523,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "arrivals. ==The full controller== reduces mean loss relative to [10] by 5.50%",
+      "contextAfter": "and 2.96% on six buildings of extreme size. The largest step in the cumulative",
+      "textFingerprint": "on twelve additional buildings",
+      "comments": [
+        {
+          "id": "comment-1797061735523-6v541fjux",
+          "content": "Cái phần này nó bị out of context này, chả ai biết là 12 cái tòa nhà này ở đâu cả, tự nhiên bạn cho vào là rất khó hiểu.",
+          "created": 1797061735523,
+          "updated": 1797061735523
+        }
+      ]
+    },
+    "highlight-cd017444-af0a-47fd-9461-0bed2d3c490d": {
+      "text": "The full controller",
+      "position": 2972,
+      "created": 1797061774124,
+      "updated": 1797061808292,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "ated thermal storage, boiler warm-up and the probability of occupant arrivals.",
+      "contextAfter": "reduces mean loss relative to [10] by 5.50% ==on twelve additional buildings==",
+      "textFingerprint": "The full controller",
+      "comments": [
+        {
+          "id": "comment-1797061774123-0rk3hbc4x",
+          "content": "The full controller sao? Là mô hình của chúng tôi chứ, phải là our controller, our innovative hay là cái mô hình được cải tiến của chúng tôi chứ.",
+          "created": 1797061774123,
+          "updated": 1797061774123
+        },
+        {
+          "id": "comment-1797061808292-9b0rbcmex",
+          "content": "Ngoài ra, không biết có nên để cái điểm số ở đây không? Hoặc là nói qua về hơn là bao nhiêu phần trăm trên tập nào, nói qua một tí thôi, một hai câu ngắn gọn thôi.",
+          "created": 1797061808292,
+          "updated": 1797061808292
+        }
+      ]
+    },
+    "highlight-c5798a71-1a1a-44ba-b729-5b2b47860f4b": {
+      "text": "equipment settings",
+      "position": 1266,
+      "created": 1797061833885,
+      "updated": 1797061833885,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "r of [10] estimates each room's thermal response online and solves directly for",
+      "contextAfter": ". This makes it practical to evaluate many rooms under a shared CPU budget. One",
+      "textFingerprint": "equipment settings",
+      "comments": [
+        {
+          "id": "comment-1797061833885-kweu7dhdg",
+          "content": "Cái equipment setting ở đây là sao nhỉ?",
+          "created": 1797061833885,
+          "updated": 1797061833885
+        }
+      ]
+    },
+    "highlight-b20cd389-8f79-4226-9fac-be7b0ae25b16": {
+      "text": "a set by weather regime",
+      "position": 1430,
+      "created": 1797061862669,
+      "updated": 1797061862669,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "d CPU budget. One way to improve it is to tune its constants offline and select",
+      "contextAfter": "[12]. We ask how much further the controller can adapt by using evidence from t",
+      "textFingerprint": "a set by weather regime",
+      "comments": [
+        {
+          "id": "comment-1797061862669-czwt9navm",
+          "content": "\"A set by weather regime\" là sao?",
+          "created": 1797061862669,
+          "updated": 1797061862669
+        }
+      ]
+    },
+    "highlight-20c862dd-e182-44c4-a2d7-c140b4108e4e": {
+      "text": "thermal storage",
+      "position": 1691,
+      "created": 1797061933735,
+      "updated": 1797061933735,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "decisions. A room's recent response to heating can reveal whether a model with",
+      "contextAfter": "is useful. Yet a predictor that quickly explains unexpected cooling can also ob",
+      "textFingerprint": "thermal storage",
+      "comments": [
+        {
+          "id": "comment-1797061933734-z9j2bm4rr",
+          "content": "Thermal storage là sao nhỉ? Nếu mà dùng thermal storage ở đây thì cũng được thôi nhưng mà a model with a thermal storage là sao? Tôi không hiểu lắm. Bạn xem lại cái cái C1 đi.",
+          "created": 1797061933734,
+          "updated": 1797061933734
+        }
+      ]
+    }
+  }
+}

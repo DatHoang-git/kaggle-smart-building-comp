@@ -1,0 +1,12 @@
+{
+  "version": "2.0",
+  "mapping": {
+    "final report/markdown_source/01_introduction.md": "note-943c1576-65af-4e33-94f8-921c0175c9bd.json",
+    "final report/markdown_source/02_related_work.md": "note-f480e629-8e56-4d7c-bec8-f58665591f15.json",
+    "final report/markdown_source/03_problem_formulation.md": "note-695f78df-ef45-40cf-a668-5d67ff5f015f.json",
+    "final report/markdown_source/04_method.md": "note-236033e0-0f00-4837-b04e-3add01381391.json",
+    "final report/markdown_source/05_experimental_setup.md": "note-88a21e59-2932-4e3a-8ad0-2eacd8569cec.json",
+    "final report/markdown_source/06_results.md": "note-0993bdb3-376a-408b-a700-e97a4531b836.json"
+  },
+  "lastUpdated": 1797083836330
+}

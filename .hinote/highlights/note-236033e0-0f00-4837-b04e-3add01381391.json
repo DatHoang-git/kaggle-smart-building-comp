@@ -1,0 +1,44 @@
+{
+  "version": "2.0",
+  "lastModified": 1797085222967,
+  "highlights": {
+    "highlight-506eec6d-8f56-402c-9fb6-e31a7bd1214f": {
+      "text": "To distinguish heat delivered by equipment from heat exchanged with the walls, we fit the observed temperature change. Clearing the denominator in Eq. (3) makes that change linear in the unknown coefficients (Appendix B.1). Its five coefficients capture equipment response, outdoor and wall coupling, and constant and scheduled loads. Recursive least squares (RLS) [16] updates these coefficients after each measurement without storing the full temperature history.",
+      "position": 3911,
+      "created": 1797081351815,
+      "updated": 1797081351815,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "ed load and a rapidly updated bias. **Learning only from informative inputs.**",
+      "contextAfter": "==At night the intercept remains active even when airflow and reheat vanish. R",
+      "textFingerprint": "To distinguish heat delivered by equipment from heat exchanged with the walls, we fit the observed temperature change. Clearing the denominator in Eq. (3) makes that change linear in the unknown coefficients (Appendix B.1). Its five coefficients capture equipment response, outdoor and wall coupling, and constant and scheduled loads. Recursive least squares (RLS) [16] updates these coefficients after each measurement without storing the full temperature history.",
+      "comments": [
+        {
+          "id": "comment-1797081351815-k55gb7kmk",
+          "content": "Ở đây mới đề cập đến cái khái niệm RLS thôi nhưng mà không có tí gì mà nó backup cho cái việc sử dụng RLS để mong muốn là mô hình hóa cái gì. Nó thuần là liệt kê luôn ấy. Bạn hãy xem lại phần này.",
+          "created": 1797081351815,
+          "updated": 1797081351815
+        }
+      ]
+    },
+    "highlight-c56c6536-79dd-4684-ab9f-1424e2476906": {
+      "text": "Changes to dispatch could otherwise be mistaken for gains from better prediction. We therefore evaluate three operating rules together. We penalize electricity more heavily to discourage costly fan operation. Delayed commands would take effect after closing, so we stop one step earlier. After cooling-intensive days, we use cool outdoor air to remove residual heat.",
+      "position": 12968,
+      "created": 1797083374132,
+      "updated": 1797083374132,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "ns every five minutes. ### 4.5 ==Operating adjustments evaluated separately==",
+      "textFingerprint": "Changes to dispatch could otherwise be mistaken for gains from better prediction. We therefore evaluate three operating rules together. We penalize electricity more heavily to discourage costly fan operation. Delayed commands would take effect after closing, so we stop one step earlier. After cooling-intensive days, we use cool outdoor air to remove residual heat.",
+      "comments": [
+        {
+          "id": "comment-1797083374132-2wkx64n7v",
+          "content": "Bạn giải thích cho tôi cái phần này là như thế nào vậy? Cảm giác nó rất là trivial, nó rất là out of context luôn ấy. Nó không liên quan gì đến cái mạch cả.",
+          "created": 1797083374132,
+          "updated": 1797083374132
+        }
+      ],
+      "contextAfter": "==Table 2 adds these changes together before introducing morning scheduling.=="
+    }
+  }
+}

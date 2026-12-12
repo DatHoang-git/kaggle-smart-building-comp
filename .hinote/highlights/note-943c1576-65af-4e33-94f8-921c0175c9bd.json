@@ -1,0 +1,126 @@
+{
+  "version": "2.0",
+  "lastModified": 1797085222966,
+  "highlights": {
+    "highlight-7280b125-7202-46fd-a5f6-65ed20918da7": {
+      "text": "on twelve buildings generated with the challenge tools and evaluated under the same six weather traces used in development.",
+      "position": 3097,
+      "created": 1797061735523,
+      "updated": 1797061735523,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "al times.== ==Our controller== ==reduced mean loss by 5.50% relative to [10]==",
+      "contextAfter": "==The largest incremental gain came from choosing when to start heating.==",
+      "textFingerprint": "on twelve buildings generated with the challenge tools and evaluated under the same six weather traces used in development.",
+      "comments": [
+        {
+          "id": "comment-1797061735523-6v541fjux",
+          "content": "Cái phần này nó bị out of context này, chả ai biết là 12 cái tòa nhà này ở đâu cả, tự nhiên bạn cho vào là rất khó hiểu.",
+          "created": 1797061735523,
+          "updated": 1797061735523
+        }
+      ]
+    },
+    "highlight-cd017444-af0a-47fd-9461-0bed2d3c490d": {
+      "text": "Our controller",
+      "position": 3030,
+      "created": 1797061774124,
+      "updated": 1797061808292,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "es of heat stored in the structure, boiler warm-up and likely arrival times.==",
+      "contextAfter": "==reduced mean loss by 5.50% relative to [10]== ==on twelve buildings generated",
+      "textFingerprint": "Our controller",
+      "comments": [
+        {
+          "id": "comment-1797061774123-0rk3hbc4x",
+          "content": "The full controller sao? Là mô hình của chúng tôi chứ, phải là our controller, our innovative hay là cái mô hình được cải tiến của chúng tôi chứ.",
+          "created": 1797061774123,
+          "updated": 1797061774123
+        },
+        {
+          "id": "comment-1797061808292-9b0rbcmex",
+          "content": "Ngoài ra, không biết có nên để cái điểm số ở đây không? Hoặc là nói qua về hơn là bao nhiêu phần trăm trên tập nào, nói qua một tí thôi, một hai câu ngắn gọn thôi.",
+          "created": 1797061808292,
+          "updated": 1797061808292
+        }
+      ]
+    },
+    "highlight-c5798a71-1a1a-44ba-b729-5b2b47860f4b": {
+      "text": "the airflow and reheat power each room needs.",
+      "position": 1281,
+      "created": 1797061833885,
+      "updated": 1797061833885,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "how rooms respond to heating. Given a shared supply temperature, it computes==",
+      "contextAfter": "==A public variant [12] keeps this online estimator but== ==switches between tw",
+      "textFingerprint": "the airflow and reheat power each room needs.",
+      "comments": [
+        {
+          "id": "comment-1797061833885-kweu7dhdg",
+          "content": "Cái equipment setting ở đây là sao nhỉ?",
+          "created": 1797061833885,
+          "updated": 1797061833885
+        }
+      ]
+    },
+    "highlight-b20cd389-8f79-4226-9fac-be7b0ae25b16": {
+      "text": "switches between two sets of previously tuned constants according to outdoor temperature.",
+      "position": 1389,
+      "created": 1797061862669,
+      "updated": 1797061862669,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "er each room needs.== ==A public variant [12] keeps this online estimator but==",
+      "contextAfter": "==The same outdoor temperature, however, can call for different heating schedul",
+      "textFingerprint": "switches between two sets of previously tuned constants according to outdoor temperature.",
+      "comments": [
+        {
+          "id": "comment-1797061862669-czwt9navm",
+          "content": "\"A set by weather regime\" là sao?",
+          "created": 1797061862669,
+          "updated": 1797061862669
+        }
+      ]
+    },
+    "highlight-20c862dd-e182-44c4-a2d7-c140b4108e4e": {
+      "text": "how much heat the walls and floors will absorb.",
+      "position": 1673,
+      "created": 1797061933735,
+      "updated": 1797061933735,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "Figure 1 illustrates, predicting when a room will warm up requires estimating==",
+      "contextAfter": "==This creates a dilemma. Explaining unexpected cooling as heat loss to the wal",
+      "textFingerprint": "how much heat the walls and floors will absorb.",
+      "comments": [
+        {
+          "id": "comment-1797061933734-z9j2bm4rr",
+          "content": "Thermal storage là sao nhỉ? Nếu mà dùng thermal storage ở đây thì cũng được thôi nhưng mà a model with a thermal storage là sao? Tôi không hiểu lắm. Bạn xem lại cái cái C1 đi.",
+          "created": 1797061933734,
+          "updated": 1797061933734
+        }
+      ]
+    },
+    "highlight-957a2a09-9782-46bc-932e-dc9e8c5273fc": {
+      "text": "This creates a dilemma. Explaining unexpected cooling as heat loss to the walls can improve a prediction while masking a departure. Those explanations lead to opposite decisions. A cold wall calls for more heating, whereas an empty room can wait. For rooms that need heat, the controller must also start the boiler early enough to warm the water before people arrive.",
+      "position": 1725,
+      "created": 1797062009817,
+      "updated": 1797062009817,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "rm up requires estimating== ==how much heat the walls and floors will absorb.==",
+      "contextAfter": "![Zone modeling, departure detection and preheating decisions](assets/neurips2",
+      "textFingerprint": "This creates a dilemma. Explaining unexpected cooling as heat loss to the walls can improve a prediction while masking a departure. Those explanations lead to opposite decisions. A cold wall calls for more heating, whereas an empty room can wait. For rooms that need heat, the controller must also start the boiler early enough to warm the water before people arrive.",
+      "comments": [
+        {
+          "id": "comment-1797062009817-4vl2vxmam",
+          "content": "Cái đoạn này dù tôi biết nó nói về ba cái vấn đề đấy rồi nhưng mà cảm giác nó cứ bị rời rạc ý. Ý là không hẳn là rời rạc mà kiểu cái cách dùng từ nó chỉ kiểu mang tính liệt kê thôi, không nói lên được các vấn đề hiện tại là một model nó cần phải có những cái gì để xử lý những cái vấn đề gì, nghĩa là có những vấn đề gì và model phải xử lý những cái vấn đề gì, kiểu nêu ra vấn đề.",
+          "created": 1797062009817,
+          "updated": 1797062009817
+        }
+      ]
+    }
+  }
+}

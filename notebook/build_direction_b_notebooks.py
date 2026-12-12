@@ -474,7 +474,9 @@ def make_policy(arm_name, meta, action_spec):
             hot_water_oar_enabled=True,
             **base_kw,
         )
-    elif name == "25_dirb_v3_combo":
+    elif name in ("25_dirb_v3_combo", "27_v4_cool15", "28_v4_oar", "29_v4_hp090",
+                  "30_v4_c20k", "31_v4_combo"):
+        combo = name == "31_v4_combo"
         inner = DirectionBPolicy(
             meta,
             action_spec,
@@ -483,13 +485,15 @@ def make_policy(arm_name, meta, action_spec):
             aci_margin_enabled=True,
             binomial_holiday_enabled=True,
             occ_release_cold_k=5.0,
-            occ_slow_disturbance_rate=0.80,
+            occ_slow_disturbance_rate=0.90 if name == "29_v4_hp090" or combo else 0.80,
+            cooling_trim_steps=3 if name == "27_v4_cool15" or combo else 0,
+            hot_water_oar_enabled=name == "28_v4_oar" or combo,
             late_start_v2_enabled=True,
             standby_floor_k=None,
             electric_weight_override=2.20,
             evening_trim_enabled=True,
             night_flush_enabled=True,
-            **{**base_kw, "c0_comf_w_per_k": 30000.0},
+            **{**base_kw, "c0_comf_w_per_k": 20000.0 if name == "30_v4_c20k" else 30000.0},
         )
     elif name == "26_dirb_v3_combo_277":
         inner = DirectionBPolicy(
@@ -2796,8 +2800,20 @@ H.export_results(
     )
 
 
-def build_nb11a_v3_screen(part: int) -> dict:
-    if part == 1:
+V4_GROUPS = {
+    "a": ["25_dirb_v3_combo", "27_v4_cool15", "28_v4_oar"],
+    "b": ["25_dirb_v3_combo", "29_v4_hp090", "30_v4_c20k"],
+    "c": ["25_dirb_v3_combo", "31_v4_combo"],
+}
+
+
+def build_nb11a_v3_screen(part: int, *, v4_group=None) -> dict:
+    if v4_group is not None:
+        arms = V4_GROUPS[v4_group]
+        prefix = f"nb13{v4_group}"
+        out_name = prefix + "_out"
+        title = f"# Direction B v4 paired screen {v4_group}\n\n"
+    elif part == 1:
         arms = ["20_l3a_v3_fix_c30k", "21_l3a_v3_fix_c45k", "22_plus_occ_hp080"]
         out_name = "nb11a_p1_out"
         prefix = "nb11a_p1"
@@ -2846,7 +2862,7 @@ H.export_results(
     DONE,
     ROWS,
     BASE_ARM,
-    caption="Direction B v3 Screen Part {part} on NB4-6 + 0502 (30d).",
+    caption="Direction B {prefix} on NB4-6 + 0502 (30d).",
     label="tab:{prefix}",
 )
 '''
@@ -3114,7 +3130,7 @@ H.export_results(OUT_DIR, "nb12b_v3_track2", DONE, ROWS, BASE_ARM, "Direction B 
     )
 
 
-def build_sub_dirb_v3_final() -> dict:
+def build_sub_dirb_v3_final(*, v4=False) -> dict:
     md = (
         "# Submission: Direction B v3 Unified 3-Pillar Grand-Slam (`25_dirb_v3_combo`, 0 CMA-ES)\n\n"
         "Pure Kaggle competition submission serving the **12/12 UNDEFEATED OOD-12 (`-5.50%` vs `nmindui_orig`, `-5.96%` vs `alifeofavibecoder`, `-3.60%` vs `Sub #2 0.00941`)** "
@@ -3188,10 +3204,15 @@ smart_buildings_inference_server.SmartBuildingsInferenceServer(SubmissionPolicy)
     competition_data_folder=str(DATA_ROOT)
 )
 '''
+    if v4:
+        md = "# Direction B v4 submission: 31_v4_combo\n\nExploratory cooling trim, hot water reset and occupancy filter (0.90)."
+        c3 = c3.replace("if not IS_RERUN:", """SUB_KWARGS.update(occ_slow_disturbance_rate=0.90, cooling_trim_steps=3, hot_water_oar_enabled=True)
+if not IS_RERUN:""").replace('    print(f"[SMOKE OK]', '    assert pol.guarded_steps == 0\n    print(f"[SMOKE OK]')
+        c4 = c4.replace("v3 Final", "v4 combo")
     return make_notebook(
         [
             make_md_cell(md),
-            make_code_cell(bootstrap_cell("sub_dirb_v3_final_out")),
+            make_code_cell(bootstrap_cell("sub_dirb_v4_combo_out" if v4 else "sub_dirb_v3_final_out")),
             make_code_cell(embed_cell(include_harness=False)),
             make_code_cell(c3),
             make_code_cell(c4),
@@ -3431,8 +3452,21 @@ SPECS = [
 ]
 
 
-def main():
-    for nb_name, push_subdir, kernel_id, title, nb_obj in SPECS:
+def v4_submission_specs():
+    slug = "sb-sub-dirb-v4-combo"
+    yield ("nb_sub_dirb_v4_combo.ipynb", "sub_dirb_v4_combo", f"dathoang2006/{slug}",
+           slug, build_sub_dirb_v3_final(v4=True))
+
+
+def v4_specs():
+    for group in V4_GROUPS:
+        slug = f"sb-nb13{group}-dirb-v4-screen"
+        yield (f"nb13{group}_dirb_v4.ipynb", f"dirb_v4_{group}", f"dathoang2006/{slug}",
+               slug, build_nb11a_v3_screen(0, v4_group=group))
+
+
+def main(specs=SPECS):
+    for nb_name, push_subdir, kernel_id, title, nb_obj in specs:
         nb_path = NB_DIR / nb_name
         nb_text = json.dumps(nb_obj, indent=1, ensure_ascii=False) + "\n"
         nb_path.write_text(nb_text, encoding="utf-8")
@@ -3461,4 +3495,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    import argparse
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--v4", action="store_true")
+    mode.add_argument("--submit-v4", action="store_true")
+    args = parser.parse_args()
+    main(v4_submission_specs() if args.submit_v4 else v4_specs() if args.v4 else SPECS)

@@ -92,6 +92,7 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
         evening_trim_enabled=False,
         night_flush_enabled=False,
         hot_water_oar_enabled=False,
+        cooling_trim_steps=0,
     ):
         # L1a requires L1-Fix selective-channel Joseph RLS for safe steady-state freezing.
         self.l1_joseph_enabled = bool(l1_joseph_enabled or lag_heat_enabled)
@@ -115,6 +116,9 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
         self.electric_weight_override = None if electric_weight_override is None else float(electric_weight_override)
         self.evening_trim_enabled = bool(evening_trim_enabled)
         self.night_flush_enabled = bool(night_flush_enabled)
+        if cooling_trim_steps not in (0, 1, 2, 3):
+            raise ValueError("cooling_trim_steps must be an integer from 0 to 3")
+        self.cooling_trim_steps = int(cooling_trim_steps)
         self.hot_water_oar_enabled = bool(hot_water_oar_enabled)
 
         super().__init__(
@@ -876,6 +880,13 @@ class DirectionBPolicy(ScaleAdaptive2StatePolicy):
                         self.LEAD_MAX_HOURS,
                     )
                 )
+                # Trim only the minimum lead on warm mornings with no heating deficit.
+                # Leave the gap-dependent recovery time intact for larger loads.
+                if self.cooling_trim_steps and gap_heat_a <= 0 and outside[a] >= 288.15:
+                    lead_c = max(
+                        lead_c - self.cooling_trim_steps / 12.0,
+                        min(lead_c, (self.LEAD_BASE_HOURS + self.LEAD_HOURS_PER_K * gap_a) * self.lead_scale),
+                    )
                 if wait <= lead_c:
                     self.morning_checked = False
                     engaged_ahu[a] = True

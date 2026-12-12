@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":9.13411197,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.134179389,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.13418709,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.134192355,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.938311378,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.938348895,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.938355601,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.938360711,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.414798655,"data":"ROOT=/kaggle/input/competitions/neurips-2026-smart-buildings | SMOKE=False | STEPS=8640 | WORKERS=4 | BUDGET=7.5h\n"}
+,{"stream_name":"stdout","time":12.414833971,"data":"OUT_DIR=/kaggle/working/nb13b_out\n"}
+,{"stream_name":"stdout","time":12.571097049,"data":"Embedded nmindui_base, pillars_policy, regime_hbd, direction_b_policy, dirb_harness into /kaggle/working/nb13b_out/src\n"}
+,{"stream_name":"stdout","time":18.954413751,"data":"Available shapes: ['rectangle', 'trapezoid', 'h_shape', 't_shape', 'pentagon', 'oval', 'u_shape', 'parallelogram', 'semicircle', 'triangle', 'composite']\n"}
+,{"stream_name":"stdout","time":18.954452644,"data":"Available composite styles: ['architectural', 'random']\n"}
+,{"stream_name":"stdout","time":19.186523259,"data":"Available weather presets: ['phoenix_3', 'minneapolis_6', 'minneapolis_5', 'singapore_8', 'atlanta_4', 'fairbanks_4', 'denver_4', 'denver_3', 'singapore_7', 'singapore_4', 'denver_7', 'minneapolis_3', 'atlanta_5', 'singapore_6', 'fairbanks_8', 'denver_5', 'fairbanks_3', 'minneapolis_1', 'atlanta_6', 'denver_8', 'phoenix_7', 'fairbanks_2', 'singapore_5', 'atlanta_2', 'fairbanks_5', 'atlanta_3', 'phoenix_5', 'phoenix_1', 'singapore_3', 'atlanta_7', 'minneapolis_2', 'singapore_2', 'minneapolis_8', 'fairbanks_1', 'phoenix_4', 'fairbanks_7', 'atlanta_1', 'phoenix_2', 'denver_2', 'denver_1', 'minneapolis_4', 'phoenix_6', 'singapore_1', 'minneapolis_7', 'phoenix_8', 'fairbanks_6', 'denver_6', 'atlanta_8']\n"}
+,{"stream_name":"stdout","time":19.186564211,"data":"\n"}
+,{"stream_name":"stdout","time":19.186570003,"data":"Generating 1 building(s) with shape='composite': seeds [502]\n"}
+,{"stream_name":"stdout","time":19.186575058,"data":"  building_0502: shape=composite 658x393 ft, floors=2, AHUs\u003e=4, facade U=1.81 W/m2K, envelope C=0.72 MJ/m3K\n"}
+,{"stream_name":"stdout","time":20.780776424,"data":"    saved /kaggle/working/nb13b_out/gen_buildings/building_0502.yaml\n"}
+,{"stream_name":"stdout","time":20.780817312,"data":"\n"}
+,{"stream_name":"stdout","time":20.780823206,"data":"Done. Wrote 1 file(s) to /kaggle/working/nb13b_out/gen_buildings.\n"}
+,{"stream_name":"stdout","time":46.934941491000004,"data":"Scenarios (7): ['building_train_1/fairbanks_1', 'building_train_4/denver_2', 'building_train_1/atlanta_2', 'building_train_1/phoenix_5', 'building_train_8/singapore_7', 'building_train_1/minneapolis_1', 'building_0502/fairbanks_1']\n"}
+,{"stream_name":"stdout","time":46.934977662,"data":"Total jobs: 21\n"}
+,{"stream_name":"stdout","time":46.953133758,"data":"\n"}
+,{"stream_name":"stdout","time":46.953177831,"data":"=== RUN BATCH: cached=0/21, todo=21 (workers=4, budget=7.50h) ===\n"}
+,{"stream_name":"stdout","time":1419.744188596,"data":"  [1/21] building_train_1/fairbanks_1 sd=17321 25_dirb_v3_combo           loss=0.04111 (7.69ms/st, max=73.35ms, nz=39) | ETA ~114.3m\n"}
+,{"stream_name":"stdout","time":2777.611499289,"data":"  [2/21] building_train_1/fairbanks_1 sd=17321 29_v4_hp090                loss=0.04117 (+0.13%) (7.72ms/st, max=70.39ms, nz=39) | ETA ~108.0m\n"}
+,{"stream_name":"stdout","time":3226.149265108,"data":"  [3/21] building_0502/fairbanks_1  sd=17321 30_v4_c20k                 loss=0.05454 (8.37ms/st, max=70.68ms, nz=45) | ETA ~147.7m\n"}
+,{"stream_name":"stdout","time":3230.243122547,"data":"  [4/21] building_0502/fairbanks_1  sd=17321 29_v4_hp090                loss=0.05424 (8.08ms/st, max=54.32ms, nz=45) | ETA ~160.9m\n"}
+,{"stream_name":"stdout","time":3240.288840118,"data":"  [5/21] building_0502/fairbanks_1  sd=17321 25_dirb_v3_combo           loss=0.05430 (8.06ms/st, max=59.90ms, nz=45) | ETA ~163.7m\n"}
+,{"stream_name":"stdout","time":4148.772451151,"data":"  [6/21] building_train_1/fairbanks_1 sd=17321 30_v4_c20k                 loss=0.04116 (+0.13%) (7.91ms/st, max=54.77ms, nz=39) | ETA ~142.2m\n"}
+,{"stream_name":"stdout","time":5087.45703523,"data":"  [7/21] building_train_4/denver_2  sd=17321 25_dirb_v3_combo           loss=0.00438 (9.97ms/st, max=57.94ms, nz=54) | ETA ~129.3m\n"}
+,{"stream_name":"stdout","time":5091.272452233,"data":"  [8/21] building_train_4/denver_2  sd=17321 29_v4_hp090                loss=0.00438 (-0.01%) (10.00ms/st, max=76.73ms, nz=54) | ETA ~117.6m\n"}
+,{"stream_name":"stdout","time":5106.962431732,"data":"  [9/21] building_train_4/denver_2  sd=17321 30_v4_c20k                 loss=0.00438 (-0.09%) (9.98ms/st, max=58.59ms, nz=54) | ETA ~106.9m\n"}
+,{"stream_name":"stdout","time":5534.917416658,"data":"  [10/21] building_train_1/atlanta_2 sd=17321 25_dirb_v3_combo           loss=0.00252 (7.01ms/st, max=49.34ms, nz=39) | ETA ~94.5m\n"}
+,{"stream_name":"stdout","time":6442.908549886,"data":"  [11/21] building_train_1/atlanta_2 sd=17321 29_v4_hp090                loss=0.00252 (+0.07%) (6.76ms/st, max=46.29ms, nz=39) | ETA ~83.3m\n"}
+,{"stream_name":"stdout","time":6450.867940347,"data":"  [12/21] building_train_1/atlanta_2 sd=17321 30_v4_c20k                 loss=0.00252 (+0.00%) (6.77ms/st, max=67.74ms, nz=39) | ETA ~72.9m\n"}
+,{"stream_name":"stdout","time":6458.872882191,"data":"  [13/21] building_train_1/phoenix_5 sd=17321 25_dirb_v3_combo           loss=0.01389 (6.13ms/st, max=22.50ms, nz=39) | ETA ~63.3m\n"}
+,{"stream_name":"stdout","time":6891.608499441,"data":"  [14/21] building_train_1/phoenix_5 sd=17321 29_v4_hp090                loss=0.01389 (-0.01%) (6.21ms/st, max=21.91ms, nz=39) | ETA ~54.3m\n"}
+,{"stream_name":"stdout","time":7298.142262278,"data":"  [15/21] building_train_8/singapore_7 sd=17321 25_dirb_v3_combo           loss=0.00508 (5.30ms/st, max=22.83ms, nz=30) | ETA ~44.8m\n"}
+,{"stream_name":"stdout","time":7306.603395039,"data":"  [16/21] building_train_8/singapore_7 sd=17321 29_v4_hp090                loss=0.00507 (-0.05%) (5.30ms/st, max=21.33ms, nz=30) | ETA ~36.1m\n"}
+,{"stream_name":"stdout","time":7743.067942731,"data":"  [17/21] building_train_8/singapore_7 sd=17321 30_v4_c20k                 loss=0.00508 (+0.00%) (5.39ms/st, max=22.43ms, nz=30) | ETA ~28.0m\n"}
+,{"stream_name":"stdout","time":7795.854344098,"data":"  [18/21] building_train_1/phoenix_5 sd=17321 30_v4_c20k                 loss=0.01389 (+0.00%) (6.15ms/st, max=29.11ms, nz=39) | ETA ~20.8m\n"}
+,{"stream_name":"stdout","time":8461.90228104,"data":"  [19/21] building_train_1/minneapolis_1 sd=17321 29_v4_hp090                loss=0.02362 (6.46ms/st, max=53.69ms, nz=39) | ETA ~13.6m\n"}
+,{"stream_name":"stdout","time":8515.14722558,"data":"  [20/21] building_train_1/minneapolis_1 sd=17321 25_dirb_v3_combo           loss=0.02355 (6.93ms/st, max=51.25ms, nz=39) | ETA ~6.7m\n"}
+,{"stream_name":"stdout","time":8763.36013879,"data":"  [21/21] building_train_1/minneapolis_1 sd=17321 30_v4_c20k                 loss=0.02355 (-0.02%) (5.82ms/st, max=47.30ms, nz=39) | ETA ~0.0m\n"}
+,{"stream_name":"stdout","time":8764.453128132,"data":"Batch finished in 145.3m; failed=0\n"}
+,{"stream_name":"stdout","time":8764.478674379,"data":"\n"}
+,{"stream_name":"stdout","time":8764.478706961,"data":"================ PAIRED REPORT vs 25_dirb_v3_combo (negative % = BETTER) ================\n"}
+,{"stream_name":"stdout","time":8764.478714947,"data":"arm                         n   W/T/L    Score  dScore%            95% CI p_sign  worst%  dComf%  ms/st  maxms  rmse1      gtP/R%   SNR\n"}
+,{"stream_name":"stdout","time":8764.478721364,"data":"25_dirb_v3_combo            7  0/7/ 0  0.02069    +0.00 [ +0.00, +0.00] 1.0000   +0.00   +0.00   7.30  73.35  0.021 99.8/30.1 21.74\n"}
+,{"stream_name":"stdout","time":8764.478730915,"data":"29_v4_hp090                 7  4/0/ 3  0.02070    +0.04 [ -0.04, +0.14] 1.0000   +0.28   -0.02   7.22  76.73  0.021 99.8/30.7 23.18\n"}
+,{"stream_name":"stdout","time":8764.478736838,"data":"30_v4_c20k                  7  2/3/ 2  0.02073    +0.20 [ -0.03, +0.21] 1.0000   +0.45   +1.49   7.20  70.68  0.022 100.0/30.5 21.46\n"}
+,{"stream_name":"stdout","time":8764.478742902,"data":"Exported: nb13b_episodes.csv, nb13b_summary.csv, nb13b_summary.json, nb13b_table.tex\n"}
+,{"stream_name":"stderr","time":8770.268035646,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8770.268075869,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8770.478016282,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8770.478047847,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8771.524091063,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8771.630774731,"data":"[NbConvertApp] Writing 255183 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8775.17752378,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8775.954092469,"data":"[NbConvertApp] Writing 764344 bytes to __results__.html\n"}
+]

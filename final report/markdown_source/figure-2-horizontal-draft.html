@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 2 · Online adaptation for HVAC control</title>
+<style>
+:root{--ink:#183148;--blue:#215da3;--teal:#007568;--amber:#a94b13;--hair:#9aafc2}
+body{margin:0;color:var(--foreground,#183148);font:14px var(--font-sans,Arial,sans-serif)}
+main{max-width:1470px;margin:auto}
+nav{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+button{font:inherit;font-size:13px;border:1px solid var(--border,#cbd5df);border-radius:6px;padding:6px 10px;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#zoom{margin-left:auto}
+.frame{overflow:auto;background:white;border-radius:var(--radius,10px);padding:16px}
+svg{width:100%;min-width:620px;display:block;font-family:Arial,sans-serif;fill:var(--ink)}
+.big svg{min-width:1190px}
+text{font-size:18px;text-anchor:middle}
+.label{font-size:21px;font-weight:700}
+.head{font-size:23px;font-weight:700;text-anchor:start}
+.sub{font-size:18px;fill:#3e566c}
+.compact{font-size:19px;font-weight:700}
+.math{font:italic 23px "Times New Roman",serif;font-variant-numeric:lining-nums}
+.math .index{font-size:16px;font-style:normal}
+.edge{fill:none;stroke:#40566d;stroke-width:2.35;stroke-linejoin:round;marker-end:url(#tip)}
+.model{stroke:#215da3;stroke-width:2.8;marker-end:url(#blueTip)}
+.command{stroke:#183148;stroke-width:4;marker-end:url(#controlTip)}
+.feedback{stroke:#52697d;stroke-dasharray:9 6;marker-end:url(#openTip)}
+.key{font-size:18px;font-weight:500;text-anchor:start}
+button[data-view]:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--dot,currentColor)}
+[data-view=a]{--dot:#4184d3}[data-view=b]{--dot:#19af96}[data-view=c]{--dot:#ed964a}
+button:hover{border-color:var(--hair)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.icon{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6}
+[data-lane]{transition:opacity .18s}
+.dim{opacity:.16}
+#note{margin:10px 0 0;line-height:1.5;font-size:14px}
+@media print{nav,#note{display:none}.frame{padding:0}svg,.big svg{min-width:0}.dim{opacity:1}}
+</style>
+<main>
+<nav aria-label="Trace data flow"><button aria-pressed="true" data-view="all">Overview</button><button data-view="a">Thermal models</button><button data-view="b">Sensing</button><button data-view="c">Recovery</button><button id="zoom" aria-pressed="false">Zoom in</button></nav>
+<div class="frame">
+<svg viewBox="0 0 1296 768" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+<title id="title">How the controller decides where and when to supply heat</title>
+<desc id="desc">Building measurements feed two thermal models and an independent departure detector. The heat-balance dispatcher uses the blended model and targets chosen from comfort margins, morning plans and vacancy decisions. HVAC commands affect subsequent observations.</desc>
+<defs>
+<marker id="tip" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto"><path d="M0 0L11 5.5L0 11L2 5.5Z" fill="#40566d"/></marker>
+<marker id="blueTip" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><path d="M0 0L13 6L0 12L2 6Z" fill="#215da3"/></marker>
+<marker id="controlTip" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto"><path d="M0 0L16 8L0 16L3 8Z" fill="#183148"/></marker>
+<marker id="openTip" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M2 2L13 8L2 14" stroke="#52697d" stroke-width="2.5" fill="none"/></marker>
+<g id="fan" class="icon"><circle r="29"/><circle r="5"/><path id="blade" d="M0-5C-13-14-1-27 10-20Q16-14 4-3Z" fill="currentColor" fill-opacity=".16"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/></g>
+<g id="person" class="icon"><circle cy="-11" r="5"/><path d="M-9 10V3Q-9-4 0-4Q9-4 9 3V10Z" fill="currentColor" fill-opacity=".15"/></g>
+</defs>
+<g id="art"></g>
+</svg>
+</div>
+<p id="note" aria-live="polite"></p>
+</main>
+<script>
+const art=document.querySelector('#art'),ink='#183148',blue='#215da3',teal='#007568',amber='#a94b13',gray='#eaf0f5';
+let out='';
+const g=(lane,content)=>'<g data-lane="'+lane+'">'+content+'</g>';
+const rect=(x,y,w,h,fill,stroke='none',r=9)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.6"/>';
+const t=(x,y,str,cls='',color=ink)=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" fill="'+color+'">'+str+'</text>';
+// Short mathematical labels use the paper's notation with repeated zone/time indices suppressed.
+const idx=(label,dy)=>'<tspan class="index" dy="'+dy+'">'+label+'</tspan><tspan dy="'+(-dy)+'">&#8203;</tspan>';
+const lo=label=>idx(label,5),hi=label=>idx(label,-8);
+const math=(x,y,value,color=ink)=>t(x,y,value,'math',color);
+const edge=(d,kind='')=>'<path class="edge '+kind+'" d="'+d+'"/>';
+const icon=(x,y,color,shapes)=>'<g transform="translate('+x+' '+y+')" color="'+color+'" class="icon">'+shapes+'</g>';
+const line=d=>'<path d="'+d+'"/>';
+const use=(name,x,y)=>'<use href="#'+name+'" x="'+x+'" y="'+y+'"/>';
+const pane=(y,h,color,fill,id,title)=>rect(204,y,590,h,fill,'none',14)+rect(219,y+13,46,30,color,'none',6)+t(242,y+35,id,'label','white')+t(277,y+36,title,'head',color);
+out+=g('ac',pane(4,239,blue,'#ecf4ff','C1','Adaptive thermal models')+
+rect(220,62,193,60,gray,'#9db1c5')+t(316,87,'One-state model','label')+math(316,111,'T'+lo('z')+'  →  T̂'+hi('(1)'))+
+rect(220,139,193,88,'white','#88add9')+t(316,164,'Two-state model','label',blue)+t(316,188,'RLS → Kalman filter','sub')+math(316,215,'(T'+lo('z')+', T'+lo('m')+')  →  T̂'+hi('(2)'),blue)+
+edge('M413 92H425Q432 92 432 99V109Q432 116 439 116H452')+edge('M413 183H426Q432 183 432 177Q432 171 438 171H452')+
+rect(453,77,154,133,'white','#88add9')+t(530,104,'Model','label',blue)+t(530,127,'averaging','label',blue)+
+math(530,158,'ε'+hi('(1)')+', ε'+hi('(2)')+' → w'+lo('2'),blue)+
+math(530,187,'w'+lo('1')+' = 1 − w'+lo('2'),blue)+
+edge('M607 115H618Q625 115 625 108V99Q625 92 632 92H643')+rect(644,62,134,60,'#d2e6ff','#88add9')+t(711,87,'Blended','label',blue)+t(711,110,'dynamics','label',blue)+
+rect(644,162,134,65,'#d2e6ff','#88add9')+t(711,189,'Comfort','label',blue)+t(711,212,'margins','label',blue)+edge('M737 122V161','model')+
+edge('M778 92H1105','model')+t(944,42,'Blended thermal gain','sub')+math(944,74,'g'+lo('eff')+' = w'+lo('1')+'g'+hi('(1)')+' + w'+lo('2')+'g'+hi('(2)'),blue)+edge('M778 194H965Q975 194 975 204V247')+math(880,180,'B'+hi('lo')+', B'+hi('hi'),blue));
+out+=g('c',pane(268,157,amber,'#fff1e4','C3','Morning recovery')+
+rect(220,325,183,84,'white','#e6ac79')+
+icon(246,366,amber,line('M-12-15V15C-12 23 12 23 12 15V-15M-12 1Q0 8 12 1')+'<ellipse cy="-15" rx="12" ry="5"/>')+
+t(329,354,'Tank warm-up','',amber)+t(329,375,'Arrival model','sub')+math(328,398,'P'+lo('any')+'(u)',amber)+edge('M403 367H437')+
+rect(438,325,159,84,'white','#e6ac79')+t(517,351,'Simulate','label',amber)+t(517,376,'Lead time ℓ','sub')+t(517,398,'Profile μ','sub')+
+edge('M597 367H629')+rect(630,325,148,84,'#ffe0bf','#e6ac79')+t(704,351,'Select plan','label',amber)+t(704,374,'Minimize','sub')+math(704,399,'J(ℓ, μ)',amber)+
+edge('M678 122V134Q678 142 670 142H633Q625 142 625 150V247Q625 255 617 255H525Q517 255 517 263V324','model')+
+// The rollout keeps the two couplings separate as the mass state evolves.
+'<g><title>Blended rollout coefficients for day and night: thermal gain, outdoor and mass coupling, background load and two mass update rates.</title>'+
+math(557,301,'θ'+lo('roll'),blue)+'</g>'+
+edge('M778 367H890')+math(834,351,'(ℓ'+hi('∗')+', μ'+hi('∗')+')',amber));
+out+=g('b',pane(451,151,teal,'#e4f6f2','C2','Independent departure sensing')+
+rect(220,507,183,85,'white','#71b9aa')+t(311,530,'Shadow observer','compact',teal)+math(311,554,'ε'+hi('sh')+' = T'+lo('z')+' − T̂'+hi('sh'),teal)+
+// Schematic residual, not measured episode data.
+'<g transform="translate(239 566)"><title>A departure removes body heat. The residual drops below zero, then returns toward baseline as the observer adapts.</title>'+
+'<path d="M0 0H145" stroke="#79bbae" stroke-width="1.6" stroke-dasharray="4 4"/>'+
+'<path d="M48 0V19C53 10 60 5 72 3S98 0 130 0Z" fill="#a5e4d6" fill-opacity=".75"/>'+
+'<path d="M0 0H48V19C53 10 60 5 72 3S98 0 130 0H145" fill="none" stroke="#007568" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>'+edge('M403 550H437')+
+rect(438,507,159,85,gray,'#9db1c5')+t(517,533,'Locate exits','label')+t(517,556,'Headcount drop','sub')+math(517,581,'N'+lo('t−2')+' − N'+lo('t−1')+' > 0')+
+edge('M597 550H629')+rect(630,507,148,85,'#c7eee5','#71b9aa')+t(704,545,'Relax limits','label',teal)+t(704,572,'Vacant zones','sub')+edge('M778 550H940Q950 550 950 540V482')+math(865,535,'T'+hi('lo')+' − 5 K',teal));
+out+=rect(2,62,161,530,'#f7f9fc','#b3c2d1',12)+t(82,96,'Building','label')+t(82,121,'observations','label')+
+icon(82,209,ink,'<path d="M-53 40H54M-44 40V-39L16-52V40M16-20H43V40" fill="#e0eaf4"/><path d="M-30 40V18H-6V40M27 6H33M27 19H33"/>'+[-26,-7].map(y=>[-31,-14,3].map(x=>'<rect x="'+x+'" y="'+y+'" width="7" height="10" fill="#759ec3" stroke="none"/>').join('')).join(''))+
+t(82,280,'Room and','sub')+t(82,301,'outdoor air','sub')+t(82,322,'temperatures','sub')+
+t(82,353,'Tank','sub')+t(82,375,'temperature','sub')+icon(82,410,teal,use('person',-12,0)+use('person',12,0))+
+t(82,446,'Headcount','sub')+t(82,468,'and schedule','sub')+
+icon(82,509,ink,line('M-14-7A16 16 0 1 1-15 7M-15-17V-6H-4M0-10V0L8 4'))+t(82,550,'Previous','sub')+t(82,572,'commands','sub');
+out+=g('ac',edge('M163 124H175Q184 124 184 115V100Q184 92 192 92H219')+edge('M163 156H175Q184 156 184 165V175Q184 183 192 183H219'))+g('c',edge('M163 367H219'))+g('b',edge('M163 550H219'));
+out+=g('b',edge('M163 576H176Q184 576 184 584V618Q184 628 194 628H1011Q1021 628 1021 618V482')+rect(387,610,232,36,'#e4f6f2','#71b9aa',7)+t(480,634,'Empty-day check','',teal)+math(586,634,'L'+lo('hol'),teal))+'<g transform="translate(56 0)">'+rect(835,248,168,233,'#f6f9fb','#98aec1',12)+t(919,281,'Zone targets','label')+
+icon(919,324,ink,line('M-52-19H52M-52 19H52')+'<path d="M-52-18H52V18H-52Z" stroke="none" fill="#dae9f8"/>'+line('M-52 13L-35 8L-21 10L-6-7L10-9L28 0L52-6'))+
+math(919,375,'T'+hi('lo')+' + B'+hi('lo'),blue)+math(919,406,'T'+hi('hi')+' − B'+hi('hi'),blue)+t(919,437,'Fan limits and','sub')+t(919,458,'start times','sub')+
+edge('M1003 367H1018Q1026 367 1026 359V278Q1026 270 1034 270H1049')+
+rect(1050,62,188,287,gray,'#98aec1',12)+t(1144,100,'Heat-balance','label')+t(1144,125,'dispatcher','label')+
+icon(1144,180,ink,use('fan',0,0))+t(1144,242,'Select air handler','sub')+t(1144,264,'settings','sub')+'<path d="M1083 280H1205" stroke="#bdccda" stroke-width="1.5"/>'+t(1144,307,'Set dampers','sub')+t(1144,329,'and reheat','sub')+
+edge('M1144 349V407','command')+math(1168,384,'a'+lo('t'))+rect(1050,408,188,116,ink,'none',11)+t(1144,441,'HVAC commands','compact','white')+
+icon(1144,480,'white',[-16,0,16].map((y,i)=>line('M-46 '+y+'H46')+'<circle cx="'+[-18,27,3][i]+'" cy="'+y+'" r="5" fill="#183148"/>').join(''))+
+'</g>'+edge('M1200 524V659Q1200 672 1187 672H95Q82 672 82 659V594','feedback')+
+rect(455,654,380,34,'white')+t(645,678,'Building response and next observation','sub')+
+'<path d="M2 702H1294" stroke="#c7d4df" stroke-width="1.5"/>';
+// Each legend sample uses the same marker and stroke as its route.
+out+=rect(46,727,21,18,gray,'#98aec1',4)+t(78,742,'Inherited','key')+
+[blue,teal,amber].map((c,i)=>rect(207+18*i,727,15,18,c,'none',3)).join('')+t(270,742,'Proposed','key')+
+edge('M410 736H456')+t(468,742,'Data flow','key')+
+edge('M602 736H648','model')+t(660,742,'Thermal model','key',blue)+
+edge('M844 736H890','command')+t(904,742,'Control action','key')+
+edge('M1080 736H1133','feedback')+t(1146,742,'Feedback','key');
+art.innerHTML=out;
+const notes={all:'Select a module to trace its path. Repeated zone and time indices are omitted for clarity.',a:'Recent errors determine the model weights. The blended dynamics inform dispatch, comfort margins and morning recovery.',b:'The sketch shows a negative residual after a departure. It returns toward zero as the observer adapts. The headcount drop helps confirm the event.',c:'The symbol θ with subscript “roll” represents the blended thermal model used to simulate each heating plan. It groups the thermal gain, outdoor and mass coupling, background load and two heat exchange rates.'};
+function select(v){document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));document.querySelectorAll('[data-lane]').forEach(x=>x.classList.toggle('dim',v!=='all'&&!x.dataset.lane.includes(v)));const note=document.querySelector('#note');note.textContent=notes[v];if(v==='c')note.innerHTML=notes[v].replace('The symbol θ with subscript “roll”','<i>θ</i><sub>roll</sub>')}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));
+document.querySelector('#zoom').onclick=function(){const big=document.querySelector('.frame').classList.toggle('big');this.setAttribute('aria-pressed',big);this.textContent=big?'Fit to width':'Zoom in'};select('all')
+</script></html>

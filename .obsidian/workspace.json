@@ -1,0 +1,236 @@
+{
+  "main": {
+    "id": "ecdea2fff2226225",
+    "type": "split",
+    "children": [
+      {
+        "id": "0d72811d2468cf79",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8b32251eece408c9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "final report/markdown_source/11_appendix_b.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "11_appendix_b"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "903ebcfd57e6e451",
+    "type": "split",
+    "children": [
+      {
+        "id": "83ef87637a8e8201",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c09ef32aedbce67c",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c8977f3dfb319a9d",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "d2660fce69377b3d",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "right": {
+    "id": "2648c1bfb5e04b70",
+    "type": "split",
+    "children": [
+      {
+        "id": "f3014936fe03e09e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "302e199fbd9b2859",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "final report/markdown_source/00_title_abstract.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "cf84b9b384782aa2",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "final report/markdown_source/00_title_abstract.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "1c6d39b2f204fd60",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "66980215734ff94d",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "07818735683c4439",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "final report/markdown_source/00_title_abstract.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "32acc2b36eb9a8d2",
+            "type": "leaf",
+            "state": {
+              "type": "hinote-view",
+              "state": {},
+              "icon": "highlighter",
+              "title": "HiNote"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "hi-note:HiCard": false,
+      "hi-note:HiNote": false
+    }
+  },
+  "active": "8b32251eece408c9",
+  "lastOpenFiles": [
+    "Nhom_1/submission_package/report.pdf",
+    "Nhom_1/submission_package/nb_sub_dirb_v3_final_clean.ipynb",
+    "Nhom_1/submission_package",
+    "Nhom_1",
+    "Nhom_1.zip",
+    "submission_package.zip",
+    "final report/latex/neurips2026_smart_buildings.out",
+    "final report/latex/neurips2026_smart_buildings.aux",
+    "final report/latex/neurips2026_smart_buildings.log",
+    "final report/markdown_source/sedT8j4AJ",
+    "final report/figures/sedto9taw",
+    "final report/markdown_source/12_appendix_c.md",
+    "final report/markdown_source/Giáo trình nền tảng - Online Structured Adaptation cho Zero-Shot HVAC Control.md",
+    "final report/markdown_source/11_appendix_b.md",
+    "final report/markdown_source/10_appendix_a.md",
+    "final report/markdown_source/09_references.md",
+    "final report/markdown_source/08_conclusion.md",
+    "final report/markdown_source/07_error_analysis_limitations.md",
+    "final report/markdown_source/06_results.md",
+    "final report/markdown_source/05_experimental_setup.md",
+    "final report/markdown_source/04_method.md",
+    "final report/markdown_source/03_problem_formulation.md",
+    "final report/markdown_source/02_related_work.md",
+    "final report/markdown_source/01_introduction.md",
+    "final report/REVIEW_HINOTE_V3.md",
+    "final report/markdown_source/RLS-KF-den-Dispatcher.md",
+    "report/obsidian/9_Projects/Kaggle Contest - Smart Buildings Competition.md",
+    "final report/markdown_source/00_title_abstract.md"
+  ]
+}

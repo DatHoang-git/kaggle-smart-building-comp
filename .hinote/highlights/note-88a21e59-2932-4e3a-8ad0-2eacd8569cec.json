@@ -1,0 +1,82 @@
+{
+  "version": "2.0",
+  "lastModified": 1797085222967,
+  "highlights": {
+    "highlight-50ff3a67-6802-4f98-8d7a-0b37151b9705": {
+      "text": "We constructed the local evaluations with the Smart Buildings Challenge starter kit [2, 3]. Development (Dev) pairs three supplied floor plans with six weather traces to form six scenarios. We reused those traces with generated buildings. The out-of-distribution suite (OOD-12) pairs two new buildings with each trace. Stress-6 uses one per trace, comprising three compact and three large buildings. Both suites informed configuration selection and serve as validation sets. Appendix A lists the exact pairings.",
+      "position": 262,
+      "created": 1797083485564,
+      "updated": 1797083485564,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "rt_buildings --- ## 5. Experimental Setup **Building and weather scenarios.**",
+      "contextAfter": "==**Comparisons.** To test what adaptation adds beyond weather-dependent tunin",
+      "textFingerprint": "We constructed the local evaluations with the Smart Buildings Challenge starter kit [2, 3]. Development (Dev) pairs three supplied floor plans with six weather traces to form six scenarios. We reused those traces with generated buildings. The out-of-distribution suite (OOD-12) pairs two new buildings with each trace. Stress-6 uses one per trace, comprising three compact and three large buildings. Both suites informed configuration selection and serve as validation sets. Appendix A lists the exact pairings.",
+      "comments": [
+        {
+          "id": "comment-1797083485564-810vrnn4h",
+          "content": "Cái đoạn này phải nói rõ là cái nguồn tạo ra cái evaluation suite này là như thế nào. Cái này là phần quan trọng cho nên là phải nói kỹ cái đoạn đấy. Dùng ở đâu, trích dẫn nguồn đi như thế nào, xong rồi mô tả cái evaluation suite này như thế nào. Như thế này là quá là bề mặt rồi.",
+          "created": 1797083485564,
+          "updated": 1797083485564
+        }
+      ]
+    },
+    "highlight-16813317-72dc-412b-911e-e0964fe4622c": {
+      "text": "**Comparisons.** To test what adaptation adds beyond weather-dependent tuning, we compare the heat-balance baseline [10], its CMA-ES variant [12] and our extensions. The local runs in Tables 1–3 allow overnight temperature drift. We match building, weather and occupancy seed across controllers.",
+      "position": 779,
+      "created": 1797083593517,
+      "updated": 1797083593517,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "selection and serve as validation sets. Appendix A lists the exact pairings.==",
+      "contextAfter": "==We compute percentage changes from unrounded mean losses. Negative values fa",
+      "textFingerprint": "**Comparisons.** To test what adaptation adds beyond weather-dependent tuning, we compare the heat-balance baseline [10], its CMA-ES variant [12] and our extensions. The local runs in Tables 1–3 allow overnight temperature drift. We match building, weather and occupancy seed across controllers.",
+      "comments": [
+        {
+          "id": "comment-1797083593516-kewj06ost",
+          "content": "Cái này là sao vậy trời? Ok, đọc đoạn đầu tôi hiểu là bạn muốn so sánh và đánh giá với những thằng nào. Nhưng mà cái đấy có thể để ở dưới phần bảng result mà. Kiểu chúng tôi so sánh những đội này đội này đội này. Cái đoạn này cảm giác như kiểu là nó bị cố tình chặt câu nó nhỏ ra xong các câu này nó mang rất là rời rạc ấy. Hoặc là tôi sai. Thực sự nó rất là rời rạc. Nó không cảm giác mang tính liệt kê, không có cái mạch gì ở đây cả.",
+          "created": 1797083593516,
+          "updated": 1797083593516
+        }
+      ]
+    },
+    "highlight-11db1fc7-5281-4858-b4c8-76922c5aaf53": {
+      "text": "Precision asks how often a released room was actually empty.",
+      "position": 1681,
+      "created": 1797083633477,
+      "updated": 1797083633477,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "her the controller relaxed temperature limits and whether the room was empty.==",
+      "contextAfter": "==Afternoon recall asks how often the controller released an empty room from 13",
+      "textFingerprint": "Precision asks how often a released room was actually empty.",
+      "comments": [
+        {
+          "id": "comment-1797083633476-vrg9ceixg",
+          "content": "Dùng từ này rất khó hiểu nhé.",
+          "created": 1797083633476,
+          "updated": 1797083633476
+        }
+      ]
+    },
+    "highlight-b12f3a32-d527-4fd7-9f67-8828e19944db": {
+      "text": "Afternoon recall asks how often the controller released an empty room from 13:00 onward while others were still in the building.",
+      "position": 1746,
+      "created": 1797083701972,
+      "updated": 1797083701972,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "m was empty.== ==Precision asks how often a released room was actually empty.==",
+      "textFingerprint": "Afternoon recall asks how often the controller released an empty room from 13:00 onward while others were still in the building.",
+      "comments": [
+        {
+          "id": "comment-1797083701972-7n6qxg2pf",
+          "content": "Cái phần precision với recall này thì tôi tưởng là nó cùng một thang đo, thế precision đo trên một cái khác, recall lại đo trên một cái khác. Thế là ở chỗ này bạn mất hai câu để mô tả cùng về một thứ.",
+          "created": 1797083701972,
+          "updated": 1797083701972
+        }
+      ],
+      "contextAfter": "==Both metrics use scheduled hours. The recall restriction excludes whole-build"
+    }
+  }
+}

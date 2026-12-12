@@ -1,0 +1,44 @@
+{
+  "version": "2.0",
+  "lastModified": 1797085222966,
+  "highlights": {
+    "highlight-bcde2fd3-2f45-4c76-ae1e-fdab921b82c9": {
+      "text": "We build on the public Kaggle controller of nmindui [10].",
+      "position": 2006,
+      "created": 1797062209820,
+      "updated": 1797062209820,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "nformation about an idle coil's capacity.== ==**The heat-balance baseline.**==",
+      "contextAfter": "==Like the causal controller in [11], it estimates room dynamics from the measu",
+      "textFingerprint": "We build on the public Kaggle controller of nmindui [10].",
+      "comments": [
+        {
+          "id": "comment-1797062209820-q6co6zf7l",
+          "content": "Ở cái đoạn này tôi muốn state rõ là cái trích dẫn số 10 này là chúng ta dùng làm baseline để phát triển trên, thì đoạn này nói kỹ hơn một tí.",
+          "created": 1797062209820,
+          "updated": 1797062209820
+        }
+      ]
+    },
+    "highlight-5cd732db-db08-4437-9a01-d218b232a4a5": {
+      "text": "**The heat-balance baseline.**",
+      "position": 1971,
+      "created": 1797062651052,
+      "updated": 1797062651052,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "surroundings but provides little information about an idle coil's capacity.==",
+      "contextAfter": "==We build on the public Kaggle controller of nmindui [10].== ==Like the causal",
+      "textFingerprint": "**The heat-balance baseline.**",
+      "comments": [
+        {
+          "id": "comment-1797062651052-4yoi5oe0u",
+          "content": "Có lẽ là nên dành một đoạn để nói qua về cái phương pháp trong cái baseline. Nghĩa là cái đoạn này nó phải có dung lượng nó nhiều hơn một tí để mô tả rõ cái cách mà cái baseline nó hoạt động như thế nào, từ đó người đọc còn biết được là mình cái bài báo cáo này nó xây dựng trên cái gì, trên cái nền tảng gì.",
+          "created": 1797062651052,
+          "updated": 1797062651052
+        }
+      ]
+    }
+  }
+}

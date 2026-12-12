@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "lastModified": 1797062649801,
+  "highlights": {
+    "highlight-bcde2fd3-2f45-4c76-ae1e-fdab921b82c9": {
+      "text": "The controller in [10] uses a one-state",
+      "position": 2082,
+      "created": 1797062209820,
+      "updated": 1797062209820,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "t an idle coil's heating capacity. ==**Heat balance and departure sensing.**==",
+      "contextAfter": "heat balance to compute actuator settings and temperature residuals to locate d",
+      "textFingerprint": "The controller in [10] uses a one-state",
+      "comments": [
+        {
+          "id": "comment-1797062209820-q6co6zf7l",
+          "content": "Ở cái đoạn này tôi muốn state rõ là cái trích dẫn số 10 này là chúng ta dùng làm baseline để phát triển trên, thì đoạn này nói kỹ hơn một tí.",
+          "created": 1797062209820,
+          "updated": 1797062209820
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "lastModified": 1797082969032,
+  "highlights": {
+    "highlight-506eec6d-8f56-402c-9fb6-e31a7bd1214f": {
+      "text": "(RLS) [16]. An idle night reveals how a room cools through its envelope but supplies little evidence about the effect of the reheat coil. A single test on the entire regressor misses this distinction because the constant input remains active even when airflow and reheat vanish.",
+      "position": 4017,
+      "created": 1797081351815,
+      "updated": 1797081351815,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "couplings and the two load coefficients by regularized recursive least squares",
+      "contextAfter": "We mask both gain and shrinkage for inactive channels and preserve their varia",
+      "textFingerprint": "(RLS) [16]. An idle night reveals how a room cools through its envelope but supplies little evidence about the effect of the reheat coil. A single test on the entire regressor misses this distinction because the constant input remains active even when airflow and reheat vanish.",
+      "comments": [
+        {
+          "id": "comment-1797081351815-k55gb7kmk",
+          "content": "Ở đây mới đề cập đến cái khái niệm RLS thôi nhưng mà không có tí gì mà nó backup cho cái việc sử dụng RLS để mong muốn là mô hình hóa cái gì. Nó thuần là liệt kê luôn ấy. Bạn hãy xem lại phần này.",
+          "created": 1797081351815,
+          "updated": 1797081351815
+        }
+      ]
+    }
+  }
+}

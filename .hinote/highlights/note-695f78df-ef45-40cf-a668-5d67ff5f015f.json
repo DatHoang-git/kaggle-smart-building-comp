@@ -1,0 +1,25 @@
+{
+  "version": "2.0",
+  "lastModified": 1797085222966,
+  "highlights": {
+    "highlight-0f25bfe8-536e-4672-bc49-2a3661b82915": {
+      "text": "In zero-shot operation, the controller receives the building metadata but no prior calibration runs on that building.",
+      "position": 331,
+      "created": 1797062320054,
+      "updated": 1797062320054,
+      "backgroundColor": "var(--text-highlight-bg, #ffeb3b)",
+      "syntax": "markdown",
+      "contextBefore": "t Buildings Control Suite [2, 3] lasts 30 days ($T=8{,}640$ five-minute steps).",
+      "contextAfter": "==It learns from measurements during the episode and discards the learned state",
+      "textFingerprint": "In zero-shot operation, the controller receives the building metadata but no prior calibration runs on that building.",
+      "comments": [
+        {
+          "id": "comment-1797062320054-p440d3c39",
+          "content": "Cái đoạn này là sao nhỉ? \"We use zero shot to mean that\" là sao?",
+          "created": 1797062320054,
+          "updated": 1797062320054
+        }
+      ]
+    }
+  }
+}
